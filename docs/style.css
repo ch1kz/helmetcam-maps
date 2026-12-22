@@ -1,0 +1,426 @@
+@font-face {
+	font-family: Roboto;
+	src: url(fonts/roboto-regular.woff) format("woff");
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Roboto;
+	src: url(fonts/roboto-bold.woff) format("woff");
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+	--page: #161616;
+	--text: #e4e4e4;
+	--idle: #c4c4c4;
+	--dim: #9a9a9a;
+	--line: #3a3a3a;
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--text);
+	font: 17px/1.5 Roboto, Arial, sans-serif;
+}
+
+a {
+	color: #fff;
+	text-underline-offset: 3px;
+}
+
+.logo {
+	display: block;
+	height: auto;
+}
+
+.guide .logo {
+	width: 210px;
+}
+
+.home {
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	align-items: center;
+}
+
+.view {
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.home::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(90deg, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0.6) 34%, rgb(0 0 0 / 0) 72%);
+}
+
+.home main {
+	width: 100%;
+	padding: 32px 7vw;
+}
+
+.home .logo {
+	width: min(520px, 100%);
+}
+
+.home p {
+	margin: 14px 0 34px;
+	color: #fff;
+	font-size: 20px;
+}
+
+.home nav {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.item {
+	display: grid;
+	color: var(--idle);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1.1;
+	text-decoration: none;
+	transition: color 0.12s, transform 0.12s;
+}
+
+.item.first {
+	margin-bottom: 8px;
+	font-size: 52px;
+}
+
+.item > span,
+.item::after {
+	grid-area: 1 / 1;
+	justify-self: start;
+}
+
+.item > span {
+	border-bottom: 2px solid #fff;
+}
+
+.item.first > span {
+	border-bottom-width: 4px;
+}
+
+.item::after {
+	content: attr(data-full);
+	visibility: hidden;
+}
+
+.item:hover,
+.item:focus-visible {
+	color: #fff;
+	transform: translateX(0.14em);
+}
+
+.guide {
+	display: grid;
+	grid-template-columns: 210px minmax(0, 880px);
+	gap: 64px;
+	max-width: 1220px;
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+.guide header {
+	position: sticky;
+	top: 0;
+	align-self: start;
+	padding-top: 40px;
+}
+
+.guide nav {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+.guide nav a {
+	border-bottom: 2px solid transparent;
+	color: var(--dim);
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.guide nav a:hover {
+	color: #fff;
+}
+
+.guide nav a.current {
+	border-color: #fff;
+	color: #fff;
+}
+
+.guide main {
+	padding: 44px 0 30vh;
+}
+
+section + section {
+	margin-top: 64px;
+}
+
+section {
+	scroll-margin-top: 40px;
+}
+
+h1,
+h2 {
+	margin: 0 0 16px;
+	color: #fff;
+	line-height: 1.15;
+}
+
+h1 {
+	font-size: 42px;
+}
+
+h2 {
+	font-size: 28px;
+}
+
+section > p,
+ol {
+	max-width: 620px;
+}
+
+p {
+	margin: 0 0 12px;
+}
+
+ol {
+	margin: 0 0 18px;
+	padding-left: 22px;
+}
+
+li {
+	margin-bottom: 8px;
+	padding-left: 4px;
+}
+
+b,
+dt,
+th {
+	color: #fff;
+	font-weight: 700;
+}
+
+.parts dl {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px 28px;
+	margin-top: 20px;
+}
+
+figure {
+	margin: 0;
+}
+
+figure svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+figure path {
+	fill: var(--c);
+}
+
+figure .edge path {
+	stroke: var(--c);
+	stroke-opacity: 0.6;
+	stroke-width: 1.5;
+}
+
+figure .arrow {
+	--c: #fff;
+	--d: #4d4d4d;
+}
+
+figure[data-shown] path {
+	fill: var(--d);
+}
+
+figure[data-shown] .edge path {
+	stroke: var(--d);
+}
+
+figure[data-shown="door"] .door path,
+figure[data-shown="glass"] .glass path,
+figure[data-shown="clip"] .clip path,
+figure[data-shown="edge"] .edge path,
+figure[data-shown="prop"] .prop path,
+figure[data-shown="spawn"] .spawn path {
+	fill: var(--c);
+	stroke: #fff;
+	stroke-opacity: 1;
+	stroke-width: 1.5;
+}
+
+dl,
+dd {
+	margin: 0;
+}
+
+.parts dl > div {
+	padding: 10px 0;
+	border-top: 1px solid var(--line);
+}
+
+.parts dl > div:hover {
+	border-color: #fff;
+}
+
+.bullets {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+}
+
+.bullets svg {
+	display: block;
+	width: 150px;
+	max-width: 100%;
+	margin-bottom: 10px;
+}
+
+.wood {
+	fill: #7a5838;
+}
+
+.stone {
+	fill: #94928c;
+}
+
+.wire {
+	fill: none;
+	stroke: #94928c;
+	stroke-width: 2;
+}
+
+.shot {
+	stroke: #fff;
+	stroke-width: 2;
+}
+
+.hit {
+	fill: #fff;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+th,
+td {
+	padding: 8px 0;
+	border-top: 1px solid var(--line);
+	text-align: left;
+}
+
+th {
+	padding-right: 48px;
+}
+
+@media (max-width: 860px) {
+	.home .logo {
+		width: min(420px, 100%);
+	}
+
+	.home p {
+		font-size: 18px;
+	}
+
+	.item {
+		font-size: 28px;
+	}
+
+	.item.first {
+		font-size: 38px;
+	}
+
+	.home::before {
+		background: rgb(0 0 0 / 0.62);
+	}
+
+	.guide {
+		display: block;
+		padding: 0 16px;
+	}
+
+	.guide header {
+		position: static;
+		padding-top: 24px;
+	}
+
+	.guide nav {
+		flex-flow: row wrap;
+		gap: 6px 18px;
+		margin-top: 18px;
+	}
+
+	.guide nav a.current {
+		border-color: transparent;
+		color: var(--dim);
+	}
+
+	.guide main {
+		padding: 32px 0 64px;
+	}
+
+	h1 {
+		font-size: 34px;
+	}
+
+	.parts dl {
+		grid-template-columns: 1fr;
+		gap: 0;
+		margin-top: 0;
+	}
+
+	figure {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		overflow: hidden;
+		padding: 8px 0;
+		background: var(--page);
+	}
+
+	figure svg {
+		transform-origin: 50% 40%;
+		transition: transform 0.25s;
+	}
+
+	figure[data-shown="door"] svg,
+	figure[data-shown="glass"] svg,
+	figure[data-shown="clip"] svg,
+	figure[data-shown="prop"] svg {
+		transform: scale(1.8);
+	}
+
+	.bullets {
+		grid-template-columns: 1fr 1fr;
+	}
+}

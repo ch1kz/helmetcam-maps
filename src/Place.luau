@@ -1,0 +1,237 @@
+local ChangeHistoryService = game:GetService("ChangeHistoryService")
+local Selection = game:GetService("Selection")
+local ServerStorage = game:GetService("ServerStorage")
+local Workspace = game:GetService("Workspace")
+
+local Systems = script.Parent.Systems
+local MapFormat = require(Systems.RoundSystem.MapFormat)
+
+-- Everything the plugin does to the open place.
+local Place = {}
+
+Place.codeAttribute = "MapCode"
+
+local NO_TERRAIN = "LeaveTerrain"
+
+local REACH = 400
+local AHEAD = 20
+local FLOOR_SLOPE = 0.5
+local OFF_WALL = 2
+local CRATE_WALL = 0.5
+
+Place.bullets = {
+	material = {},
+	hollow = {
+		depth = CRATE_WALL,
+	},
+	stop = {
+		tag = "BulletStop",
+	},
+	pass = {
+		tag = "BulletPassthrough",
+	},
+}
+
+function Place.record<T>(title: string, change: () -> T): T?
+	local recording = ChangeHistoryService:TryBeginRecording(title)
+	if recording == nil then return nil end
+
+	local ok, result = pcall(change)
+	ChangeHistoryService:FinishRecording(recording, if ok then Enum.FinishRecordingOperation.Commit else Enum.FinishRecordingOperation.Cancel)
+	if not ok then error(result, 0) end
+
+	return result
+end
+
+local function isMap(instance: Instance): boolean
+	return instance:IsA("Folder") and instance:GetAttribute(MapFormat.attribute) ~= nil
+end
+
+function Place.mapOf(instance: Instance?): Folder?
+	local current = instance
+
+	while current ~= nil and current ~= game do
+		if isMap(current) then return current :: Folder end
+		current = current.Parent
+	end
+
+	return nil
+end
+
+-- The map something is selected in, then the one worked on before, then whichever the place has.
+function Place.find(previous: Folder?): Folder?
+	for _, instance in Selection:Get() do
+		local map = Place.mapOf(instance)
+		if map ~= nil then return map end
+	end
+
+	if previous ~= nil and previous:IsDescendantOf(game) and isMap(previous) then return previous end
+
+	for _, root in { Workspace, ServerStorage } do
+		for _, child in root:GetChildren() do
+			if isMap(child) then return child :: Folder end
+		end
+	end
+
+	return nil
+end
+
+local function folderIn(parent: Instance, name: string): Folder
+	local found = parent:FindFirstChild(name)
+	if found ~= nil then return found :: Folder end
+
+	local made = Instance.new("Folder")
+	made.Name = name
+	made.Parent = parent
+
+	return made
+end
+
+local function folderAt(map: Folder, path: { string }): Folder
+	local folder = map
+	for _, name in path do folder = folderIn(folder, name) end
+
+	return folder
+end
+
+function Place.create(template: Folder): Folder?
+	return Place.record("New Helmetcam map", function()
+		local map = template:Clone()
+		local number = 1
+
+		map.Name = "MyMap"
+		while Workspace:FindFirstChild(map.Name) ~= nil do
+			number += 1
+			map.Name = `MyMap{number}`
+		end
+
+		map.Parent = Workspace
+		Selection:Set({ map })
+
+		return map
+	end)
+end
+
+function Place.rename(map: Folder, name: string)
+	if name == "" or name == map.Name then return end
+
+	Place.record("Rename the map", function()
+		map.Name = name
+	end)
+end
+
+-- The floor where the middle of the view looks, turned the way the camera looks. In front of a wall it is the floor
+-- below the wall; the walls nobody sees in the game do not count.
+local function aim(map: Folder): CFrame
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { map:FindFirstChild(MapFormat.folder.collision), map:FindFirstChild(MapFormat.folder.spawns) }
+
+	local camera = Workspace.CurrentCamera
+	local look = camera.CFrame.LookVector
+	local hit = Workspace:Raycast(camera.CFrame.Position, look * REACH, params)
+	local at = if hit ~= nil then hit.Position else camera.CFrame.Position + look * AHEAD
+
+	if hit == nil or hit.Normal.Y < FLOOR_SLOPE then
+		local above = if hit ~= nil then at + hit.Normal * OFF_WALL else at
+		local floor = Workspace:Raycast(above, -Vector3.yAxis * REACH, params)
+		at = if floor ~= nil then floor.Position else above
+	end
+
+	local flat = Vector3.new(look.X, 0, look.Z)
+
+	return CFrame.lookAlong(at, if flat.Magnitude > 1e-3 then flat.Unit else Vector3.zAxis)
+end
+
+local function nextName(group: Instance): string
+	local number = #group:GetChildren() + 1
+	while group:FindFirstChild(string.format("Spawn%02d", number)) ~= nil do number += 1 end
+
+	return string.format("Spawn%02d", number)
+end
+
+function Place.addSpawn(map: Folder, groupName: string)
+	Place.record("Add a spawn", function()
+		local group = folderAt(map, { MapFormat.folder.spawns, groupName })
+		local spot = Instance.new("SpawnLocation")
+
+		spot.Name = nextName(group)
+		spot.Anchored = true
+		spot.Neutral = true
+		spot.Size = Vector3.new(3, 1, 3)
+		spot.CFrame = aim(map) * CFrame.new(0, spot.Size.Y / 2, 0)
+		spot.Transparency = 0.5
+		spot.TopSurface = Enum.SurfaceType.Smooth
+		spot.Parent = group
+
+		Selection:Set({ spot })
+	end)
+end
+
+function Place.addSample(map: Folder, sample: PVInstance, folderName: string)
+	Place.record(`Add to {folderName}`, function()
+		local item = sample:Clone()
+		local box, size = nil, nil
+
+		if item:IsA("Model") then
+			box, size = item:GetBoundingBox()
+		else
+			box, size = (item :: BasePart).CFrame, (item :: BasePart).Size
+		end
+
+		item:PivotTo(aim(map) * CFrame.new(0, size.Y / 2, 0) * box:ToObjectSpace(item:GetPivot()))
+		item.Parent = folderAt(map, { folderName })
+
+		Selection:Set({ item })
+	end)
+end
+
+-- Parts and models only: a folder of the map has its place already.
+function Place.selected(): { Instance }
+	local items = {}
+
+	for _, instance in Selection:Get() do
+		if instance:IsA("BasePart") and not instance:IsA("Terrain") or instance:IsA("Model") and instance ~= Workspace then table.insert(items, instance) end
+	end
+
+	return items
+end
+
+function Place.move(map: Folder, path: { string }, items: { Instance })
+	Place.record(`Move to {table.concat(path, "/")}`, function()
+		local folder = folderAt(map, path)
+		for _, item in items do item.Parent = folder end
+	end)
+end
+
+function Place.setBullets(items: { Instance }, rule: { tag: string?, depth: number? })
+	Place.record("Set what bullets do", function()
+		for _, item in items do
+			for _, other in Place.bullets do
+				if other.tag ~= nil then item:RemoveTag(other.tag) end
+			end
+
+			if rule.tag ~= nil then item:AddTag(rule.tag) end
+			item:SetAttribute("PierceDepth", rule.depth)
+		end
+	end)
+end
+
+-- The terrain belongs to the place, not to the map: it can be another map's or a leftover.
+function Place.takesTerrain(map: Folder): boolean
+	return map:GetAttribute(NO_TERRAIN) ~= true
+end
+
+function Place.takeTerrain(map: Folder, takes: boolean)
+	Place.record("Terrain of the map", function()
+		map:SetAttribute(NO_TERRAIN, if takes then nil else true)
+	end)
+end
+
+function Place.setCode(map: Folder, code: string?)
+	Place.record("Remember the map code", function()
+		map:SetAttribute(Place.codeAttribute, code)
+	end)
+end
+
+return Place

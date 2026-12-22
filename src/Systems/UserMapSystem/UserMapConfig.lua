@@ -1,7 +1,7 @@
 local Config = {}
 
-Config.url = "https://helmetcam.fun"
-Config.site = "helmetcam.fun"
+Config.url = "https://maps.helmetcam.dev"
+Config.site = "maps.helmetcam.dev"
 
 -- The key the map server knows the game by lives in Creator Dashboard > Secrets. Studio has no secrets of the live
 -- game, there both come from attributes of ServerStorage.

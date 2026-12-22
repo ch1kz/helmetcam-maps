@@ -1,7 +1,7 @@
 # Helmetcam maps
 
 The Roblox Studio plugin for making maps for [Helmetcam](https://www.roblox.com/games/124079485347539).
-[How to make a map](https://ch1kz.github.io/helmetcam-maps/guide.html)
+[How to make a map](https://helmetcam.dev/guide.html)
 
 ## Build
 

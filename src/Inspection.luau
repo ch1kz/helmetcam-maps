@@ -78,21 +78,21 @@ local function leftOutOf(map: Folder, report, add: (string, string, { Instance }
 
 	for _, class in classes do
 		local advice = ADVICE[class]
-		add("warning", `{report.skipped[class]} {class} will be missing{if advice ~= nil then `: {advice}` else ""}.`, instancesOf(map, class))
+		add("warning", `{report.skipped[class]} {class} will not be in the game{if advice ~= nil then `: {advice}` else ""}.`, instancesOf(map, class))
 	end
 
 	for _, name in report.leftOut do
 		local reason = if name == MapFormat.folder.terrain then "the terrain comes from the place itself" else "maps of players go without it"
-		add("warning", `The {name} folder will be missing: {reason}.`)
+		add("warning", `The {name} folder will not be in the game: {reason}.`)
 	end
 
-	if #report.badAssets > 0 then add("warning", `Files on this computer instead of Roblox assets, upload them first: {#report.badAssets}, such as {report.badAssets[1]}`) end
+	if #report.badAssets > 0 then add("warning", `{#report.badAssets} files are on this computer and not on Roblox. Upload them to Roblox. Example: {report.badAssets[1]}`) end
 end
 
 local function unionsOf(report, add: (string, string, { Instance }?) -> ())
 	local lost, long = report.lostUnions, report.longTexts
-	if #lost > 0 then add("warning", `{MapReview.count(#lost, "union")} will be missing: Studio does not take them apart into plain parts. Export them and import them back as meshes.`, lost) end
-	if #long > 0 then add("warning", `{MapReview.count(#long, "text")} will be cut at {MapSchema.limits.textLength} letters.`, long) end
+	if #lost > 0 then add("warning", `{MapReview.count(#lost, "union")} will not be in the game: Studio cannot separate them into parts. Export them and import them as meshes.`, lost) end
+	if #long > 0 then add("warning", `{MapReview.count(#long, "text")} will be cut after {MapSchema.limits.textLength} characters.`, long) end
 
 	-- A running game may not write this one property of a union.
 	local smooth = {}
@@ -101,10 +101,10 @@ local function unionsOf(report, add: (string, string, { Instance }?) -> ())
 		if union.SmoothingAngle > 0 then table.insert(smooth, union) end
 	end
 
-	if #smooth > 0 then add("warning", `{MapReview.count(#smooth, "union")} will lose SmoothingAngle, edges will look sharp.`, smooth) end
+	if #smooth > 0 then add("warning", `{MapReview.count(#smooth, "union")} will lose SmoothingAngle. The edges will be sharp.`, smooth) end
 
 	local changed = Unions.changed(report.solids, report.unions)
-	if #changed > 0 then add("warning", `{MapReview.count(#changed, "union")} will look different: stretched after the parts were joined. Separate them, stretch the parts and join them again.`, changed) end
+	if #changed > 0 then add("warning", `{MapReview.count(#changed, "union")} will look different: the size was changed after the union was made. Separate the union, change the parts and make the union again.`, changed) end
 end
 
 local function heavinessOf(summary: MapReview.Summary, add: (string, string) -> ())
@@ -113,21 +113,21 @@ local function heavinessOf(summary: MapReview.Summary, add: (string, string) -> 
 	for field, what in HEAVY do
 		local most = (MapSchema.heavy :: any)[field]
 		local count = (summary :: any)[field]
-		if count > most then table.insert(heavy, `{count} {what} instead of {most}`) end
+		if count > most then table.insert(heavy, `{count} {what} (maximum {most})`) end
 	end
 
 	if #heavy == 0 then return end
 
 	table.sort(heavy)
-	add("warning", `Phones will have a hard time here: {table.concat(heavy, ", ")}.`)
+	add("warning", `More than the recommended maximum for phones: {table.concat(heavy, ", ")}.`)
 end
 
 local function spawnsOf(summary: MapReview.Summary, add: (string, string) -> ())
 	local everyone = summary.spawns[MapFormat.everyone]
 	local first, second = summary.spawns[MapFormat.sides[1]], summary.spawns[MapFormat.sides[2]]
 
-	if everyone > 0 and everyone < SPAWNS then add("warning", `{everyone} spawns in FFA, a full server wants {SPAWNS}.`) end
-	if first > 0 and second > 0 and math.min(first, second) < SIDE_SPAWNS then add("warning", `{first} and {second} spawns for the teams, a full server wants {SIDE_SPAWNS} on each side.`) end
+	if everyone > 0 and everyone < SPAWNS then add("warning", `{everyone} spawn points in FFA. The recommended number is {SPAWNS}.`) end
+	if first > 0 and second > 0 and math.min(first, second) < SIDE_SPAWNS then add("warning", `{first} and {second} spawn points for the teams. The recommended number is {SIDE_SPAWNS} for each team.`) end
 end
 
 function Inspection.run(map: Folder): Result
@@ -164,7 +164,7 @@ function Inspection.run(map: Folder): Result
 	for _, finding in findings do ready = ready and finding.kind ~= "problem" end
 
 	local loose = MapFormat.looseParts(map)
-	if #loose > 0 then add("warning", `Not anchored, will fall: {MapReview.count(#loose, "part")}.`, loose) end
+	if #loose > 0 then add("warning", `{MapReview.count(#loose, "part")} not anchored. Parts that are not anchored fall.`, loose) end
 
 	spawnsOf(summary, add)
 	heavinessOf(summary, add)
@@ -173,7 +173,7 @@ function Inspection.run(map: Folder): Result
 		leftOutOf(map, report, add)
 		unionsOf(report, add)
 
-		if report.terrain.missed then add("warning", "Some terrain will be missing: it stands apart, away from the parts of the map.") end
+		if report.terrain.missed then add("warning", "Some terrain will not be in the game: it is too far from the parts of the map.") end
 	end
 
 	add("fact", `{MapReview.describe(summary)}.`)
@@ -182,7 +182,7 @@ function Inspection.run(map: Folder): Result
 	if hasTerrain then
 		table.insert(findings, {
 			kind = "fact",
-			text = if takesTerrain then "The terrain of this place goes with the map." else "The terrain of this place stays out of the map.",
+			text = if takesTerrain then "The terrain of this place is included in the map." else "The terrain of this place is not included in the map.",
 			switchesTerrain = true,
 		})
 	end

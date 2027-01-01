@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cara membuat map - Helmetcam</title>
-<meta name="description" content="Buat map sendiri untuk Helmetcam di Roblox Studio.">
+<title>Panduan map Helmetcam - Helmetcam</title>
+<meta name="description" content="Aturan dan alat untuk map Helmetcam di Roblox Studio.">
 <link rel="alternate" hreflang="en" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" hreflang="ru" href="https://helmetcam.dev/ru/guide.html">
 <link rel="alternate" hreflang="es" href="https://helmetcam.dev/es/guide.html">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" type="text/markdown" href="/id/guide.md">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=36dd0153">
-<script src="/site.js?v=36dd0153"></script>
+<link rel="stylesheet" href="/style.css?v=f0b8ae68">
+<script src="/site.js?v=f0b8ae68"></script>
 </head>
 <body class="guide">
 <header>
@@ -25,318 +25,279 @@
 <details class="contents" open>
 <summary>Daftar isi</summary>
 <a href="#install">Memasang plugin</a>
-<a href="#start">Map pertamamu</a>
-<a href="#ai">Membangun dengan AI</a>
-<a href="#folders">Folder</a>
-<a href="#new">Map baru lewat skrip</a>
+<a href="#start">Membuat map</a>
+<a href="#upload">Mengunggah map</a>
+<a href="#play">Memainkan map</a>
+<a href="#ai">Menggunakan AI</a>
+<a href="#folders">Folder map</a>
 <a href="#sizes">Ukuran</a>
-<a href="#spawns">Titik spawn</a>
-<a href="#doors">Pintu dan rolling door</a>
+<a href="#spawns">Titik muncul</a>
+<a href="#doors">Pintu dan gerbang</a>
 <a href="#glass">Kaca</a>
 <a href="#bullets">Peluru</a>
-<a href="#walls">Dinding tak terlihat</a>
 <a href="#lights">Lampu</a>
-<a href="#lighting">Waktu dan langit</a>
-<a href="#terrain">Terrain</a>
-<a href="#meshes">Mesh, union, dan tekstur</a>
-<a href="#signs">Papan tulisan</a>
-<a href="#sounds">Suara dan efek</a>
-<a href="#seats">Tempat duduk</a>
-<a href="#allowed">Yang diterima game</a>
+<a href="#lighting">Pencahayaan</a>
+<a href="#objects">Objek lain</a>
+<a href="#allowed">Objek yang diizinkan</a>
 <a href="#limits">Batas</a>
-<a href="#check">Memeriksa tanpa plugin</a>
-<a href="#play">Mengunggah dan bermain</a>
-<a href="#trouble">Kalau ada yang salah</a>
+<a href="#check">Pemeriksaan tanpa plugin</a>
+<a href="#trouble">Pemecahan masalah</a>
 </details>
 <main data-copy-code="Salin" data-done="Tersalin">
-<h1>Cara membuat map</h1>
+<h1>Panduan map Helmetcam</h1>
 <div class="actions">
 <a href="/HelmetcamMaps.rbxm" download>Unduh plugin</a>
 <button type="button" data-copy="/id/guide.md" data-done="Tersalin">Salin untuk AI</button>
 </div>
-<p>Semua di sini bisa dikerjakan dengan dua cara: lewat tombol di jendela plugin, atau manual dengan folder, atribut, dan tag. Cara kedua tidak butuh jendela plugin, jadi AI yang bekerja di Studio bisa membangun satu map penuh.</p>
-<p>Plugin ini berbahasa Inggris, jadi nama tombol di sini ditulis sama seperti di plugin.</p>
+<p>Panduan ini berisi aturan untuk map Helmetcam. Panduan ini menjelaskan cara memeriksa, mengunggah, dan memainkan map. Panduan ini tidak menjelaskan cara membangun di Roblox Studio.</p>
+<p>Antarmuka plugin menggunakan bahasa Inggris. Nama tombol tidak diterjemahkan.</p>
 <h2 id="install">Memasang plugin</h2>
 <ol>
 <li>Unduh <a href="/HelmetcamMaps.rbxm">HelmetcamMaps.rbxm</a>.</li>
-<li>Di Studio buka tab <strong>Plugins</strong>, klik <strong>Plugins Folder</strong>, lalu taruh file itu di sana. Di Windows foldernya <code>%localappdata%\Roblox\Plugins</code>.</li>
-<li>Mulai ulang Studio. Di tab Plugins muncul tombol <strong>Maps</strong>.</li>
+<li>Buka Roblox Studio.</li>
+<li>Buka tab <strong>Plugins</strong>.</li>
+<li>Klik <strong>Plugins Folder</strong>.</li>
+<li>Letakkan file di folder ini.</li>
+<li>Tutup Studio, lalu buka kembali.</li>
+<li>Pastikan tab <strong>Plugins</strong> menampilkan tombol <strong>Maps</strong>.</li>
 </ol>
-<p>Plugin dibutuhkan untuk mengunggah map. Membangunnya bisa tanpa plugin.</p>
-<h2 id="start">Map pertamamu</h2>
+<h2 id="start">Membuat map</h2>
 <ol>
-<li>Buka place apa saja di Studio, Baseplate kosong juga bisa. Hapus lantainya.</li>
-<li>Klik <strong>Maps</strong>, lalu <strong>New map</strong>. Muncul rumah kecil dengan pintu, jendela, pagar, dan titik spawn.</li>
-<li>Ubah sesukamu, atau hapus yang tidak perlu dan bangun punyamu sendiri.</li>
-<li>Klik <strong>Check only</strong>. Baris merah harus diperbaiki, baris kuning hanya saran.</li>
-<li>Klik <strong>Upload</strong> dan salin kodenya.</li>
-<li>Masuk ke server privatmu di Helmetcam, tekan <strong>F2</strong>, buka <strong>Match</strong>, dan masukkan kodenya.</li>
+<li>Buka sebuah place di Studio.</li>
+<li>Klik <strong>Maps</strong>. Jendela plugin terbuka.</li>
+<li>Klik <strong>New map</strong>. Plugin menambahkan folder map dengan contoh.</li>
+<li>Bangun map Anda di folder ini. Patuhi aturan dalam panduan ini.</li>
+<li>Hapus contoh yang tidak Anda gunakan.</li>
+<li>Klik <strong>Check only</strong>.</li>
+<li>Perbaiki penyebab setiap baris merah. Map dengan baris merah tidak dapat diunggah.</li>
+<li>Baca setiap baris kuning. Baris kuning menunjukkan kemungkinan masalah.</li>
 </ol>
-<h2 id="ai">Membangun dengan AI</h2>
-<p>AI itu harus bisa menjalankan kode di Studio milikmu: asisten bawaan Roblox, atau AI lain yang tersambung lewat <a href="https://create.roblox.com/docs/studio/mcp">server MCP Studio</a>. Kalau AI-mu hanya bisa menulis teks, tempel sendiri kodenya ke <strong>Command Bar</strong>.</p>
-<p>Berikan dulu panduan ini. Tombol <strong>Salin untuk AI</strong> di atas menyalin semuanya, atau kirim tautan <code>https://helmetcam.dev/id/guide.md</code>. Lalu tulis apa yang kamu mau, misalnya:</p>
-<pre><code class="language-text">Baca https://helmetcam.dev/id/guide.md dan buat map Helmetcam di place yang terbuka di Studio:
-pom bensin kecil di malam hari, dengan toko, garasi, dan pagar di sekelilingnya.
-Setelah selesai jalankan pemeriksaan dari panduan dan perbaiki semua yang ditemukan.
-</code></pre>
-<p>Yang harus dilakukan AI:</p>
+<h2 id="upload">Mengunggah map</h2>
 <ol>
-<li>Menjalankan <a href="#new">skrip map baru</a>, atau mulai dari folder map yang sudah ada.</li>
-<li>Membangun di <a href="#folders">folder</a> yang benar. Semua part di-anchor (<code>Anchored</code>).</li>
-<li>Hanya memakai <a href="#allowed">class, tag, dan atribut</a> yang diterima game. Tidak ada skrip di dalam map.</li>
-<li>Menaruh titik spawn di lantai, dengan ruang kosong di sekitarnya.</li>
-<li>Menjalankan <a href="#check">pemeriksaan</a> dan memperbaiki semua error.</li>
-<li>Memintamu mengunggah map. Tombol itu ada di jendela plugin dan hanya kamu yang bisa menekannya.</li>
+<li>Klik <strong>Upload</strong>.</li>
+<li>Jika Studio meminta akses ke helmetcam.dev, berikan izin.</li>
+<li>Salin kode map. Kode terdiri dari enam karakter.</li>
 </ol>
-<h2 id="folders">Folder</h2>
-<p>Satu map adalah satu <code>Folder</code> di <code>Workspace</code> atau <code>ServerStorage</code>. Nama folder adalah nama map. Folder itu punya atribut <code>Format</code> dengan angka 1, begitulah plugin menemukannya.</p>
-<pre><code class="language-text">MyMap            Folder, atribut Format = 1
-  Spawns         wajib
-    FFA          SpawnLocation untuk semua
-    SideA        SpawnLocation satu tim
-    SideB        SpawnLocation tim lawan
-  World          wajib, lantai dan dinding
-  Props          perabot, peti, mobil
-  Doors          pintu dan rolling door
-  Glass          jendela yang bisa pecah
-  Lights         lampu
-  Sounds         suara
-  Collision
-    Clip         dinding khusus pemain
-    Barriers     batas map
-  Lighting       waktu, langit, efek
-</code></pre>
-<p>Di tingkat teratas hanya boleh ada nama-nama ini, masing-masing satu. Lewati yang tidak kamu perlukan. Di dalam folder kamu boleh membuat folder sendiri sebanyak apa pun.</p>
-<p>Dengan plugin: pilih part atau model, lalu klik jenisnya.</p>
+<p>Plugin juga menulis kode di atribut <code>MapCode</code> pada folder map.</p>
+<p>Untuk memperbarui map, klik <strong>Upload the update</strong>. Kode tidak berubah. Gunakan komputer yang sama dan akun Roblox yang sama.</p>
+<p>Untuk mendapatkan kode baru bagi map yang sama, klik <strong>Upload as a new map</strong>.</p>
+<h2 id="play">Memainkan map</h2>
+<p>Map ini hanya dapat dimainkan di server pribadi. Hanya pemilik dan administrator server yang dapat memuat map.</p>
+<ol>
+<li>Jalankan server pribadi Anda di Helmetcam.</li>
+<li>Tekan <strong>F2</strong>.</li>
+<li>Buka tab <strong>Match</strong>.</li>
+<li>Masukkan kode map.</li>
+</ol>
+<p>Anda juga dapat menggunakan perintah. Buka tab <strong>Console</strong> dan masukkan salah satu perintah berikut:</p>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>Tombol</th>
-<th>Manual: pindahkan ke</th>
+<th>Perintah</th>
+<th>Hasil</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A door</td>
-<td><code>Doors</code></td>
+<td><code>load 7KQ2MX</code></td>
+<td>Memuat map</td>
 </tr>
 <tr>
-<td>Breakable glass</td>
-<td><code>Glass</code></td>
+<td><code>load 7KQ2MX ffa</code></td>
+<td>Memuat map dalam mode semua lawan semua</td>
 </tr>
 <tr>
-<td>A wall for players only</td>
-<td><code>Collision/Clip</code></td>
+<td><code>load 7KQ2MX tdm</code></td>
+<td>Memuat map dalam mode tim</td>
 </tr>
 <tr>
-<td>The edge of the map</td>
-<td><code>Collision/Barriers</code></td>
-</tr>
-<tr>
-<td>A prop</td>
-<td><code>Props</code></td>
-</tr>
-<tr>
-<td>Part of the world</td>
-<td><code>World</code></td>
+<td><code>load 7KQ2MX gungame</code></td>
+<td>Memuat map dalam mode Gun Game</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>World</code> dan <code>Props</code> bekerja sama saja di game, dua folder itu hanya supaya rapi.</p>
-<h2 id="new">Map baru lewat skrip</h2>
-<p>Hasilnya sama seperti <strong>New map</strong>: lantai, rumah, pintu, jendela, peti, pagar, batas map, spawn 16 + 8 + 8, dan cahaya. Tempel ke Command Bar atau biarkan AI menjalankannya.</p>
-<pre><code class="language-luau">local NAME = &quot;MyMap&quot;
-local YARD = 160
-
-local map = Instance.new(&quot;Folder&quot;)
-map.Name = NAME
-map:SetAttribute(&quot;Format&quot;, 1)
-
-local function folder(parent, name)
-    local made = Instance.new(&quot;Folder&quot;)
-    made.Name = name
-    made.Parent = parent
-    return made
-end
-
-local function part(parent, name, size, position, material, color)
-    local made = Instance.new(&quot;Part&quot;)
-    made.Name = name
-    made.Anchored = true
-    made.Size = size
-    made.Position = position
-    made.Material = material
-    made.Color = color
-    made.TopSurface = Enum.SurfaceType.Smooth
-    made.BottomSurface = Enum.SurfaceType.Smooth
-    made.Parent = parent
-    return made
-end
-
-local GREY = Color3.fromRGB(148, 146, 140)
-local BROWN = Color3.fromRGB(122, 88, 56)
-local WHITE = Color3.fromRGB(196, 190, 176)
-
--- The top of the floor is at Y = 0.
-local world = folder(map, &quot;World&quot;)
-part(world, &quot;Ground&quot;, Vector3.new(YARD, 1, YARD), Vector3.new(0, -0.5, 0), Enum.Material.Concrete, GREY)
-
-local house = folder(world, &quot;House&quot;)
-local function wall(x, y, z, width, height, depth)
-    part(house, &quot;Wall&quot;, Vector3.new(width, height, depth), Vector3.new(x, y, z), Enum.Material.Plaster, WHITE)
-end
-
--- Front wall with a doorway 4 wide and 8 high, back wall with a window.
-wall(-9, 6, -10, 14, 12, 1)
-wall(9, 6, -10, 14, 12, 1)
-wall(0, 10, -10, 4, 4, 1)
-wall(-9.5, 6, 10, 13, 12, 1)
-wall(9.5, 6, 10, 13, 12, 1)
-wall(0, 1.5, 10, 6, 3, 1)
-wall(0, 10, 10, 6, 4, 1)
-wall(-15.5, 6, 0, 1, 12, 19)
-wall(15.5, 6, 0, 1, 12, 19)
-part(house, &quot;Roof&quot;, Vector3.new(32, 1, 21), Vector3.new(0, 12.5, 0), Enum.Material.Concrete, GREY)
-
-local doors = folder(map, &quot;Doors&quot;)
-local door = part(doors, &quot;FrontDoor&quot;, Vector3.new(3.8, 7.8, 0.3), Vector3.new(0, 4, -10), Enum.Material.Wood, BROWN)
-door:SetAttribute(&quot;DoorClass&quot;, &quot;Wooden&quot;)
-door:SetAttribute(&quot;HingeSide&quot;, &quot;Left&quot;)
-
-local glass = folder(map, &quot;Glass&quot;)
-local window = part(glass, &quot;Window&quot;, Vector3.new(6, 5, 0.2), Vector3.new(0, 5.5, 10), Enum.Material.Glass, WHITE)
-window.Transparency = 0.6
-
-local props = folder(map, &quot;Props&quot;)
-local crate = part(props, &quot;Crate&quot;, Vector3.new(4, 4, 4), Vector3.new(-24, 2, 6), Enum.Material.WoodPlanks, BROWN)
-crate:SetAttribute(&quot;PierceDepth&quot;, 0.5)
-
-local fence = folder(props, &quot;Fence&quot;)
-fence:AddTag(&quot;BulletPassthrough&quot;)
-for index = 0, 12 do
-    part(fence, &quot;Rail&quot;, Vector3.new(0.15, 6, 0.15), Vector3.new(-33 + index * 1.5, 3, 28), Enum.Material.Metal, GREY)
-end
-
-local lights = folder(map, &quot;Lights&quot;)
-local lamp = part(lights, &quot;Lamp&quot;, Vector3.new(4, 0.2, 1), Vector3.new(0, 11.9, 0), Enum.Material.Neon, WHITE)
-local light = Instance.new(&quot;SpotLight&quot;)
-light.Face = Enum.NormalId.Bottom
-light.Angle = 120
-light.Range = 24
-light.Brightness = 2
-light.Parent = lamp
-
-local collision = folder(map, &quot;Collision&quot;)
-local clip = folder(collision, &quot;Clip&quot;)
-part(clip, &quot;FenceClip&quot;, Vector3.new(18.5, 7, 0.4), Vector3.new(-24, 3.5, 28), Enum.Material.SmoothPlastic, GREY).Transparency = 0.7
-
-local barriers = folder(collision, &quot;Barriers&quot;)
-for _, side in { -1, 1 } do
-    part(barriers, &quot;Edge&quot;, Vector3.new(YARD, 60, 1), Vector3.new(0, 30, side * YARD / 2), Enum.Material.SmoothPlastic, GREY).Transparency = 0.8
-    part(barriers, &quot;Edge&quot;, Vector3.new(1, 60, YARD), Vector3.new(side * YARD / 2, 30, 0), Enum.Material.SmoothPlastic, GREY).Transparency = 0.8
-end
-
-local spawns = folder(map, &quot;Spawns&quot;)
-local groups = {
-    FFA = folder(spawns, &quot;FFA&quot;),
-    SideA = folder(spawns, &quot;SideA&quot;),
-    SideB = folder(spawns, &quot;SideB&quot;),
-}
-
-local function spawnAt(group, x, z, lookX, lookZ)
-    local spot = Instance.new(&quot;SpawnLocation&quot;)
-    spot.Name = string.format(&quot;Spawn%02d&quot;, #groups[group]:GetChildren() + 1)
-    spot.Anchored = true
-    spot.Neutral = true
-    spot.Size = Vector3.new(3, 1, 3)
-    spot.CFrame = CFrame.lookAt(Vector3.new(x, 0.5, z), Vector3.new(lookX, 0.5, lookZ))
-    spot.Transparency = 0.5
-    spot.Parent = groups[group]
-end
-
-for index = 0, 15 do
-    local angle = index / 16 * math.pi * 2
-    spawnAt(&quot;FFA&quot;, math.cos(angle) * 50, math.sin(angle) * 50, 0, 0)
-end
-for index = 0, 7 do
-    local x = -28 + index * 8
-    spawnAt(&quot;SideA&quot;, x, -70, x, 0)
-    spawnAt(&quot;SideB&quot;, x, 70, x, 0)
-end
-
-local lighting = folder(map, &quot;Lighting&quot;)
-lighting:SetAttribute(&quot;ClockTime&quot;, 14.5)
-lighting:SetAttribute(&quot;Brightness&quot;, 2)
-lighting:SetAttribute(&quot;Ambient&quot;, Color3.fromRGB(70, 70, 72))
-lighting:SetAttribute(&quot;OutdoorAmbient&quot;, Color3.fromRGB(120, 122, 128))
-
-map.Parent = workspace
-print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
-</code></pre>
-<p>Kamu juga bisa mengunduh map awal dari plugin: <a href="/MapTemplate.rbxm">MapTemplate.rbxm</a>. Klik kanan Workspace, <strong>Insert from File</strong>.</p>
+<h2 id="ai">Menggunakan AI</h2>
+<p>AI dapat membuat map tanpa jendela plugin. AI harus dapat menjalankan kode di Studio. Gunakan Roblox Assistant atau <a href="https://create.roblox.com/docs/studio/mcp">server MCP Studio</a>.</p>
+<ol>
+<li>Klik <strong>Salin untuk AI</strong> di bagian atas halaman ini. Teks ini juga berisi data dan skrip untuk AI.</li>
+<li>Berikan teks tersebut kepada AI.</li>
+<li>Beri tahu AI map apa yang harus dibuat.</li>
+<li>Lakukan <a href="#check">pemeriksaan</a> map.</li>
+<li>Klik <strong>Upload</strong> di jendela plugin. AI tidak dapat melakukan langkah ini.</li>
+</ol>
+<p>Anda juga dapat memberikan tautan ini kepada AI: <code>https://helmetcam.dev/id/guide.md</code></p>
+<h2 id="folders">Folder map</h2>
+<p>Map adalah satu <code>Folder</code> di <code>Workspace</code> atau di <code>ServerStorage</code>. Nama folder adalah nama map. Folder harus memiliki atribut <code>Format</code> dengan angka 1.</p>
+<p>Letakkan setiap objek di folder yang benar:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Isi</th>
+<th>Tombol plugin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>World</code></td>
+<td>Lantai, dinding, dan bangunan. Folder ini wajib jika map tidak memiliki terrain.</td>
+<td><strong>Part of the world</strong></td>
+</tr>
+<tr>
+<td><code>Props</code></td>
+<td>Perabot, kendaraan, dan objek lain</td>
+<td><strong>A prop</strong></td>
+</tr>
+<tr>
+<td><code>Spawns/<wbr>FFA</code></td>
+<td>Titik muncul untuk semua pemain. Folder ini wajib.</td>
+<td><strong>Spawn</strong></td>
+</tr>
+<tr>
+<td><code>Spawns/<wbr>SideA</code></td>
+<td>Titik muncul tim A</td>
+<td><strong>Team A spawn</strong></td>
+</tr>
+<tr>
+<td><code>Spawns/<wbr>SideB</code></td>
+<td>Titik muncul tim B</td>
+<td><strong>Team B spawn</strong></td>
+</tr>
+<tr>
+<td><code>Doors</code></td>
+<td>Pintu dan gerbang</td>
+<td><strong>A door</strong></td>
+</tr>
+<tr>
+<td><code>Glass</code></td>
+<td>Kaca yang dapat pecah</td>
+<td><strong>Breakable glass</strong></td>
+</tr>
+<tr>
+<td><code>Lights</code></td>
+<td>Lampu</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Sounds</code></td>
+<td>Suara</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Collision</code></td>
+<td>Dinding tak terlihat yang menghentikan pemain dan peluru</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Collision/<wbr>Clip</code></td>
+<td>Dinding tak terlihat yang hanya menghentikan pemain</td>
+<td><strong>A wall for players only</strong></td>
+</tr>
+<tr>
+<td><code>Collision/<wbr>Barriers</code></td>
+<td>Batas map. Batas ini hanya menghentikan pemain.</td>
+<td><strong>The edge of the map</strong></td>
+</tr>
+<tr>
+<td><code>Lighting</code></td>
+<td>Waktu, langit, dan efek</td>
+<td><strong>Copy from Lighting</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Untuk memindahkan objek dengan plugin, pilih objek lalu klik tombolnya. Tombol titik muncul menambahkan titik baru di tengah tampilan.</p>
+<ul>
+<li>Di tingkat teratas, gunakan hanya nama folder dari tabel ini.</li>
+<li>Gunakan setiap nama hanya satu kali.</li>
+<li>Anda dapat menambahkan folder lain di dalam folder ini.</li>
+<li><code>World</code> dan <code>Props</code> memiliki fungsi yang sama di dalam game.</li>
+<li>Aktifkan <code>Anchored</code> pada semua part. Part tanpa <code>Anchored</code> jatuh saat ronde dimulai.</li>
+</ul>
 <h2 id="sizes">Ukuran</h2>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>Apa</th>
-<th>Stud</th>
+<th>Item</th>
+<th>Ukuran</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Pemain berdiri</td>
-<td>tinggi 5</td>
+<td>Tinggi 5 stud</td>
 </tr>
 <tr>
 <td>Pemain jongkok</td>
-<td>tinggi 4</td>
+<td>Tinggi 4 stud</td>
 </tr>
 <tr>
-<td>Lubang pintu</td>
-<td>lebar 4, tinggi 8</td>
+<td>Bukaan pintu</td>
+<td>Lebar 4 stud, tinggi 8 stud</td>
 </tr>
 <tr>
-<td>Lorong sempit</td>
-<td>lebar minimal 3</td>
+<td>Lorong</td>
+<td>Lebar 3 stud atau lebih</td>
 </tr>
 <tr>
-<td>Langit-langit</td>
-<td>11 sampai 12</td>
+<td>Jendela yang dapat dilewati pemain</td>
+<td>Ambang pada 3 stud. Bukaan 3 × 4 stud atau lebih.</td>
 </tr>
 <tr>
-<td>Jendela yang bisa dipanjat</td>
-<td>ambang di 3, lubang minimal lebar 3 dan tinggi 4</td>
+<td>Tinggi maksimum untuk memanjat dari lantai</td>
+<td>6 stud</td>
 </tr>
 <tr>
-<td>Tepi yang bisa dipanjat dari tanah</td>
-<td>sampai 6</td>
+<td>Tinggi maksimum untuk memanjat dengan lompatan</td>
+<td>9 stud</td>
 </tr>
 <tr>
-<td>Tepi yang bisa diraih dengan lompat</td>
-<td>sampai 9</td>
+<td>Jatuh yang menyebabkan cedera</td>
+<td>13 stud atau lebih</td>
 </tr>
 <tr>
-<td>Jatuh yang melukai</td>
-<td>mulai 13</td>
-</tr>
-<tr>
-<td>Jalan dan lari</td>
-<td>11 dan 17 stud per detik</td>
+<td>Kecepatan pemain</td>
+<td>11 stud per detik (berjalan), 17 stud per detik (berlari)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Satu stud kira-kira 33 cm. Bangun di sekitar titik 0, 0, 0. Semua yang ada di bawah Y = -500 akan dihapus.</p>
-<h2 id="spawns">Titik spawn</h2>
+<p>Satu stud kira-kira 33 cm. Game menghapus semua part di bawah Y = -500.</p>
+<h2 id="spawns">Titik muncul</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Jumlah yang disarankan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Spawns/<wbr>FFA</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>Spawns/<wbr>SideA</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>Spawns/<wbr>SideB</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li>16 <code>SpawnLocation</code> di <code>Spawns/FFA</code>. Lebih sedikit tetap jalan, tetapi di server penuh orang akan muncul berdekatan.</li>
-<li>8 di <code>Spawns/SideA</code> dan 8 di <code>Spawns/SideB</code>. Isi keduanya atau kosongkan keduanya. Tanpa itu game membagi spawn FFA menjadi dua.</li>
-<li>Pemain menghadap ke arah sisi depan spawn. Jangan hadapkan ke dinding.</li>
-<li>Taruh di dalam bangunan atau di balik perlindungan, supaya tidak ada yang mati begitu muncul.</li>
+<li>Gunakan hanya objek <code>SpawnLocation</code>.</li>
+<li>Letakkan setiap titik muncul di atas lantai.</li>
+<li>Sisi depan titik muncul menentukan arah pandang pemain.</li>
+<li>Isi <code>SideA</code> dan <code>SideB</code>, atau biarkan kedua folder kosong. Jika kosong, game membagi titik FFA untuk kedua tim.</li>
+<li>Titik muncul tidak terlihat di dalam game. Pemain dapat melewatinya.</li>
 </ul>
-<p>Dengan plugin: <strong>Spawn</strong>, <strong>Team A spawn</strong>, dan <strong>Team B spawn</strong> menaruh spawn di tempat yang kamu lihat. Manual: <code>SpawnLocation</code> berukuran 3 × 1 × 3 yang menempel di lantai. Di game spawn tidak terlihat dan bisa dilewati.</p>
-<h2 id="doors">Pintu dan rolling door</h2>
-<p>Taruh pintu dalam keadaan tertutup, di lubangnya, di folder <code>Doors</code>. Bisa satu part atau model dengan gagang dan kaca. Di dalam model yang berayun adalah <code>PrimaryPart</code>, atau part terbesar kalau tidak ada, dan sisanya menempel padanya. Sisakan celah sekitar 0.1 stud di tiap sisi. Tebal daun pintu maksimal 1.2 stud.</p>
-<p>Dua daun berdampingan di satu lubang otomatis menjadi pintu ganda.</p>
+<h2 id="doors">Pintu dan gerbang</h2>
+<p>Letakkan setiap pintu di folder <code>Doors</code> dalam posisi tertutup. Pintu adalah satu part atau satu model. Dalam model, daun pintu adalah <code>PrimaryPart</code>. Jika tidak ada <code>PrimaryPart</code>, daun pintu adalah part terbesar.</p>
+<ul>
+<li>Tebal maksimum daun pintu adalah 1.2 stud.</li>
+<li>Sisakan celah 0.1 stud antara daun pintu dan kusen.</li>
+<li>Dua daun pintu dalam satu bukaan otomatis menjadi pintu ganda.</li>
+</ul>
 <div class="wide"><table>
 <thead>
 <tr>
@@ -347,61 +308,53 @@ print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
 <tbody>
 <tr>
 <td><code>HingeSide</code></td>
-<td><code>Left</code> atau <code>Right</code>. Kalau engselnya di sisi yang salah, pakai yang lain.</td>
+<td><code>Left</code> atau <code>Right</code></td>
 </tr>
 <tr>
 <td><code>DoorClass</code></td>
-<td><code>Wooden</code>, <code>Metal</code>, <code>Double</code>, atau <code>Stall</code> (pintu ringan bilik toilet). Mengubah berat dan suaranya.</td>
+<td><code>Wooden</code>, <code>Metal</code>, <code>Double</code>, atau <code>Stall</code>. Menentukan berat dan suara.</td>
 </tr>
 <tr>
 <td><code>DoorLocked</code></td>
-<td><code>true</code> untuk pintu yang tidak pernah terbuka</td>
+<td><code>true</code>: pintu tidak terbuka</td>
 </tr>
 <tr>
 <td><code>DoorEdgeThickness</code></td>
-<td>Untuk daun tebal yang terbuka terlalu sedikit: tebal tepinya yang sebenarnya, dalam stud</td>
+<td>Tebal tepi pintu dalam stud. Gunakan jika pintu tebal tidak terbuka sepenuhnya.</td>
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-luau">local door = workspace.MyMap.Doors.FrontDoor
-door:SetAttribute(&quot;DoorClass&quot;, &quot;Metal&quot;)
-door:SetAttribute(&quot;HingeSide&quot;, &quot;Right&quot;)
-door:SetAttribute(&quot;DoorLocked&quot;, false)
-</code></pre>
-<p>Untuk engsel di tempat yang tidak biasa, tambahkan <code>Attachment</code> bernama <code>Hinge</code> ke daun pintu, dengan sumbu X mengarah ke atas.</p>
-<p>Rolling door adalah satu part di <code>Doors</code> dengan tag <code>Gate</code>. <code>GateTravel</code> adalah seberapa jauh terbuka dalam stud, <code>GateSpeed</code> kecepatannya. Dibuka dengan F, di rolling door itu sendiri atau di part dengan tag <code>GateButton</code>:</p>
-<pre><code class="language-luau">local doors = workspace.MyMap.Doors
-
-local gate = Instance.new(&quot;Part&quot;)
-gate.Name = &quot;Shutter&quot;
-gate.Anchored = true
-gate.Size = Vector3.new(12, 10, 0.4)
-gate.Position = Vector3.new(40, 5, 0)
-gate.Material = Enum.Material.Metal
-gate:AddTag(&quot;Gate&quot;)
-gate:SetAttribute(&quot;GateTravel&quot;, 9)
-gate:SetAttribute(&quot;GateSpeed&quot;, 4)
-gate.Parent = doors
-
-local button = Instance.new(&quot;Part&quot;)
-button.Name = &quot;ShutterButton&quot;
-button.Anchored = true
-button.Size = Vector3.new(0.6, 0.8, 0.3)
-button.Position = Vector3.new(47, 4, 0)
-button:AddTag(&quot;GateButton&quot;)
-button.Parent = doors
-
-local link = Instance.new(&quot;ObjectValue&quot;)
-link.Name = &quot;Gate&quot;
-link.Value = gate
-link.Parent = button
-</code></pre>
+<p>Untuk menentukan posisi engsel, tambahkan <code>Attachment</code> dengan nama <code>Hinge</code> ke daun pintu. Sumbu X-nya harus mengarah ke atas.</p>
+<p>Gerbang adalah satu part di <code>Doors</code> dengan tag <code>Gate</code>. Gerbang bergerak ke atas. Pemain membukanya dengan tombol <strong>F</strong>.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Atribut atau tag</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GateTravel</code></td>
+<td>Jarak gerak gerbang, dalam stud</td>
+</tr>
+<tr>
+<td><code>GateSpeed</code></td>
+<td>Kecepatan gerbang, dalam stud per detik</td>
+</tr>
+<tr>
+<td><code>GateButton</code></td>
+<td>Tag untuk part yang mengoperasikan gerbang. Tambahkan <code>ObjectValue</code> dengan nama <code>Gate</code> ke part ini. Atur nilainya ke gerbang tersebut.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="glass">Kaca</h2>
-<p>Taruh kaca di <code>Glass</code>. Kaca pecah karena peluru dan karena orang yang berlari atau melompat menembusnya.</p>
+<p>Letakkan setiap kaca di folder <code>Glass</code>. Peluru dan pemain memecahkan kaca.</p>
 <ul>
-<li>Hanya <code>Part</code> balok biasa, bukan mesh dan bukan union.</li>
-<li>Tebal maksimal 0.5 stud. Dengan <code>GlassBrittleness</code> maksimal 2.</li>
-<li>Satu kaca untuk satu lubang, menempel ke bingkai.</li>
+<li>Gunakan hanya <code>Part</code> dengan bentuk <code>Block</code>.</li>
+<li>Tebal maksimum adalah 0.5 stud. Jika kaca memiliki atribut <code>GlassBrittleness</code>, tebal maksimum adalah 2 stud.</li>
+<li>Gunakan satu kaca untuk setiap bukaan. Kaca harus menyentuh bingkai.</li>
+<li>Biarkan kaca pintu di dalam model pintu. Peluru menembus kaca ini.</li>
 </ul>
 <div class="wide"><table>
 <thead>
@@ -413,176 +366,227 @@ link.Parent = button
 <tbody>
 <tr>
 <td><code>GlassBrittleness</code></td>
-<td>Dari 0 sampai 1. Pada 0 peluru meninggalkan lubang dan retakan seperti di kaca depan mobil. Pada 1 kaca langsung hancur.</td>
+<td>Angka dari 0 sampai 1. Pada 0, peluru membuat lubang dan retakan. Pada 1, seluruh kaca pecah.</td>
 </tr>
 <tr>
 <td><code>GlassNoBodyBreak</code></td>
-<td><code>true</code>: peluru memecahkannya, orang tidak</td>
+<td><code>true</code>: hanya peluru yang memecahkan kaca</td>
 </tr>
 </tbody>
 </table></div>
-<p>Kaca di pintu tetap berada di model pintu, dengan material <code>Glass</code>. Peluru menembusnya.</p>
 <h2 id="bullets">Peluru</h2>
-<p>Biasanya kamu tidak perlu melakukan apa-apa: peluru menembus part atau tidak tergantung material dan tebalnya.</p>
+<p>Material dan tebal part menentukan apakah peluru menembusnya.</p>
 <div class="wide"><table>
 <thead>
 <tr>
 <th>Material</th>
-<th>Senapan menembus</th>
-<th>Pistol menembus</th>
+<th>Senapan</th>
+<th>Pistol</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Kayu, beton, bata, plester, plastik</td>
-<td>sekitar 1 stud</td>
-<td>sekitar 0.5</td>
+<td>1 stud</td>
+<td>0.5 stud</td>
 </tr>
 <tr>
 <td>Logam</td>
-<td>sekitar 0.5</td>
-<td>sekitar 0.2</td>
+<td>0.5 stud</td>
+<td>0.2 stud</td>
 </tr>
 <tr>
 <td>Kain, kulit, karet</td>
-<td>sekitar 0.8</td>
-<td>sekitar 0.4</td>
+<td>0.8 stud</td>
+<td>0.4 stud</td>
 </tr>
 </tbody>
 </table></div>
-<p>Ubah hanya di tempat yang hasilnya salah:</p>
+<p>Nilai ini adalah perkiraan. Untuk mengubah hasil pada suatu objek, gunakan salah satu pengaturan berikut:</p>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>Tombol</th>
-<th>Manual</th>
-<th>Untuk</th>
+<th>Tombol plugin</th>
+<th>Pengaturan</th>
+<th>Hasil</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Hollow</td>
-<td>atribut <code>PierceDepth</code> = 0.5</td>
-<td>Peti, loker, kulkas. Angkanya adalah berapa banyak material yang ditemui peluru, berapa pun ukurannya.</td>
+<td><strong>Hollow</strong></td>
+<td>Atribut <code>PierceDepth</code> = 0.5</td>
+<td>Game menggunakan tebal ini dalam perhitungan. Gunakan untuk kotak dan lemari.</td>
 </tr>
 <tr>
-<td>Never go through</td>
-<td>tag <code>BulletStop</code></td>
-<td>Perlindungan kokoh</td>
+<td><strong>Never go through</strong></td>
+<td>Tag <code>BulletStop</code></td>
+<td>Objek menghentikan semua peluru</td>
 </tr>
 <tr>
-<td>Fly through</td>
-<td>tag <code>BulletPassthrough</code></td>
-<td>Pagar, pegangan tangga, semak</td>
+<td><strong>Fly through</strong></td>
+<td>Tag <code>BulletPassthrough</code></td>
+<td>Semua peluru menembus objek. Gunakan untuk pagar.</td>
 </tr>
 <tr>
-<td>By material</td>
-<td>hapus semua ini</td>
-<td>Kembali seperti biasa</td>
+<td><strong>By material</strong></td>
+<td>Tanpa tag dan tanpa atribut</td>
+<td>Material menentukan hasilnya</td>
 </tr>
 </tbody>
 </table></div>
-<p>Di folder atau model, ini berlaku untuk semua isinya. Part yang punya pengaturan sendiri tetap memakai miliknya. Part yang langsung berada di <code>Collision</code> menahan semua peluru. Dengan tag <code>BulletPierce</code>, di sana pun material yang menentukan.</p>
-<pre><code class="language-luau">local map = workspace.MyMap
-
-map.Props.Crate:SetAttribute(&quot;PierceDepth&quot;, 0.5)
-map.World.House:AddTag(&quot;BulletStop&quot;)
-map.Props.Fence:AddTag(&quot;BulletPassthrough&quot;)
-</code></pre>
-<h2 id="walls">Dinding tak terlihat</h2>
-<p>Semua di <code>Collision</code> tidak terlihat di game. Selama membangun, beri warna dan buat setengah transparan.</p>
 <ul>
-<li><code>Collision/Clip</code>: hanya menahan pemain, peluru lewat. Untuk pagar, tumpukan barang, dan tangga yang susah dilewati.</li>
-<li><code>Collision/Barriers</code>: batas map. Juga hanya untuk pemain. Buat yang tinggi, pemain bisa memanjat.</li>
-<li>Langsung di <code>Collision</code>: menahan pemain dan peluru. Bentuk sederhana di dalam mesh yang rumit.</li>
+<li>Anda dapat menerapkan pengaturan pada folder atau model. Pengaturan itu berlaku untuk semua part di dalamnya.</li>
+<li>Pengaturan part memiliki prioritas di atas pengaturan foldernya.</li>
+<li>Part yang berada langsung di <code>Collision</code> menghentikan semua peluru. Agar material menentukan hasilnya, tambahkan tag <code>BulletPierce</code>.</li>
 </ul>
-<p>Tutup semua sisi map. Periksa atap juga: kalau bisa dipanjat, pasti ada yang naik.</p>
 <h2 id="lights">Lampu</h2>
-<p>Taruh <code>SpotLight</code>, <code>SurfaceLight</code>, atau <code>PointLight</code> di dalam part. Cahaya dengan bayangan adalah hal paling berat di map:</p>
+<p>Letakkan <code>SpotLight</code>, <code>SurfaceLight</code>, atau <code>PointLight</code> di dalam part. Cahaya dengan bayangan menurunkan performa game.</p>
 <ul>
-<li>Nyalakan <code>Shadows</code> hanya untuk lampu yang penting, dan hanya pada <code>SpotLight</code> dan <code>SurfaceLight</code> dengan <code>Angle</code> 120 atau kurang.</li>
-<li>Buat <code>Range</code> sekecil mungkin.</li>
+<li>Gunakan <code>Shadows</code> hanya untuk cahaya yang penting.</li>
+<li>Untuk cahaya dengan bayangan, gunakan <code>SpotLight</code> atau <code>SurfaceLight</code>. Nilai maksimum <code>Angle</code> adalah 120.</li>
 </ul>
-<p>Supaya lampu pecah saat ditembak, beri tag <code>Lamp</code> ke part yang berisi cahaya, tag <code>LampGlass</code> ke tabung yang menyala, dan angka yang sama di <code>LampId</code> untuk keduanya. Boleh juga part yang sama. <code>LampFlicker</code> membuatnya berkedip: <code>faulty</code> sesekali, <code>dying</code> hampir mati.</p>
-<pre><code class="language-luau">local lamp = workspace.MyMap.Lights.Lamp
-lamp:AddTag(&quot;Lamp&quot;)
-lamp:AddTag(&quot;LampGlass&quot;)
-lamp:SetAttribute(&quot;LampId&quot;, 1)
-lamp:SetAttribute(&quot;LampFlicker&quot;, &quot;faulty&quot;)
-</code></pre>
-<h2 id="lighting">Waktu dan langit</h2>
-<p>Folder <code>Lighting</code> berisi atribut dengan nama yang sama seperti properti layanan Lighting. Yang tidak ada tetap seperti di game. Layanan Lighting di place milikmu tidak mengubah apa pun di game.</p>
-<p><code>Ambient</code>, <code>Brightness</code>, <code>ClockTime</code>, <code>ColorShift_Bottom</code>, <code>ColorShift_Top</code>, <code>EnvironmentDiffuseScale</code>, <code>EnvironmentSpecularScale</code>, <code>ExposureCompensation</code>, <code>FogColor</code>, <code>FogEnd</code>, <code>FogStart</code>, <code>GeographicLatitude</code>, <code>GlobalShadows</code>, <code>OutdoorAmbient</code>, <code>ShadowSoftness</code></p>
-<p>Taruh <code>Sky</code>, <code>Atmosphere</code>, <code>BloomEffect</code>, <code>ColorCorrectionEffect</code>, <code>ColorGradingEffect</code>, dan <code>SunRaysEffect</code> di folder yang sama. Awan adalah <code>Configuration</code> bernama <code>Clouds</code> dengan atribut <code>Color</code>, <code>Cover</code>, <code>Density</code>, <code>Enabled</code>.</p>
-<pre><code class="language-luau">local lighting = workspace.MyMap.Lighting
-lighting:SetAttribute(&quot;ClockTime&quot;, 18.2)
-lighting:SetAttribute(&quot;Brightness&quot;, 1.5)
-lighting:SetAttribute(&quot;Ambient&quot;, Color3.fromRGB(50, 52, 60))
-lighting:SetAttribute(&quot;OutdoorAmbient&quot;, Color3.fromRGB(90, 95, 110))
+<p>Pemain dapat mematikan lampu dengan tembakan jika lampu memiliki pengaturan berikut:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Tag atau atribut</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Lamp</code></td>
+<td>Tag untuk part yang berisi cahaya</td>
+</tr>
+<tr>
+<td><code>LampGlass</code></td>
+<td>Tag untuk part yang harus terkena peluru. Bisa berupa part yang sama.</td>
+</tr>
+<tr>
+<td><code>LampId</code></td>
+<td>Angka yang sama pada kedua part</td>
+</tr>
+<tr>
+<td><code>LampFlicker</code></td>
+<td><code>faulty</code>: lampu kadang berkedip. <code>dying</code>: lampu hampir mati.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lighting">Pencahayaan</h2>
+<p>Game tidak membaca layanan Lighting dari place Anda. Game membaca folder <code>Lighting</code> pada map. Salin pengaturan ke folder ini.</p>
+<p><strong>Dengan plugin</strong></p>
+<ol>
+<li>Atur layanan Lighting di Studio.</li>
+<li>Klik <strong>Copy from Lighting</strong>.</li>
+</ol>
+<p>Plugin mengganti seluruh isi folder <code>Lighting</code>. Jika Anda mengubah layanan Lighting lagi, ulangi langkah ini.</p>
+<p><strong>Tanpa plugin</strong></p>
+<ol>
+<li>Tulis nama folder map di baris pertama skrip.</li>
+<li>Jalankan skrip di <strong>Command Bar</strong>.</li>
+</ol>
+<pre><code class="language-luau">local map = workspace:FindFirstChild(&quot;MyMap&quot;) or game.ServerStorage:FindFirstChild(&quot;MyMap&quot;)
+assert(map, &quot;Write the name of your map folder in the first line&quot;)
 
-local air = Instance.new(&quot;Atmosphere&quot;)
-air.Density = 0.35
-air.Haze = 1.5
-air.Parent = lighting
+local SETTINGS = string.split(&quot;Ambient Brightness ClockTime ColorShift_Bottom ColorShift_Top EnvironmentDiffuseScale EnvironmentSpecularScale ExposureCompensation FogColor FogEnd FogStart GeographicLatitude GlobalShadows OutdoorAmbient ShadowSoftness&quot;, &quot; &quot;)
+local CLOUDS = string.split(&quot;Color Cover Density Enabled&quot;, &quot; &quot;)
+local EFFECTS = { &quot;Sky&quot;, &quot;Atmosphere&quot;, &quot;BloomEffect&quot;, &quot;ColorCorrectionEffect&quot;, &quot;ColorGradingEffect&quot;, &quot;SunRaysEffect&quot; }
 
-local clouds = Instance.new(&quot;Configuration&quot;)
-clouds.Name = &quot;Clouds&quot;
-clouds:SetAttribute(&quot;Cover&quot;, 0.7)
-clouds:SetAttribute(&quot;Density&quot;, 0.6)
-clouds.Parent = lighting
+local lighting = game:GetService(&quot;Lighting&quot;)
+local folder = map:FindFirstChild(&quot;Lighting&quot;) or Instance.new(&quot;Folder&quot;)
+folder.Name = &quot;Lighting&quot;
+folder.Parent = map
+folder:ClearAllChildren()
+
+for _, name in SETTINGS do
+    folder:SetAttribute(name, lighting[name])
+end
+
+for _, effect in lighting:GetChildren() do
+    if table.find(EFFECTS, effect.ClassName) then
+        effect:Clone().Parent = folder
+    else
+        print(`NOT COPIED {effect.ClassName}`)
+    end
+end
+
+local clouds = workspace.Terrain:FindFirstChildOfClass(&quot;Clouds&quot;)
+if clouds then
+    local settings = Instance.new(&quot;Configuration&quot;)
+    settings.Name = &quot;Clouds&quot;
+    for _, name in CLOUDS do
+        settings:SetAttribute(name, clouds[name])
+    end
+    settings.Parent = folder
+end
+
+print(`{#SETTINGS} settings and {#folder:GetChildren()} objects copied to {folder:GetFullName()}`)
 </code></pre>
-<p>Untuk melihat hasilnya di Studio, salin nilai yang sama ke layanan Lighting.</p>
-<h2 id="terrain">Terrain</h2>
-<p>Terrain tidak butuh folder. Plugin mengambil terrain dari place tempat map berada, lengkap dengan air dan warnanya. Kalau terrain itu milik hal lain, beri atribut <code>LeaveTerrain</code> = <code>true</code> ke folder map, atau klik baris itu di hasil pemeriksaan. Peluru tidak menembus terrain. Potongan yang jauh dari yang lain mungkin tidak terbawa, pemeriksaan akan memberi tahu.</p>
-<h2 id="meshes">Mesh, union, dan tekstur</h2>
+<p>Plugin dan skrip menyalin item berikut:</p>
 <ul>
-<li><strong>Mesh</strong> harus sudah diunggah ke Roblox dan berstatus <strong>Open Use</strong>, kalau tidak game tidak bisa memuatnya. Aturannya ada di halaman mesh itu di Creator Hub.</li>
-<li><strong>Union</strong> bisa dipakai. Game merakitnya lagi dari part-nya, jadi jangan menarik union yang sudah jadi: pisahkan, ubah ukuran part-nya, lalu gabungkan lagi. Union dari mesh tidak bisa.</li>
-<li><strong>Tekstur</strong> bisa dipakai: <code>Decal</code>, <code>Texture</code>, dan <code>SurfaceAppearance</code>. Gambarnya harus sudah diunggah ke Roblox.</li>
-<li><code>MaterialVariant</code> buatanmu tetap di place milikmu. Pakai <code>Texture</code> atau <code>SurfaceAppearance</code>.</li>
-<li>Untuk mesh kecil dan sederhana, atur <code>CollisionFidelity</code> ke <code>Box</code> atau <code>Hull</code>.</li>
+<li>Pengaturan: <code>Ambient</code>, <code>Brightness</code>, <code>ClockTime</code>, <code>ColorShift_Bottom</code>, <code>ColorShift_Top</code>, <code>EnvironmentDiffuseScale</code>, <code>EnvironmentSpecularScale</code>, <code>ExposureCompensation</code>, <code>FogColor</code>, <code>FogEnd</code>, <code>FogStart</code>, <code>GeographicLatitude</code>, <code>GlobalShadows</code>, <code>OutdoorAmbient</code>, <code>ShadowSoftness</code></li>
+<li>Objek: <code>Sky</code>, <code>Atmosphere</code>, <code>BloomEffect</code>, <code>ColorCorrectionEffect</code>, <code>ColorGradingEffect</code>, <code>SunRaysEffect</code></li>
+<li>Awan: <code>Configuration</code> dengan nama <code>Clouds</code> dan atribut <code>Color</code>, <code>Cover</code>, <code>Density</code>, <code>Enabled</code></li>
 </ul>
-<h2 id="signs">Papan tulisan</h2>
-<p>Papan tulisan adalah <code>SurfaceGui</code> di sebuah part dengan <code>TextLabel</code> atau <code>ImageLabel</code> di dalamnya. <code>BillboardGui</code> juga bisa. Maksimal 300 huruf per teks. Roblox menyaring semua teks, dan yang tidak lolos akan kosong. Tombol dan kolom isian tidak berfungsi.</p>
-<p>Setelah map dengan tulisan, orang yang sama baru bisa memuat map baru berikutnya satu menit kemudian. Itu aturan Roblox.</p>
-<h2 id="sounds">Suara dan efek</h2>
-<ul>
-<li><code>Sound</code> di dalam part terdengar di dekat part itu, jaraknya diatur <code>RollOffMaxDistance</code>. Langsung di folder <code>Sounds</code>, suaranya terdengar di mana-mana.</li>
-<li>Untuk suara yang terus berbunyi, nyalakan <code>Looped</code> dan <code>Playing</code>. <code>Volume</code> maksimal 1.</li>
-<li>Pakai suara dari Creator Store yang boleh dipakai semua orang. Yang lain tidak akan berbunyi.</li>
-<li><code>ParticleEmitter</code>, <code>Beam</code>, <code>Fire</code>, dan <code>Smoke</code> bisa dipakai.</li>
-</ul>
-<h2 id="seats">Tempat duduk</h2>
-<p><code>Seat</code> yang di-anchor dengan <code>CanTouch</code> mati dan tag <code>SitSpot</code>. Pemain menghadap ke arah sisi depannya. Tempat duduk boleh tidak terlihat dan berada di dalam kursi.</p>
-<pre><code class="language-luau">local seat = Instance.new(&quot;Seat&quot;)
-seat.Name = &quot;Chair&quot;
-seat.Anchored = true
-seat.CanTouch = false
-seat.Size = Vector3.new(2, 0.4, 2)
-seat.Position = Vector3.new(-6, 1.6, 4)
-seat.Transparency = 1
-seat:AddTag(&quot;SitSpot&quot;)
-seat.Parent = workspace.MyMap.Props
-</code></pre>
-<h2 id="allowed">Yang diterima game</h2>
-<p>Apa pun yang tidak ada di daftar ini tidak akan muncul di game. Pemeriksaan akan memberi tahu.</p>
+<p>Game tidak menggunakan <code>BlurEffect</code> dan <code>DepthOfFieldEffect</code>.</p>
+<h2 id="objects">Objek lain</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Objek</th>
+<th>Aturan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terrain</td>
+<td>Plugin menambahkan terrain dari place ke map. Agar terrain tidak ikut, atur atribut <code>LeaveTerrain</code> = <code>true</code> pada folder map. Peluru tidak menembus terrain.</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>Mesh harus berada di Roblox dan harus <strong>Open Use</strong>. Atur ini di halaman mesh di Creator Hub.</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>Jangan mengubah ukuran union yang sudah jadi. Pisahkan union, ubah part-nya, lalu buat union lagi. Union dari mesh tidak diizinkan.</td>
+</tr>
+<tr>
+<td>Gambar</td>
+<td>Gambar harus berada di Roblox. Gunakan <code>Decal</code>, <code>Texture</code>, atau <code>SurfaceAppearance</code>. Game tidak memuat <code>MaterialVariant</code> buatan sendiri.</td>
+</tr>
+<tr>
+<td>Papan tanda</td>
+<td>Gunakan <code>SurfaceGui</code> atau <code>BillboardGui</code> dengan <code>TextLabel</code> atau <code>ImageLabel</code>. Panjang maksimum teks adalah 300 karakter. Roblox memfilter setiap teks.</td>
+</tr>
+<tr>
+<td>Suara</td>
+<td>Suara di dalam part berasal dari part tersebut. Suara yang berada langsung di <code>Sounds</code> terdengar di seluruh map. Semua pengguna harus memiliki izin untuk menggunakan suara tersebut.</td>
+</tr>
+<tr>
+<td>Tempat duduk</td>
+<td>Gunakan <code>Seat</code> dengan <code>Anchored</code> aktif dan tag <code>SitSpot</code>. Atur <code>CanTouch</code> ke <code>false</code>. Sisi depan menentukan arah pandang pemain.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setelah map dengan papan tanda, orang yang sama harus menunggu satu menit sebelum memuat map baru yang lain.</p>
+<h2 id="allowed">Objek yang diizinkan</h2>
+<p>Game mengabaikan semua objek yang tidak ada dalam daftar ini. Tulis setiap nama persis seperti yang ditampilkan.</p>
 <p><strong>Class:</strong> <code>Folder</code>, <code>Configuration</code>, <code>Model</code>, <code>Part</code>, <code>WedgePart</code>, <code>CornerWedgePart</code>, <code>TrussPart</code>, <code>MeshPart</code>, <code>UnionOperation</code>, <code>IntersectOperation</code>, <code>SpawnLocation</code>, <code>Seat</code>, <code>SpecialMesh</code>, <code>BlockMesh</code>, <code>CylinderMesh</code>, <code>SurfaceGui</code>, <code>BillboardGui</code>, <code>Frame</code>, <code>TextLabel</code>, <code>ImageLabel</code>, <code>UIAspectRatioConstraint</code>, <code>UICorner</code>, <code>UIGradient</code>, <code>UIGridLayout</code>, <code>UIListLayout</code>, <code>UIPadding</code>, <code>UIScale</code>, <code>UIStroke</code>, <code>UITextSizeConstraint</code>, <code>Decal</code>, <code>Texture</code>, <code>SurfaceAppearance</code>, <code>PointLight</code>, <code>SpotLight</code>, <code>SurfaceLight</code>, <code>Attachment</code>, <code>WeldConstraint</code>, <code>Weld</code>, <code>ObjectValue</code>, <code>ParticleEmitter</code>, <code>Beam</code>, <code>Fire</code>, <code>Smoke</code>, <code>Sound</code>, <code>Sky</code>, <code>Atmosphere</code>, <code>BloomEffect</code>, <code>ColorCorrectionEffect</code>, <code>ColorGradingEffect</code>, <code>SunRaysEffect</code></p>
-<p><strong>Tag:</strong> <code>BulletStop</code>, <code>BulletPierce</code>, <code>BulletPassthrough</code>, <code>Gate</code>, <code>GateButton</code>, <code>Lamp</code>, <code>LampGlass</code>, <code>SitSpot</code>. Tag <code>Door</code>, <code>BreakableGlass</code>, dan <code>ThinGlass</code> dipasang sendiri oleh game.</p>
-<p><strong>Atribut:</strong> <code>Format</code>, <code>PierceDepth</code>, <code>HingeSide</code>, <code>DoorClass</code>, <code>DoorLocked</code>, <code>DoorEdgeThickness</code>, <code>GateTravel</code>, <code>GateSpeed</code>, <code>GlassBrittleness</code>, <code>GlassNoBodyBreak</code>, <code>LampId</code>, <code>LampFlicker</code>. Tulis namanya persis seperti ini.</p>
-<p>Skrip, karakter dengan <code>Humanoid</code>, tool, <code>ScreenGui</code>, constraint, dan kendaraan tidak berfungsi.</p>
-<p>Anchor semuanya. Part yang tidak di-anchor dan tidak di-weld ke part yang di-anchor akan jatuh saat ronde dimulai.</p>
+<p><strong>Tag:</strong> <code>BulletStop</code>, <code>BulletPierce</code>, <code>BulletPassthrough</code>, <code>Gate</code>, <code>GateButton</code>, <code>Lamp</code>, <code>LampGlass</code>, <code>SitSpot</code>. Game menambahkan tag <code>Door</code>, <code>BreakableGlass</code>, dan <code>ThinGlass</code> secara otomatis.</p>
+<p><strong>Atribut:</strong> <code>Format</code>, <code>PierceDepth</code>, <code>HingeSide</code>, <code>DoorClass</code>, <code>DoorLocked</code>, <code>DoorEdgeThickness</code>, <code>GateTravel</code>, <code>GateSpeed</code>, <code>GlassBrittleness</code>, <code>GlassNoBodyBreak</code>, <code>LampId</code>, <code>LampFlicker</code>.</p>
+<p>Skrip, karakter, alat (Tool), constraint, dan kendaraan tidak diizinkan.</p>
 <h2 id="limits">Batas</h2>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>Apa</th>
-<th>Batas</th>
-<th>Ponsel mulai berat di atas</th>
+<th>Item</th>
+<th>Maksimum</th>
+<th>Maksimum yang disarankan untuk ponsel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>File</td>
+<td>Ukuran file</td>
 <td>10 MB</td>
 <td></td>
 </tr>
@@ -602,7 +606,7 @@ seat.Parent = workspace.MyMap.Props
 <td>60</td>
 </tr>
 <tr>
-<td>Partikel</td>
+<td>Efek partikel</td>
 <td>300</td>
 <td>60</td>
 </tr>
@@ -628,11 +632,17 @@ seat.Parent = workspace.MyMap.Props
 </tr>
 </tbody>
 </table></div>
-<p>Banyak orang bermain di ponsel. Yang paling membantu: lebih sedikit part, lebih sedikit bayangan, dan mesh yang sama dipakai berulang.</p>
-<h2 id="check">Memeriksa tanpa plugin</h2>
-<p>Skrip ini menemukan error yang sama seperti plugin, ditambah spawn yang melayang atau berada di dalam dinding. Di baris pertama tulis nama map-mu.</p>
+<h2 id="check">Pemeriksaan tanpa plugin</h2>
+<p>Skrip ini menemukan kesalahan yang mencegah pengunggahan. Skrip ini juga menemukan titik muncul yang tidak memiliki lantai atau berada di dalam dinding.</p>
+<ol>
+<li>Tulis nama folder map di baris pertama skrip.</li>
+<li>Jalankan skrip di <strong>Command Bar</strong>.</li>
+<li>Buka jendela <strong>Output</strong>.</li>
+<li>Perbaiki setiap <code>ERROR</code>.</li>
+<li>Baca setiap <code>WARNING</code>. Baris ini menunjukkan kemungkinan masalah.</li>
+</ol>
 <pre><code class="language-luau">local map = workspace:FindFirstChild(&quot;MyMap&quot;) or game.ServerStorage:FindFirstChild(&quot;MyMap&quot;)
-assert(map, &quot;put the name of your map folder into the first line&quot;)
+assert(map, &quot;Write the name of your map folder in the first line&quot;)
 
 local FOLDERS = { &quot;Spawns&quot;, &quot;World&quot;, &quot;Props&quot;, &quot;Doors&quot;, &quot;Glass&quot;, &quot;Lights&quot;, &quot;Sounds&quot;, &quot;Collision&quot;, &quot;Lighting&quot; }
 local CLASSES = string.split(&quot;Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect&quot;, &quot; &quot;)
@@ -656,14 +666,14 @@ local function sizes(part)
     return list[1], list[2], list[3]
 end
 
-if not map:IsA(&quot;Folder&quot;) then bad(&quot;the map has to be a Folder&quot;) end
-if map:GetAttribute(&quot;Format&quot;) ~= 1 then bad(&quot;the map folder needs the attribute Format = 1&quot;) end
+if not map:IsA(&quot;Folder&quot;) then bad(&quot;the map must be a Folder&quot;) end
+if map:GetAttribute(&quot;Format&quot;) ~= 1 then bad(&quot;the map folder must have the attribute Format = 1&quot;) end
 
 local seen = {}
 for _, child in map:GetChildren() do
-    if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: not a folder of the format, move it into World or Props`) end
+    if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: this name is not permitted here, move the object into World or Props`) end
     if not child:IsA(&quot;Folder&quot;) then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
-    if seen[child.Name] then bad(`two folders are called {child.Name}`) end
+    if seen[child.Name] then bad(`two folders have the name {child.Name}`) end
     seen[child.Name] = true
 end
 if not seen.World and workspace.Terrain:CountCells() == 0 then bad(&quot;there is no World folder&quot;) end
@@ -683,7 +693,7 @@ room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
 
 for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
     if counts[group.Name] == nil then
-        bad(`Spawns.{group.Name}: only FFA, SideA and SideB belong here`)
+        bad(`Spawns.{group.Name}: only FFA, SideA and SideB are permitted here`)
         continue
     end
 
@@ -697,21 +707,21 @@ for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
         if not map:IsDescendantOf(workspace) then continue end
 
         local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
-        if not floor then odd(`{spot:GetFullName()} has no floor under it`) end
-        if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) &gt; 0 then odd(`{spot:GetFullName()} stands inside something`) end
+        if not floor then odd(`{spot:GetFullName()} has no floor below it`) end
+        if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) &gt; 0 then odd(`{spot:GetFullName()} is in another object`) end
     end
 end
 if counts.FFA == 0 then bad(&quot;Spawns.FFA has no SpawnLocation&quot;) end
-if (counts.SideA == 0) ~= (counts.SideB == 0) then bad(&quot;SideA and SideB: fill both or neither&quot;) end
-if counts.FFA &lt; 16 then odd(`{counts.FFA} spawns in FFA, a full server wants 16`) end
-if counts.SideA &gt; 0 and math.min(counts.SideA, counts.SideB) &lt; 8 then odd(&quot;a full server wants 8 spawns in SideA and 8 in SideB&quot;) end
+if (counts.SideA == 0) ~= (counts.SideB == 0) then bad(&quot;fill SideA and SideB, or keep the two folders empty&quot;) end
+if counts.FFA &lt; 16 then odd(`{counts.FFA} spawn points in FFA, the recommended number is 16`) end
+if counts.SideA &gt; 0 and math.min(counts.SideA, counts.SideB) &lt; 8 then odd(&quot;the recommended number of spawn points is 8 in SideA and 8 in SideB&quot;) end
 
 for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
     if not pane:IsA(&quot;BasePart&quot;) then continue end
 
     local thin, middle, wide = sizes(pane)
     local most = if pane:GetAttribute(&quot;GlassBrittleness&quot;) then 2 else 0.5
-    if pane.ClassName ~= &quot;Part&quot; or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only block Parts break`) end
+    if pane.ClassName ~= &quot;Part&quot; or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only a Part with the Block shape can break`) end
     if thin &gt; most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
     if middle &lt; 0.2 or middle * wide &lt; 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
 end
@@ -740,7 +750,7 @@ local function checkDoors(parent)
 
         local thin, middle = 9, 0
         if leaf then thin, middle = sizes(leaf) end
-        if thin &gt; 1.2 or middle &lt; 2 then bad(`{item:GetFullName()} is not shaped like a door leaf`) end
+        if thin &gt; 1.2 or middle &lt; 2 then bad(`{item:GetFullName()} does not have the shape of a door leaf`) end
     end
 end
 if seen.Doors then checkDoors(map.Doors) end
@@ -756,85 +766,75 @@ for _, item in map:GetDescendants() do
     if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
     if item:IsA(&quot;BasePart&quot;) and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
     for _, tag in item:GetTags() do
-        if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the tag {tag} means nothing in the game`) end
+        if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the game does not use the tag {tag}`) end
     end
     for class in LIMITS do
         if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
     end
 end
 
-for class, count in lost do odd(`{count} {class} will be missing: the game does not take this class`) end
+for class, count in lost do odd(`{count} {class}: this class is not permitted, the game ignores it`) end
 for class, count in totals do
-    if count &gt; LIMITS[class] then bad(`{count} {class}, the limit is {LIMITS[class]}`) end
+    if count &gt; LIMITS[class] then bad(`{count} {class}, the maximum is {LIMITS[class]}`) end
 end
-if (totals.BasePart or 0) &gt; 15000 then odd(`{totals.BasePart} parts, phones struggle above 15000`) end
+if (totals.BasePart or 0) &gt; 15000 then odd(`{totals.BasePart} parts, the recommended maximum for phones is 15000`) end
 
 for index, text in errors do if index &lt;= 40 then print(`ERROR {text}`) end end
 for index, text in warnings do if index &lt;= 40 then print(`WARNING {text}`) end end
 print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
 </code></pre>
-<p><code>ERROR</code> menghalangi unggahan. <code>WARNING</code> sebaiknya dilihat.</p>
-<h2 id="play">Mengunggah dan bermain</h2>
-<ol>
-<li>Buka jendela plugin dan klik <strong>Upload</strong>. Pertama kali, Studio meminta izin untuk terhubung ke helmetcam.dev, izinkan.</li>
-<li>Kamu mendapat kode enam huruf dan angka. Kode itu juga tersimpan di atribut <code>MapCode</code> pada folder map.</li>
-<li>Buat server privat di Helmetcam dan masuk ke sana.</li>
-<li>Tekan <strong>F2</strong>, buka <strong>Match</strong>, dan masukkan kodenya. Atau ketik <code>load KODE</code> di tab <strong>Console</strong>. Tambahkan <code>ffa</code>, <code>tdm</code>, atau <code>gungame</code> untuk memilih mode: <code>load 7KQ2MX tdm</code>.</li>
-</ol>
-<p>Pemilik server privat dan adminnya bisa memuat map. Untuk saat ini map buatan pemain hanya dimainkan di server privat.</p>
-<p>Untuk memperbarui map, unggah lagi. Kodenya tetap sama. <strong>Upload as a new map</strong> memberi kode baru. Map hanya bisa diperbarui dari komputer dan akun Roblox yang sama.</p>
-<h2 id="trouble">Kalau ada yang salah</h2>
+<h2 id="trouble">Pemecahan masalah</h2>
 <div class="wide"><table>
 <thead>
 <tr>
-<th>Yang kamu lihat</th>
-<th>Yang harus dilakukan</th>
+<th>Masalah</th>
+<th>Solusi</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Plugin tidak melihat map</td>
-<td>Map harus berupa <code>Folder</code> langsung di <code>Workspace</code> atau <code>ServerStorage</code> dengan atribut <code>Format</code> = 1, berupa angka</td>
+<td>Tombol <strong>Maps</strong> tidak muncul</td>
+<td>Pastikan file berada di folder plugin. Buka Studio kembali.</td>
 </tr>
 <tr>
-<td>Tidak ada tombol <strong>Maps</strong></td>
-<td>File tidak ada di folder plugin atau Studio belum dimulai ulang</td>
+<td>Plugin tidak menemukan map</td>
+<td>Letakkan folder map langsung di <code>Workspace</code> atau <code>ServerStorage</code>. Atur atribut <code>Format</code> ke angka 1.</td>
 </tr>
 <tr>
-<td>"helmetcam.dev cannot be reached"</td>
-<td>Izinkan koneksi saat Studio bertanya. Kalau sudah, coba lagi semenit kemudian.</td>
+<td>Pesan "helmetcam.dev cannot be reached" muncul</td>
+<td>Berikan plugin akses ke helmetcam.dev. Coba lagi setelah satu menit.</td>
 </tr>
 <tr>
 <td>Mesh tidak muncul di game</td>
-<td>Mesh itu belum Open Use</td>
+<td>Atur mesh ke <strong>Open Use</strong></td>
 </tr>
 <tr>
 <td>Pintu tidak terbuka</td>
-<td>Pintu menyentuh bingkai atau lantai, atau tidak ada di <code>Doors</code></td>
+<td>Pastikan pintu berada di <code>Doors</code>. Pastikan pintu tidak menyentuh kusen atau lantai.</td>
 </tr>
 <tr>
-<td>Engsel di sisi yang salah</td>
-<td>Ganti <code>HingeSide</code></td>
+<td>Pintu berputar di sisi yang salah</td>
+<td>Ubah <code>HingeSide</code></td>
 </tr>
 <tr>
-<td>Jendela tidak pecah</td>
-<td>Tidak ada di <code>Glass</code>, atau berupa mesh</td>
+<td>Kaca tidak pecah</td>
+<td>Pastikan kaca berada di <code>Glass</code> dan merupakan <code>Part</code></td>
 </tr>
 <tr>
-<td>Peluru menembus perlindungan</td>
-<td>Tag <code>BulletStop</code></td>
+<td>Peluru menembus dinding</td>
+<td>Tambahkan tag <code>BulletStop</code></td>
 </tr>
 <tr>
-<td>Peluru tertahan di pagar</td>
-<td>Tag <code>BulletPassthrough</code></td>
+<td>Peluru tidak menembus pagar</td>
+<td>Tambahkan tag <code>BulletPassthrough</code></td>
 </tr>
 <tr>
-<td>Part jatuh di awal</td>
-<td>Anchor part itu</td>
+<td>Part jatuh saat ronde dimulai</td>
+<td>Aktifkan <code>Anchored</code> pada part</td>
 </tr>
 <tr>
-<td>Terlalu gelap atau terang</td>
-<td>Ubah atribut di folder <code>Lighting</code>, bukan layanan Lighting</td>
+<td>Pencahayaan di game berbeda dari pencahayaan di Studio</td>
+<td>Klik <strong>Copy from Lighting</strong> dan unggah map lagi</td>
 </tr>
 </tbody>
 </table></div>

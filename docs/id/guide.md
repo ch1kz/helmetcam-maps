@@ -1,87 +1,511 @@
-# Cara membuat map
+# Panduan map Helmetcam
 
-Semua di sini bisa dikerjakan dengan dua cara: lewat tombol di jendela plugin, atau manual dengan folder, atribut, dan tag. Cara kedua tidak butuh jendela plugin, jadi AI yang bekerja di Studio bisa membangun satu map penuh.
+Panduan ini berisi aturan untuk map Helmetcam. Panduan ini menjelaskan cara memeriksa, mengunggah, dan memainkan map. Panduan ini tidak menjelaskan cara membangun di Roblox Studio.
 
-Plugin ini berbahasa Inggris, jadi nama tombol di sini ditulis sama seperti di plugin.
+Antarmuka plugin menggunakan bahasa Inggris. Nama tombol tidak diterjemahkan.
 
 ## Memasang plugin
 
 1. Unduh [HelmetcamMaps.rbxm](https://helmetcam.dev/HelmetcamMaps.rbxm).
-2. Di Studio buka tab **Plugins**, klik **Plugins Folder**, lalu taruh file itu di sana. Di Windows foldernya `%localappdata%\Roblox\Plugins`.
-3. Mulai ulang Studio. Di tab Plugins muncul tombol **Maps**.
+2. Buka Roblox Studio.
+3. Buka tab **Plugins**.
+4. Klik **Plugins Folder**.
+5. Letakkan file di folder ini.
+6. Tutup Studio, lalu buka kembali.
+7. Pastikan tab **Plugins** menampilkan tombol **Maps**.
 
-Plugin dibutuhkan untuk mengunggah map. Membangunnya bisa tanpa plugin.
+## Membuat map
 
-## Map pertamamu
+1. Buka sebuah place di Studio.
+2. Klik **Maps**. Jendela plugin terbuka.
+3. Klik **New map**. Plugin menambahkan folder map dengan contoh.
+4. Bangun map Anda di folder ini. Patuhi aturan dalam panduan ini.
+5. Hapus contoh yang tidak Anda gunakan.
+6. Klik **Check only**.
+7. Perbaiki penyebab setiap baris merah. Map dengan baris merah tidak dapat diunggah.
+8. Baca setiap baris kuning. Baris kuning menunjukkan kemungkinan masalah.
 
-1. Buka place apa saja di Studio, Baseplate kosong juga bisa. Hapus lantainya.
-2. Klik **Maps**, lalu **New map**. Muncul rumah kecil dengan pintu, jendela, pagar, dan titik spawn.
-3. Ubah sesukamu, atau hapus yang tidak perlu dan bangun punyamu sendiri.
-4. Klik **Check only**. Baris merah harus diperbaiki, baris kuning hanya saran.
-5. Klik **Upload** dan salin kodenya.
-6. Masuk ke server privatmu di Helmetcam, tekan **F2**, buka **Match**, dan masukkan kodenya.
+## Mengunggah map
 
-## Membangun dengan AI
+1. Klik **Upload**.
+2. Jika Studio meminta akses ke helmetcam.dev, berikan izin.
+3. Salin kode map. Kode terdiri dari enam karakter.
 
-AI itu harus bisa menjalankan kode di Studio milikmu: asisten bawaan Roblox, atau AI lain yang tersambung lewat [server MCP Studio](https://create.roblox.com/docs/studio/mcp). Kalau AI-mu hanya bisa menulis teks, tempel sendiri kodenya ke **Command Bar**.
+Plugin juga menulis kode di atribut `MapCode` pada folder map.
 
-Berikan dulu panduan ini. Tombol **Salin untuk AI** di atas menyalin semuanya, atau kirim tautan `https://helmetcam.dev/id/guide.md`. Lalu tulis apa yang kamu mau, misalnya:
+Untuk memperbarui map, klik **Upload the update**. Kode tidak berubah. Gunakan komputer yang sama dan akun Roblox yang sama.
 
-```text
-Baca https://helmetcam.dev/id/guide.md dan buat map Helmetcam di place yang terbuka di Studio:
-pom bensin kecil di malam hari, dengan toko, garasi, dan pagar di sekelilingnya.
-Setelah selesai jalankan pemeriksaan dari panduan dan perbaiki semua yang ditemukan.
-```
+Untuk mendapatkan kode baru bagi map yang sama, klik **Upload as a new map**.
 
-Yang harus dilakukan AI:
+## Memainkan map
 
-1. Menjalankan [skrip map baru](#new), atau mulai dari folder map yang sudah ada.
-2. Membangun di [folder](#folders) yang benar. Semua part di-anchor (`Anchored`).
-3. Hanya memakai [class, tag, dan atribut](#allowed) yang diterima game. Tidak ada skrip di dalam map.
-4. Menaruh titik spawn di lantai, dengan ruang kosong di sekitarnya.
-5. Menjalankan [pemeriksaan](#check) dan memperbaiki semua error.
-6. Memintamu mengunggah map. Tombol itu ada di jendela plugin dan hanya kamu yang bisa menekannya.
+Map ini hanya dapat dimainkan di server pribadi. Hanya pemilik dan administrator server yang dapat memuat map.
 
-## Folder
+1. Jalankan server pribadi Anda di Helmetcam.
+2. Tekan **F2**.
+3. Buka tab **Match**.
+4. Masukkan kode map.
 
-Satu map adalah satu `Folder` di `Workspace` atau `ServerStorage`. Nama folder adalah nama map. Folder itu punya atribut `Format` dengan angka 1, begitulah plugin menemukannya.
+Anda juga dapat menggunakan perintah. Buka tab **Console** dan masukkan salah satu perintah berikut:
 
-```text
-MyMap            Folder, atribut Format = 1
-  Spawns         wajib
-    FFA          SpawnLocation untuk semua
-    SideA        SpawnLocation satu tim
-    SideB        SpawnLocation tim lawan
-  World          wajib, lantai dan dinding
-  Props          perabot, peti, mobil
-  Doors          pintu dan rolling door
-  Glass          jendela yang bisa pecah
-  Lights         lampu
-  Sounds         suara
-  Collision
-    Clip         dinding khusus pemain
-    Barriers     batas map
-  Lighting       waktu, langit, efek
-```
-
-Di tingkat teratas hanya boleh ada nama-nama ini, masing-masing satu. Lewati yang tidak kamu perlukan. Di dalam folder kamu boleh membuat folder sendiri sebanyak apa pun.
-
-Dengan plugin: pilih part atau model, lalu klik jenisnya.
-
-| Tombol | Manual: pindahkan ke |
+| Perintah | Hasil |
 |---|---|
-| A door | `Doors` |
-| Breakable glass | `Glass` |
-| A wall for players only | `Collision/Clip` |
-| The edge of the map | `Collision/Barriers` |
-| A prop | `Props` |
-| Part of the world | `World` |
+| `load 7KQ2MX` | Memuat map |
+| `load 7KQ2MX ffa` | Memuat map dalam mode semua lawan semua |
+| `load 7KQ2MX tdm` | Memuat map dalam mode tim |
+| `load 7KQ2MX gungame` | Memuat map dalam mode Gun Game |
 
-`World` dan `Props` bekerja sama saja di game, dua folder itu hanya supaya rapi.
+## Menggunakan AI
 
-## Map baru lewat skrip
+AI dapat membuat map tanpa jendela plugin. AI harus dapat menjalankan kode di Studio. Gunakan Roblox Assistant atau [server MCP Studio](https://create.roblox.com/docs/studio/mcp).
 
-Hasilnya sama seperti **New map**: lantai, rumah, pintu, jendela, peti, pagar, batas map, spawn 16 + 8 + 8, dan cahaya. Tempel ke Command Bar atau biarkan AI menjalankannya.
+1. Klik **Salin untuk AI** di bagian atas halaman ini. Teks ini juga berisi data dan skrip untuk AI.
+2. Berikan teks tersebut kepada AI.
+3. Beri tahu AI map apa yang harus dibuat.
+4. Lakukan [pemeriksaan](#check) map.
+5. Klik **Upload** di jendela plugin. AI tidak dapat melakukan langkah ini.
+
+Anda juga dapat memberikan tautan ini kepada AI: `https://helmetcam.dev/id/guide.md`
+
+## Folder map
+
+Map adalah satu `Folder` di `Workspace` atau di `ServerStorage`. Nama folder adalah nama map. Folder harus memiliki atribut `Format` dengan angka 1.
+
+Letakkan setiap objek di folder yang benar:
+
+| Folder | Isi | Tombol plugin |
+|---|---|---|
+| `World` | Lantai, dinding, dan bangunan. Folder ini wajib jika map tidak memiliki terrain. | **Part of the world** |
+| `Props` | Perabot, kendaraan, dan objek lain | **A prop** |
+| `Spawns/FFA` | Titik muncul untuk semua pemain. Folder ini wajib. | **Spawn** |
+| `Spawns/SideA` | Titik muncul tim A | **Team A spawn** |
+| `Spawns/SideB` | Titik muncul tim B | **Team B spawn** |
+| `Doors` | Pintu dan gerbang | **A door** |
+| `Glass` | Kaca yang dapat pecah | **Breakable glass** |
+| `Lights` | Lampu | |
+| `Sounds` | Suara | |
+| `Collision` | Dinding tak terlihat yang menghentikan pemain dan peluru | |
+| `Collision/Clip` | Dinding tak terlihat yang hanya menghentikan pemain | **A wall for players only** |
+| `Collision/Barriers` | Batas map. Batas ini hanya menghentikan pemain. | **The edge of the map** |
+| `Lighting` | Waktu, langit, dan efek | **Copy from Lighting** |
+
+Untuk memindahkan objek dengan plugin, pilih objek lalu klik tombolnya. Tombol titik muncul menambahkan titik baru di tengah tampilan.
+
+- Di tingkat teratas, gunakan hanya nama folder dari tabel ini.
+- Gunakan setiap nama hanya satu kali.
+- Anda dapat menambahkan folder lain di dalam folder ini.
+- `World` dan `Props` memiliki fungsi yang sama di dalam game.
+- Aktifkan `Anchored` pada semua part. Part tanpa `Anchored` jatuh saat ronde dimulai.
+
+## Ukuran
+
+| Item | Ukuran |
+|---|---|
+| Pemain berdiri | Tinggi 5 stud |
+| Pemain jongkok | Tinggi 4 stud |
+| Bukaan pintu | Lebar 4 stud, tinggi 8 stud |
+| Lorong | Lebar 3 stud atau lebih |
+| Jendela yang dapat dilewati pemain | Ambang pada 3 stud. Bukaan 3 × 4 stud atau lebih. |
+| Tinggi maksimum untuk memanjat dari lantai | 6 stud |
+| Tinggi maksimum untuk memanjat dengan lompatan | 9 stud |
+| Jatuh yang menyebabkan cedera | 13 stud atau lebih |
+| Kecepatan pemain | 11 stud per detik (berjalan), 17 stud per detik (berlari) |
+
+Satu stud kira-kira 33 cm. Game menghapus semua part di bawah Y = -500.
+
+## Titik muncul
+
+| Folder | Jumlah yang disarankan |
+|---|---|
+| `Spawns/FFA` | 16 |
+| `Spawns/SideA` | 8 |
+| `Spawns/SideB` | 8 |
+
+- Gunakan hanya objek `SpawnLocation`.
+- Letakkan setiap titik muncul di atas lantai.
+- Sisi depan titik muncul menentukan arah pandang pemain.
+- Isi `SideA` dan `SideB`, atau biarkan kedua folder kosong. Jika kosong, game membagi titik FFA untuk kedua tim.
+- Titik muncul tidak terlihat di dalam game. Pemain dapat melewatinya.
+
+## Pintu dan gerbang
+
+Letakkan setiap pintu di folder `Doors` dalam posisi tertutup. Pintu adalah satu part atau satu model. Dalam model, daun pintu adalah `PrimaryPart`. Jika tidak ada `PrimaryPart`, daun pintu adalah part terbesar.
+
+- Tebal maksimum daun pintu adalah 1.2 stud.
+- Sisakan celah 0.1 stud antara daun pintu dan kusen.
+- Dua daun pintu dalam satu bukaan otomatis menjadi pintu ganda.
+
+| Atribut | Nilai |
+|---|---|
+| `HingeSide` | `Left` atau `Right` |
+| `DoorClass` | `Wooden`, `Metal`, `Double`, atau `Stall`. Menentukan berat dan suara. |
+| `DoorLocked` | `true`: pintu tidak terbuka |
+| `DoorEdgeThickness` | Tebal tepi pintu dalam stud. Gunakan jika pintu tebal tidak terbuka sepenuhnya. |
+
+Untuk menentukan posisi engsel, tambahkan `Attachment` dengan nama `Hinge` ke daun pintu. Sumbu X-nya harus mengarah ke atas.
+
+Gerbang adalah satu part di `Doors` dengan tag `Gate`. Gerbang bergerak ke atas. Pemain membukanya dengan tombol **F**.
+
+| Atribut atau tag | Fungsi |
+|---|---|
+| `GateTravel` | Jarak gerak gerbang, dalam stud |
+| `GateSpeed` | Kecepatan gerbang, dalam stud per detik |
+| `GateButton` | Tag untuk part yang mengoperasikan gerbang. Tambahkan `ObjectValue` dengan nama `Gate` ke part ini. Atur nilainya ke gerbang tersebut. |
+
+## Kaca
+
+Letakkan setiap kaca di folder `Glass`. Peluru dan pemain memecahkan kaca.
+
+- Gunakan hanya `Part` dengan bentuk `Block`.
+- Tebal maksimum adalah 0.5 stud. Jika kaca memiliki atribut `GlassBrittleness`, tebal maksimum adalah 2 stud.
+- Gunakan satu kaca untuk setiap bukaan. Kaca harus menyentuh bingkai.
+- Biarkan kaca pintu di dalam model pintu. Peluru menembus kaca ini.
+
+| Atribut | Nilai |
+|---|---|
+| `GlassBrittleness` | Angka dari 0 sampai 1. Pada 0, peluru membuat lubang dan retakan. Pada 1, seluruh kaca pecah. |
+| `GlassNoBodyBreak` | `true`: hanya peluru yang memecahkan kaca |
+
+## Peluru
+
+Material dan tebal part menentukan apakah peluru menembusnya.
+
+| Material | Senapan | Pistol |
+|---|---|---|
+| Kayu, beton, bata, plester, plastik | 1 stud | 0.5 stud |
+| Logam | 0.5 stud | 0.2 stud |
+| Kain, kulit, karet | 0.8 stud | 0.4 stud |
+
+Nilai ini adalah perkiraan. Untuk mengubah hasil pada suatu objek, gunakan salah satu pengaturan berikut:
+
+| Tombol plugin | Pengaturan | Hasil |
+|---|---|---|
+| **Hollow** | Atribut `PierceDepth` = 0.5 | Game menggunakan tebal ini dalam perhitungan. Gunakan untuk kotak dan lemari. |
+| **Never go through** | Tag `BulletStop` | Objek menghentikan semua peluru |
+| **Fly through** | Tag `BulletPassthrough` | Semua peluru menembus objek. Gunakan untuk pagar. |
+| **By material** | Tanpa tag dan tanpa atribut | Material menentukan hasilnya |
+
+- Anda dapat menerapkan pengaturan pada folder atau model. Pengaturan itu berlaku untuk semua part di dalamnya.
+- Pengaturan part memiliki prioritas di atas pengaturan foldernya.
+- Part yang berada langsung di `Collision` menghentikan semua peluru. Agar material menentukan hasilnya, tambahkan tag `BulletPierce`.
+
+## Lampu
+
+Letakkan `SpotLight`, `SurfaceLight`, atau `PointLight` di dalam part. Cahaya dengan bayangan menurunkan performa game.
+
+- Gunakan `Shadows` hanya untuk cahaya yang penting.
+- Untuk cahaya dengan bayangan, gunakan `SpotLight` atau `SurfaceLight`. Nilai maksimum `Angle` adalah 120.
+
+Pemain dapat mematikan lampu dengan tembakan jika lampu memiliki pengaturan berikut:
+
+| Tag atau atribut | Fungsi |
+|---|---|
+| `Lamp` | Tag untuk part yang berisi cahaya |
+| `LampGlass` | Tag untuk part yang harus terkena peluru. Bisa berupa part yang sama. |
+| `LampId` | Angka yang sama pada kedua part |
+| `LampFlicker` | `faulty`: lampu kadang berkedip. `dying`: lampu hampir mati. |
+
+## Pencahayaan
+
+Game tidak membaca layanan Lighting dari place Anda. Game membaca folder `Lighting` pada map. Salin pengaturan ke folder ini.
+
+**Dengan plugin**
+
+1. Atur layanan Lighting di Studio.
+2. Klik **Copy from Lighting**.
+
+Plugin mengganti seluruh isi folder `Lighting`. Jika Anda mengubah layanan Lighting lagi, ulangi langkah ini.
+
+**Tanpa plugin**
+
+1. Tulis nama folder map di baris pertama skrip.
+2. Jalankan skrip di **Command Bar**.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local SETTINGS = string.split("Ambient Brightness ClockTime ColorShift_Bottom ColorShift_Top EnvironmentDiffuseScale EnvironmentSpecularScale ExposureCompensation FogColor FogEnd FogStart GeographicLatitude GlobalShadows OutdoorAmbient ShadowSoftness", " ")
+local CLOUDS = string.split("Color Cover Density Enabled", " ")
+local EFFECTS = { "Sky", "Atmosphere", "BloomEffect", "ColorCorrectionEffect", "ColorGradingEffect", "SunRaysEffect" }
+
+local lighting = game:GetService("Lighting")
+local folder = map:FindFirstChild("Lighting") or Instance.new("Folder")
+folder.Name = "Lighting"
+folder.Parent = map
+folder:ClearAllChildren()
+
+for _, name in SETTINGS do
+	folder:SetAttribute(name, lighting[name])
+end
+
+for _, effect in lighting:GetChildren() do
+	if table.find(EFFECTS, effect.ClassName) then
+		effect:Clone().Parent = folder
+	else
+		print(`NOT COPIED {effect.ClassName}`)
+	end
+end
+
+local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds")
+if clouds then
+	local settings = Instance.new("Configuration")
+	settings.Name = "Clouds"
+	for _, name in CLOUDS do
+		settings:SetAttribute(name, clouds[name])
+	end
+	settings.Parent = folder
+end
+
+print(`{#SETTINGS} settings and {#folder:GetChildren()} objects copied to {folder:GetFullName()}`)
+```
+
+Plugin dan skrip menyalin item berikut:
+
+- Pengaturan: `Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
+- Objek: `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+- Awan: `Configuration` dengan nama `Clouds` dan atribut `Color`, `Cover`, `Density`, `Enabled`
+
+Game tidak menggunakan `BlurEffect` dan `DepthOfFieldEffect`.
+
+## Objek lain
+
+| Objek | Aturan |
+|---|---|
+| Terrain | Plugin menambahkan terrain dari place ke map. Agar terrain tidak ikut, atur atribut `LeaveTerrain` = `true` pada folder map. Peluru tidak menembus terrain. |
+| Mesh | Mesh harus berada di Roblox dan harus **Open Use**. Atur ini di halaman mesh di Creator Hub. |
+| Union | Jangan mengubah ukuran union yang sudah jadi. Pisahkan union, ubah part-nya, lalu buat union lagi. Union dari mesh tidak diizinkan. |
+| Gambar | Gambar harus berada di Roblox. Gunakan `Decal`, `Texture`, atau `SurfaceAppearance`. Game tidak memuat `MaterialVariant` buatan sendiri. |
+| Papan tanda | Gunakan `SurfaceGui` atau `BillboardGui` dengan `TextLabel` atau `ImageLabel`. Panjang maksimum teks adalah 300 karakter. Roblox memfilter setiap teks. |
+| Suara | Suara di dalam part berasal dari part tersebut. Suara yang berada langsung di `Sounds` terdengar di seluruh map. Semua pengguna harus memiliki izin untuk menggunakan suara tersebut. |
+| Tempat duduk | Gunakan `Seat` dengan `Anchored` aktif dan tag `SitSpot`. Atur `CanTouch` ke `false`. Sisi depan menentukan arah pandang pemain. |
+
+Setelah map dengan papan tanda, orang yang sama harus menunggu satu menit sebelum memuat map baru yang lain.
+
+## Objek yang diizinkan
+
+Game mengabaikan semua objek yang tidak ada dalam daftar ini. Tulis setiap nama persis seperti yang ditampilkan.
+
+**Class:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+
+**Tag:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. Game menambahkan tag `Door`, `BreakableGlass`, dan `ThinGlass` secara otomatis.
+
+**Atribut:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`.
+
+Skrip, karakter, alat (Tool), constraint, dan kendaraan tidak diizinkan.
+
+## Batas
+
+| Item | Maksimum | Maksimum yang disarankan untuk ponsel |
+|---|---|---|
+| Ukuran file | 10 MB | |
+| Part | 60.000 | 15.000 |
+| Cahaya | 1500 | 400 |
+| Cahaya dengan bayangan | 200 | 60 |
+| Efek partikel | 300 | 60 |
+| Gambar dan tekstur | 15.000 | 3000 |
+| Suara | 150 | |
+| Teks | 400 | |
+| Union yang berbeda | 3000 | |
+
+## Pemeriksaan tanpa plugin
+
+Skrip ini menemukan kesalahan yang mencegah pengunggahan. Skrip ini juga menemukan titik muncul yang tidak memiliki lantai atau berada di dalam dinding.
+
+1. Tulis nama folder map di baris pertama skrip.
+2. Jalankan skrip di **Command Bar**.
+3. Buka jendela **Output**.
+4. Perbaiki setiap `ERROR`.
+5. Baca setiap `WARNING`. Baris ini menunjukkan kemungkinan masalah.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
+local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
+local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
+local LIMITS = {
+	BasePart = 60000,
+	Light = 1500,
+	ParticleEmitter = 300,
+	Sound = 150,
+	Decal = 15000,
+	TextLabel = 400,
+}
+
+local errors, warnings = {}, {}
+local function bad(text) table.insert(errors, text) end
+local function odd(text) table.insert(warnings, text) end
+
+local function sizes(part)
+	local list = { part.Size.X, part.Size.Y, part.Size.Z }
+	table.sort(list)
+	return list[1], list[2], list[3]
+end
+
+if not map:IsA("Folder") then bad("the map must be a Folder") end
+if map:GetAttribute("Format") ~= 1 then bad("the map folder must have the attribute Format = 1") end
+
+local seen = {}
+for _, child in map:GetChildren() do
+	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: this name is not permitted here, move the object into World or Props`) end
+	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
+	if seen[child.Name] then bad(`two folders have the name {child.Name}`) end
+	seen[child.Name] = true
+end
+if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
+
+local counts = {
+	FFA = 0,
+	SideA = 0,
+	SideB = 0,
+}
+local ignored = RaycastParams.new()
+ignored.FilterType = Enum.RaycastFilterType.Exclude
+ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
+
+local room = OverlapParams.new()
+room.FilterType = Enum.RaycastFilterType.Exclude
+room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
+
+for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
+	if counts[group.Name] == nil then
+		bad(`Spawns.{group.Name}: only FFA, SideA and SideB are permitted here`)
+		continue
+	end
+
+	for _, spot in group:GetChildren() do
+		if not spot:IsA("SpawnLocation") then
+			bad(`{spot:GetFullName()} is not a SpawnLocation`)
+			continue
+		end
+
+		counts[group.Name] += 1
+		if not map:IsDescendantOf(workspace) then continue end
+
+		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
+		if not floor then odd(`{spot:GetFullName()} has no floor below it`) end
+		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} is in another object`) end
+	end
+end
+if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
+if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("fill SideA and SideB, or keep the two folders empty") end
+if counts.FFA < 16 then odd(`{counts.FFA} spawn points in FFA, the recommended number is 16`) end
+if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("the recommended number of spawn points is 8 in SideA and 8 in SideB") end
+
+for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
+	if not pane:IsA("BasePart") then continue end
+
+	local thin, middle, wide = sizes(pane)
+	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
+	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only a Part with the Block shape can break`) end
+	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
+	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
+end
+
+local function leafOf(item)
+	if item:IsA("BasePart") then return item end
+	if item.PrimaryPart then return item.PrimaryPart end
+
+	local best, area = nil, 0
+	for _, part in item:GetDescendants() do
+		if not part:IsA("BasePart") then continue end
+
+		local _, middle, wide = sizes(part)
+		if middle * wide > area then best, area = part, middle * wide end
+	end
+	return best
+end
+
+local function checkDoors(parent)
+	for _, item in parent:GetChildren() do
+		if item:IsA("Folder") then checkDoors(item) end
+		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
+
+		local leaf = leafOf(item)
+		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
+
+		local thin, middle = 9, 0
+		if leaf then thin, middle = sizes(leaf) end
+		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} does not have the shape of a door leaf`) end
+	end
+end
+if seen.Doors then checkDoors(map.Doors) end
+
+local held, totals, lost = {}, {}, {}
+for _, joint in map:GetDescendants() do
+	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
+	if joint.Part0 then held[joint.Part0] = true end
+	if joint.Part1 then held[joint.Part1] = true end
+end
+
+for _, item in map:GetDescendants() do
+	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
+	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
+	for _, tag in item:GetTags() do
+		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the game does not use the tag {tag}`) end
+	end
+	for class in LIMITS do
+		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
+	end
+end
+
+for class, count in lost do odd(`{count} {class}: this class is not permitted, the game ignores it`) end
+for class, count in totals do
+	if count > LIMITS[class] then bad(`{count} {class}, the maximum is {LIMITS[class]}`) end
+end
+if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, the recommended maximum for phones is 15000`) end
+
+for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
+for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
+print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
+```
+
+## Pemecahan masalah
+
+| Masalah | Solusi |
+|---|---|
+| Tombol **Maps** tidak muncul | Pastikan file berada di folder plugin. Buka Studio kembali. |
+| Plugin tidak menemukan map | Letakkan folder map langsung di `Workspace` atau `ServerStorage`. Atur atribut `Format` ke angka 1. |
+| Pesan "helmetcam.dev cannot be reached" muncul | Berikan plugin akses ke helmetcam.dev. Coba lagi setelah satu menit. |
+| Mesh tidak muncul di game | Atur mesh ke **Open Use** |
+| Pintu tidak terbuka | Pastikan pintu berada di `Doors`. Pastikan pintu tidak menyentuh kusen atau lantai. |
+| Pintu berputar di sisi yang salah | Ubah `HingeSide` |
+| Kaca tidak pecah | Pastikan kaca berada di `Glass` dan merupakan `Part` |
+| Peluru menembus dinding | Tambahkan tag `BulletStop` |
+| Peluru tidak menembus pagar | Tambahkan tag `BulletPassthrough` |
+| Part jatuh saat ronde dimulai | Aktifkan `Anchored` pada part |
+| Pencahayaan di game berbeda dari pencahayaan di Studio | Klik **Copy from Lighting** dan unggah map lagi |
+
+# Data for the AI
+
+This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
+
+## Procedure
+
+1. Ask the user for the name and the theme of the map.
+2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.
+3. Build the map in the folders from the table "Map folder". Anchor all parts.
+4. Use only the permitted classes, tags and attributes. Do not use scripts.
+5. Put the spawn points on the floor. Keep the space above them empty.
+6. Close all sides of the map with parts in `Collision/Barriers`. The recommended height is 60 studs.
+7. Run the script from "Check without the plugin". Correct each `ERROR`. Examine each `WARNING`.
+8. Tell the user to click **Upload** in the plugin window. Only the user can do this step.
+
+## More data
+
+- Build near the point 0, 0, 0.
+- The recommended size of a `SpawnLocation` is 3 × 1 × 3. Put it behind cover. Do not turn it to a wall.
+- The recommended height of a ceiling is 11 to 12 studs.
+- Parts in `Collision` are invisible in the game. In Studio, make them half transparent.
+- The material of the glass in a door model must be `Glass`.
+- Keep the `Range` of each light as small as possible.
+- For a sound that always plays, set `Looped` and `Playing` to `true`. The maximum `Volume` is 1. `RollOffMaxDistance` sets the audible distance.
+- For small meshes, set `CollisionFidelity` to `Box` or `Hull`.
+- To decrease the load on phones, use fewer parts, fewer shadows and the same mesh many times.
+
+## New map
 
 ```luau
 local NAME = "MyMap"
@@ -213,46 +637,7 @@ map.Parent = workspace
 print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
 ```
 
-Kamu juga bisa mengunduh map awal dari plugin: [MapTemplate.rbxm](https://helmetcam.dev/MapTemplate.rbxm). Klik kanan Workspace, **Insert from File**.
-
-## Ukuran
-
-| Apa | Stud |
-|---|---|
-| Pemain berdiri | tinggi 5 |
-| Pemain jongkok | tinggi 4 |
-| Lubang pintu | lebar 4, tinggi 8 |
-| Lorong sempit | lebar minimal 3 |
-| Langit-langit | 11 sampai 12 |
-| Jendela yang bisa dipanjat | ambang di 3, lubang minimal lebar 3 dan tinggi 4 |
-| Tepi yang bisa dipanjat dari tanah | sampai 6 |
-| Tepi yang bisa diraih dengan lompat | sampai 9 |
-| Jatuh yang melukai | mulai 13 |
-| Jalan dan lari | 11 dan 17 stud per detik |
-
-Satu stud kira-kira 33 cm. Bangun di sekitar titik 0, 0, 0. Semua yang ada di bawah Y = -500 akan dihapus.
-
-## Titik spawn
-
-- 16 `SpawnLocation` di `Spawns/FFA`. Lebih sedikit tetap jalan, tetapi di server penuh orang akan muncul berdekatan.
-- 8 di `Spawns/SideA` dan 8 di `Spawns/SideB`. Isi keduanya atau kosongkan keduanya. Tanpa itu game membagi spawn FFA menjadi dua.
-- Pemain menghadap ke arah sisi depan spawn. Jangan hadapkan ke dinding.
-- Taruh di dalam bangunan atau di balik perlindungan, supaya tidak ada yang mati begitu muncul.
-
-Dengan plugin: **Spawn**, **Team A spawn**, dan **Team B spawn** menaruh spawn di tempat yang kamu lihat. Manual: `SpawnLocation` berukuran 3 × 1 × 3 yang menempel di lantai. Di game spawn tidak terlihat dan bisa dilewati.
-
-## Pintu dan rolling door
-
-Taruh pintu dalam keadaan tertutup, di lubangnya, di folder `Doors`. Bisa satu part atau model dengan gagang dan kaca. Di dalam model yang berayun adalah `PrimaryPart`, atau part terbesar kalau tidak ada, dan sisanya menempel padanya. Sisakan celah sekitar 0.1 stud di tiap sisi. Tebal daun pintu maksimal 1.2 stud.
-
-Dua daun berdampingan di satu lubang otomatis menjadi pintu ganda.
-
-| Atribut | Nilai |
-|---|---|
-| `HingeSide` | `Left` atau `Right`. Kalau engselnya di sisi yang salah, pakai yang lain. |
-| `DoorClass` | `Wooden`, `Metal`, `Double`, atau `Stall` (pintu ringan bilik toilet). Mengubah berat dan suaranya. |
-| `DoorLocked` | `true` untuk pintu yang tidak pernah terbuka |
-| `DoorEdgeThickness` | Untuk daun tebal yang terbuka terlalu sedikit: tebal tepinya yang sebenarnya, dalam stud |
+## Door settings
 
 ```luau
 local door = workspace.MyMap.Doors.FrontDoor
@@ -261,9 +646,7 @@ door:SetAttribute("HingeSide", "Right")
 door:SetAttribute("DoorLocked", false)
 ```
 
-Untuk engsel di tempat yang tidak biasa, tambahkan `Attachment` bernama `Hinge` ke daun pintu, dengan sumbu X mengarah ke atas.
-
-Rolling door adalah satu part di `Doors` dengan tag `Gate`. `GateTravel` adalah seberapa jauh terbuka dalam stud, `GateSpeed` kecepatannya. Dibuka dengan F, di rolling door itu sendiri atau di part dengan tag `GateButton`:
+## Gate with a button
 
 ```luau
 local doors = workspace.MyMap.Doors
@@ -293,41 +676,7 @@ link.Value = gate
 link.Parent = button
 ```
 
-## Kaca
-
-Taruh kaca di `Glass`. Kaca pecah karena peluru dan karena orang yang berlari atau melompat menembusnya.
-
-- Hanya `Part` balok biasa, bukan mesh dan bukan union.
-- Tebal maksimal 0.5 stud. Dengan `GlassBrittleness` maksimal 2.
-- Satu kaca untuk satu lubang, menempel ke bingkai.
-
-| Atribut | Nilai |
-|---|---|
-| `GlassBrittleness` | Dari 0 sampai 1. Pada 0 peluru meninggalkan lubang dan retakan seperti di kaca depan mobil. Pada 1 kaca langsung hancur. |
-| `GlassNoBodyBreak` | `true`: peluru memecahkannya, orang tidak |
-
-Kaca di pintu tetap berada di model pintu, dengan material `Glass`. Peluru menembusnya.
-
-## Peluru
-
-Biasanya kamu tidak perlu melakukan apa-apa: peluru menembus part atau tidak tergantung material dan tebalnya.
-
-| Material | Senapan menembus | Pistol menembus |
-|---|---|---|
-| Kayu, beton, bata, plester, plastik | sekitar 1 stud | sekitar 0.5 |
-| Logam | sekitar 0.5 | sekitar 0.2 |
-| Kain, kulit, karet | sekitar 0.8 | sekitar 0.4 |
-
-Ubah hanya di tempat yang hasilnya salah:
-
-| Tombol | Manual | Untuk |
-|---|---|---|
-| Hollow | atribut `PierceDepth` = 0.5 | Peti, loker, kulkas. Angkanya adalah berapa banyak material yang ditemui peluru, berapa pun ukurannya. |
-| Never go through | tag `BulletStop` | Perlindungan kokoh |
-| Fly through | tag `BulletPassthrough` | Pagar, pegangan tangga, semak |
-| By material | hapus semua ini | Kembali seperti biasa |
-
-Di folder atau model, ini berlaku untuk semua isinya. Part yang punya pengaturan sendiri tetap memakai miliknya. Part yang langsung berada di `Collision` menahan semua peluru. Dengan tag `BulletPierce`, di sana pun material yang menentukan.
+## Bullet settings
 
 ```luau
 local map = workspace.MyMap
@@ -337,24 +686,7 @@ map.World.House:AddTag("BulletStop")
 map.Props.Fence:AddTag("BulletPassthrough")
 ```
 
-## Dinding tak terlihat
-
-Semua di `Collision` tidak terlihat di game. Selama membangun, beri warna dan buat setengah transparan.
-
-- `Collision/Clip`: hanya menahan pemain, peluru lewat. Untuk pagar, tumpukan barang, dan tangga yang susah dilewati.
-- `Collision/Barriers`: batas map. Juga hanya untuk pemain. Buat yang tinggi, pemain bisa memanjat.
-- Langsung di `Collision`: menahan pemain dan peluru. Bentuk sederhana di dalam mesh yang rumit.
-
-Tutup semua sisi map. Periksa atap juga: kalau bisa dipanjat, pasti ada yang naik.
-
-## Lampu
-
-Taruh `SpotLight`, `SurfaceLight`, atau `PointLight` di dalam part. Cahaya dengan bayangan adalah hal paling berat di map:
-
-- Nyalakan `Shadows` hanya untuk lampu yang penting, dan hanya pada `SpotLight` dan `SurfaceLight` dengan `Angle` 120 atau kurang.
-- Buat `Range` sekecil mungkin.
-
-Supaya lampu pecah saat ditembak, beri tag `Lamp` ke part yang berisi cahaya, tag `LampGlass` ke tabung yang menyala, dan angka yang sama di `LampId` untuk keduanya. Boleh juga part yang sama. `LampFlicker` membuatnya berkedip: `faulty` sesekali, `dying` hampir mati.
+## Lamp that a player can shoot off
 
 ```luau
 local lamp = workspace.MyMap.Lights.Lamp
@@ -364,63 +696,7 @@ lamp:SetAttribute("LampId", 1)
 lamp:SetAttribute("LampFlicker", "faulty")
 ```
 
-## Waktu dan langit
-
-Folder `Lighting` berisi atribut dengan nama yang sama seperti properti layanan Lighting. Yang tidak ada tetap seperti di game. Layanan Lighting di place milikmu tidak mengubah apa pun di game.
-
-`Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
-
-Taruh `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, dan `SunRaysEffect` di folder yang sama. Awan adalah `Configuration` bernama `Clouds` dengan atribut `Color`, `Cover`, `Density`, `Enabled`.
-
-```luau
-local lighting = workspace.MyMap.Lighting
-lighting:SetAttribute("ClockTime", 18.2)
-lighting:SetAttribute("Brightness", 1.5)
-lighting:SetAttribute("Ambient", Color3.fromRGB(50, 52, 60))
-lighting:SetAttribute("OutdoorAmbient", Color3.fromRGB(90, 95, 110))
-
-local air = Instance.new("Atmosphere")
-air.Density = 0.35
-air.Haze = 1.5
-air.Parent = lighting
-
-local clouds = Instance.new("Configuration")
-clouds.Name = "Clouds"
-clouds:SetAttribute("Cover", 0.7)
-clouds:SetAttribute("Density", 0.6)
-clouds.Parent = lighting
-```
-
-Untuk melihat hasilnya di Studio, salin nilai yang sama ke layanan Lighting.
-
-## Terrain
-
-Terrain tidak butuh folder. Plugin mengambil terrain dari place tempat map berada, lengkap dengan air dan warnanya. Kalau terrain itu milik hal lain, beri atribut `LeaveTerrain` = `true` ke folder map, atau klik baris itu di hasil pemeriksaan. Peluru tidak menembus terrain. Potongan yang jauh dari yang lain mungkin tidak terbawa, pemeriksaan akan memberi tahu.
-
-## Mesh, union, dan tekstur
-
-- **Mesh** harus sudah diunggah ke Roblox dan berstatus **Open Use**, kalau tidak game tidak bisa memuatnya. Aturannya ada di halaman mesh itu di Creator Hub.
-- **Union** bisa dipakai. Game merakitnya lagi dari part-nya, jadi jangan menarik union yang sudah jadi: pisahkan, ubah ukuran part-nya, lalu gabungkan lagi. Union dari mesh tidak bisa.
-- **Tekstur** bisa dipakai: `Decal`, `Texture`, dan `SurfaceAppearance`. Gambarnya harus sudah diunggah ke Roblox.
-- `MaterialVariant` buatanmu tetap di place milikmu. Pakai `Texture` atau `SurfaceAppearance`.
-- Untuk mesh kecil dan sederhana, atur `CollisionFidelity` ke `Box` atau `Hull`.
-
-## Papan tulisan
-
-Papan tulisan adalah `SurfaceGui` di sebuah part dengan `TextLabel` atau `ImageLabel` di dalamnya. `BillboardGui` juga bisa. Maksimal 300 huruf per teks. Roblox menyaring semua teks, dan yang tidak lolos akan kosong. Tombol dan kolom isian tidak berfungsi.
-
-Setelah map dengan tulisan, orang yang sama baru bisa memuat map baru berikutnya satu menit kemudian. Itu aturan Roblox.
-
-## Suara dan efek
-
-- `Sound` di dalam part terdengar di dekat part itu, jaraknya diatur `RollOffMaxDistance`. Langsung di folder `Sounds`, suaranya terdengar di mana-mana.
-- Untuk suara yang terus berbunyi, nyalakan `Looped` dan `Playing`. `Volume` maksimal 1.
-- Pakai suara dari Creator Store yang boleh dipakai semua orang. Yang lain tidak akan berbunyi.
-- `ParticleEmitter`, `Beam`, `Fire`, dan `Smoke` bisa dipakai.
-
-## Tempat duduk
-
-`Seat` yang di-anchor dengan `CanTouch` mati dan tag `SitSpot`. Pemain menghadap ke arah sisi depannya. Tempat duduk boleh tidak terlihat dan berada di dalam kursi.
+## Seat
 
 ```luau
 local seat = Instance.new("Seat")
@@ -433,210 +709,3 @@ seat.Transparency = 1
 seat:AddTag("SitSpot")
 seat.Parent = workspace.MyMap.Props
 ```
-
-## Yang diterima game
-
-Apa pun yang tidak ada di daftar ini tidak akan muncul di game. Pemeriksaan akan memberi tahu.
-
-**Class:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
-
-**Tag:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. Tag `Door`, `BreakableGlass`, dan `ThinGlass` dipasang sendiri oleh game.
-
-**Atribut:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`. Tulis namanya persis seperti ini.
-
-Skrip, karakter dengan `Humanoid`, tool, `ScreenGui`, constraint, dan kendaraan tidak berfungsi.
-
-Anchor semuanya. Part yang tidak di-anchor dan tidak di-weld ke part yang di-anchor akan jatuh saat ronde dimulai.
-
-## Batas
-
-| Apa | Batas | Ponsel mulai berat di atas |
-|---|---|---|
-| File | 10 MB | |
-| Part | 60.000 | 15.000 |
-| Cahaya | 1500 | 400 |
-| Cahaya dengan bayangan | 200 | 60 |
-| Partikel | 300 | 60 |
-| Gambar dan tekstur | 15.000 | 3000 |
-| Suara | 150 | |
-| Teks | 400 | |
-| Union yang berbeda | 3000 | |
-
-Banyak orang bermain di ponsel. Yang paling membantu: lebih sedikit part, lebih sedikit bayangan, dan mesh yang sama dipakai berulang.
-
-## Memeriksa tanpa plugin
-
-Skrip ini menemukan error yang sama seperti plugin, ditambah spawn yang melayang atau berada di dalam dinding. Di baris pertama tulis nama map-mu.
-
-```luau
-local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
-assert(map, "put the name of your map folder into the first line")
-
-local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
-local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
-local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
-local LIMITS = {
-	BasePart = 60000,
-	Light = 1500,
-	ParticleEmitter = 300,
-	Sound = 150,
-	Decal = 15000,
-	TextLabel = 400,
-}
-
-local errors, warnings = {}, {}
-local function bad(text) table.insert(errors, text) end
-local function odd(text) table.insert(warnings, text) end
-
-local function sizes(part)
-	local list = { part.Size.X, part.Size.Y, part.Size.Z }
-	table.sort(list)
-	return list[1], list[2], list[3]
-end
-
-if not map:IsA("Folder") then bad("the map has to be a Folder") end
-if map:GetAttribute("Format") ~= 1 then bad("the map folder needs the attribute Format = 1") end
-
-local seen = {}
-for _, child in map:GetChildren() do
-	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: not a folder of the format, move it into World or Props`) end
-	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
-	if seen[child.Name] then bad(`two folders are called {child.Name}`) end
-	seen[child.Name] = true
-end
-if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
-
-local counts = {
-	FFA = 0,
-	SideA = 0,
-	SideB = 0,
-}
-local ignored = RaycastParams.new()
-ignored.FilterType = Enum.RaycastFilterType.Exclude
-ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
-
-local room = OverlapParams.new()
-room.FilterType = Enum.RaycastFilterType.Exclude
-room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
-
-for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
-	if counts[group.Name] == nil then
-		bad(`Spawns.{group.Name}: only FFA, SideA and SideB belong here`)
-		continue
-	end
-
-	for _, spot in group:GetChildren() do
-		if not spot:IsA("SpawnLocation") then
-			bad(`{spot:GetFullName()} is not a SpawnLocation`)
-			continue
-		end
-
-		counts[group.Name] += 1
-		if not map:IsDescendantOf(workspace) then continue end
-
-		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
-		if not floor then odd(`{spot:GetFullName()} has no floor under it`) end
-		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} stands inside something`) end
-	end
-end
-if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
-if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("SideA and SideB: fill both or neither") end
-if counts.FFA < 16 then odd(`{counts.FFA} spawns in FFA, a full server wants 16`) end
-if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("a full server wants 8 spawns in SideA and 8 in SideB") end
-
-for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
-	if not pane:IsA("BasePart") then continue end
-
-	local thin, middle, wide = sizes(pane)
-	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
-	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only block Parts break`) end
-	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
-	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
-end
-
-local function leafOf(item)
-	if item:IsA("BasePart") then return item end
-	if item.PrimaryPart then return item.PrimaryPart end
-
-	local best, area = nil, 0
-	for _, part in item:GetDescendants() do
-		if not part:IsA("BasePart") then continue end
-
-		local _, middle, wide = sizes(part)
-		if middle * wide > area then best, area = part, middle * wide end
-	end
-	return best
-end
-
-local function checkDoors(parent)
-	for _, item in parent:GetChildren() do
-		if item:IsA("Folder") then checkDoors(item) end
-		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
-
-		local leaf = leafOf(item)
-		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
-
-		local thin, middle = 9, 0
-		if leaf then thin, middle = sizes(leaf) end
-		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} is not shaped like a door leaf`) end
-	end
-end
-if seen.Doors then checkDoors(map.Doors) end
-
-local held, totals, lost = {}, {}, {}
-for _, joint in map:GetDescendants() do
-	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
-	if joint.Part0 then held[joint.Part0] = true end
-	if joint.Part1 then held[joint.Part1] = true end
-end
-
-for _, item in map:GetDescendants() do
-	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
-	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
-	for _, tag in item:GetTags() do
-		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the tag {tag} means nothing in the game`) end
-	end
-	for class in LIMITS do
-		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
-	end
-end
-
-for class, count in lost do odd(`{count} {class} will be missing: the game does not take this class`) end
-for class, count in totals do
-	if count > LIMITS[class] then bad(`{count} {class}, the limit is {LIMITS[class]}`) end
-end
-if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, phones struggle above 15000`) end
-
-for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
-for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
-print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
-```
-
-`ERROR` menghalangi unggahan. `WARNING` sebaiknya dilihat.
-
-## Mengunggah dan bermain
-
-1. Buka jendela plugin dan klik **Upload**. Pertama kali, Studio meminta izin untuk terhubung ke helmetcam.dev, izinkan.
-2. Kamu mendapat kode enam huruf dan angka. Kode itu juga tersimpan di atribut `MapCode` pada folder map.
-3. Buat server privat di Helmetcam dan masuk ke sana.
-4. Tekan **F2**, buka **Match**, dan masukkan kodenya. Atau ketik `load KODE` di tab **Console**. Tambahkan `ffa`, `tdm`, atau `gungame` untuk memilih mode: `load 7KQ2MX tdm`.
-
-Pemilik server privat dan adminnya bisa memuat map. Untuk saat ini map buatan pemain hanya dimainkan di server privat.
-
-Untuk memperbarui map, unggah lagi. Kodenya tetap sama. **Upload as a new map** memberi kode baru. Map hanya bisa diperbarui dari komputer dan akun Roblox yang sama.
-
-## Kalau ada yang salah
-
-| Yang kamu lihat | Yang harus dilakukan |
-|---|---|
-| Plugin tidak melihat map | Map harus berupa `Folder` langsung di `Workspace` atau `ServerStorage` dengan atribut `Format` = 1, berupa angka |
-| Tidak ada tombol **Maps** | File tidak ada di folder plugin atau Studio belum dimulai ulang |
-| "helmetcam.dev cannot be reached" | Izinkan koneksi saat Studio bertanya. Kalau sudah, coba lagi semenit kemudian. |
-| Mesh tidak muncul di game | Mesh itu belum Open Use |
-| Pintu tidak terbuka | Pintu menyentuh bingkai atau lantai, atau tidak ada di `Doors` |
-| Engsel di sisi yang salah | Ganti `HingeSide` |
-| Jendela tidak pecah | Tidak ada di `Glass`, atau berupa mesh |
-| Peluru menembus perlindungan | Tag `BulletStop` |
-| Peluru tertahan di pagar | Tag `BulletPassthrough` |
-| Part jatuh di awal | Anchor part itu |
-| Terlalu gelap atau terang | Ubah atribut di folder `Lighting`, bukan layanan Lighting |

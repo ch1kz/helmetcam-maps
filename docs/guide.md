@@ -1,85 +1,509 @@
-# How to make a map
+# Helmetcam map guide
 
-There are two ways to do everything here: with buttons in the plugin window, or by hand with folders, attributes and tags. The second way needs no window, so an AI that works in Studio can build a whole map with it.
+This guide gives the rules for Helmetcam maps. It tells you how to check, upload and play a map. It does not tell you how to build in Roblox Studio.
 
 ## Install the plugin
 
 1. Download [HelmetcamMaps.rbxm](https://helmetcam.dev/HelmetcamMaps.rbxm).
-2. In Studio open the **Plugins** tab, click **Plugins Folder** and put the file there. On Windows the folder is `%localappdata%\Roblox\Plugins`.
-3. Restart Studio. The Plugins tab now has a **Maps** button.
+2. Open Roblox Studio.
+3. Open the **Plugins** tab.
+4. Click **Plugins Folder**.
+5. Put the file in this folder.
+6. Close Studio and open it again.
+7. Make sure that the **Plugins** tab shows the **Maps** button.
 
-You need the plugin to upload a map. You can build one without it.
+## Make a map
 
-## Your first map
+1. Open a place in Studio.
+2. Click **Maps**. The plugin window opens.
+3. Click **New map**. The plugin adds a map folder with examples.
+4. Build your map in this folder. Obey the rules in this guide.
+5. Remove the examples that you do not use.
+6. Click **Check only**.
+7. Correct the cause of each red line. You cannot upload a map that has red lines.
+8. Read each yellow line. It tells you about a possible problem.
 
-1. Open any place in Studio, an empty Baseplate is fine. Delete the baseplate.
-2. Click **Maps**, then **New map**. You get a small house with a door, a window, a fence and spawns.
-3. Change it, or delete what you don't need and build your own.
-4. Click **Check only**. Red lines have to be fixed, yellow ones are advice.
-5. Click **Upload** and copy the code.
-6. Join your private server in Helmetcam, press **F2**, open **Match**, enter the code.
+## Upload a map
 
-## Building with an AI
+1. Click **Upload**.
+2. If Studio asks for access to helmetcam.dev, give the permission.
+3. Copy the map code. The code has six characters.
 
-The AI has to be able to run code in your Studio: Roblox's own Assistant, or any AI connected through the [Studio MCP server](https://create.roblox.com/docs/studio/mcp). If yours can only write text, paste its code into the **Command Bar** yourself.
+The plugin also writes the code in the `MapCode` attribute of the map folder.
 
-Give it this guide first. The **Copy for AI** button above copies all of it, or send the link `https://helmetcam.dev/guide.md`. Then write what you want, for example:
+To update the map, click **Upload the update**. The code does not change. Use the same computer and the same Roblox account.
 
-```text
-Read https://helmetcam.dev/guide.md and build a Helmetcam map in my open Studio place:
-a small gas station at night, with a shop, a garage and a fence around it.
-Run the check from the guide when you are done and fix what it finds.
-```
+To get a new code for the same map, click **Upload as a new map**.
 
-What the AI should do:
+## Play a map
 
-1. Run the [script for a new map](#new), or start from an existing map folder.
-2. Build into the right [folders](#folders). Anchor every part.
-3. Use only the [classes, tags and attributes](#allowed) the game takes. There are no scripts on a map.
-4. Put the spawns on the floor with free space around them.
-5. Run the [check](#check) and fix every error.
-6. Ask you to upload. That button is in the plugin window and only you can press it.
+You can play these maps only on a private server. Only the owner and the administrators of the server can load a map.
 
-## Folders
+1. Start your private server in Helmetcam.
+2. Push **F2**.
+3. Open the **Match** tab.
+4. Enter the map code.
 
-A map is one `Folder` in `Workspace` or `ServerStorage`. Its name is the name of the map. It has the attribute `Format` with the number 1, that is how the plugin finds it.
+You can also use a command. Open the **Console** tab and enter one of these commands:
 
-```text
-MyMap            Folder, attribute Format = 1
-  Spawns         required
-    FFA          SpawnLocations for everyone
-    SideA        SpawnLocations of one team
-    SideB        SpawnLocations of the other team
-  World          required, floors and walls
-  Props          furniture, crates, cars
-  Doors          doors and gates
-  Glass          windows that break
-  Lights         lamps
-  Sounds         sounds
-  Collision
-    Clip         walls for players only
-    Barriers     the edge of the map
-  Lighting       time of day, sky, effects
-```
-
-Only these names can be at the top, and each of them only once. Skip the ones you don't need. Inside a folder make as many folders of your own as you like.
-
-With the plugin: select parts or models and click what they are.
-
-| Button | By hand: move it into |
+| Command | Result |
 |---|---|
-| A door | `Doors` |
-| Breakable glass | `Glass` |
-| A wall for players only | `Collision/Clip` |
-| The edge of the map | `Collision/Barriers` |
-| A prop | `Props` |
-| Part of the world | `World` |
+| `load 7KQ2MX` | Loads the map |
+| `load 7KQ2MX ffa` | Loads the map in the free-for-all mode |
+| `load 7KQ2MX tdm` | Loads the map in the team mode |
+| `load 7KQ2MX gungame` | Loads the map in the Gun Game mode |
 
-`World` and `Props` work the same in the game, the two folders only keep the Explorer tidy.
+## Use an AI
 
-## New map by script
+An AI can make a map without the plugin window. The AI must be able to run code in Studio. Use the Roblox Assistant or the [Studio MCP server](https://create.roblox.com/docs/studio/mcp).
 
-This does what **New map** does: floor, house, door, window, crate, fence, borders, 16 + 8 + 8 spawns, light. Paste it into the Command Bar or let the AI run it.
+1. Click **Copy for AI** at the top of this page. This text also contains data and scripts for the AI.
+2. Give the text to the AI.
+3. Tell the AI which map to make.
+4. Do a [check](#check) of the map.
+5. Click **Upload** in the plugin window. The AI cannot do this step.
+
+You can also give this link to the AI: `https://helmetcam.dev/guide.md`
+
+## Map folder
+
+A map is one `Folder` in `Workspace` or in `ServerStorage`. The name of the folder is the name of the map. The folder must have the attribute `Format` with the number 1.
+
+Put each object in the correct folder:
+
+| Folder | Contents | Plugin button |
+|---|---|---|
+| `World` | Floors, walls and buildings. This folder is mandatory if the map has no terrain. | **Part of the world** |
+| `Props` | Furniture, vehicles and other objects | **A prop** |
+| `Spawns/FFA` | Spawn points for all players. This folder is mandatory. | **Spawn** |
+| `Spawns/SideA` | Spawn points for team A | **Team A spawn** |
+| `Spawns/SideB` | Spawn points for team B | **Team B spawn** |
+| `Doors` | Doors and gates | **A door** |
+| `Glass` | Glass that can break | **Breakable glass** |
+| `Lights` | Lamps | |
+| `Sounds` | Sounds | |
+| `Collision` | Invisible walls that stop players and bullets | |
+| `Collision/Clip` | Invisible walls that stop only players | **A wall for players only** |
+| `Collision/Barriers` | The limits of the map. They stop only players. | **The edge of the map** |
+| `Lighting` | Time of day, sky and effects | **Copy from Lighting** |
+
+To move an object with the plugin, select the object and click the button. The spawn buttons add a new spawn point at the center of the view.
+
+- At the top level, use only the folder names from this table.
+- Use each name only one time.
+- You can add more folders in these folders.
+- `World` and `Props` have the same function in the game.
+- Anchor all parts. A part that is not anchored falls when the round starts.
+
+## Dimensions
+
+| Item | Dimension |
+|---|---|
+| Player who stands | 5 studs high |
+| Player who crouches | 4 studs high |
+| Doorway | 4 studs wide, 8 studs high |
+| Passage | 3 studs wide or more |
+| Window that a player can climb through | Sill at 3 studs. Opening of 3 × 4 studs or more. |
+| Maximum height to climb from the floor | 6 studs |
+| Maximum height to climb with a jump | 9 studs |
+| Fall that causes an injury | 13 studs or more |
+| Speed of a player | 11 studs per second (walk), 17 studs per second (sprint) |
+
+One stud is approximately 33 cm. The game removes all parts below Y = -500.
+
+## Spawn points
+
+| Folder | Recommended number |
+|---|---|
+| `Spawns/FFA` | 16 |
+| `Spawns/SideA` | 8 |
+| `Spawns/SideB` | 8 |
+
+- Use only `SpawnLocation` objects.
+- Put each spawn point on a floor.
+- The front side of the spawn point gives the direction in which the player looks.
+- Fill `SideA` and `SideB`, or keep the two folders empty. If they are empty, the game divides the FFA spawn points between the teams.
+- Spawn points are invisible in the game. Players can go through them.
+
+## Doors and gates
+
+Put each door in the `Doors` folder in the closed position. A door is one part or one model. In a model, the `PrimaryPart` is the door leaf. If there is no `PrimaryPart`, the largest part is the door leaf.
+
+- The maximum thickness of the door leaf is 1.2 studs.
+- Keep a gap of 0.1 studs between the door leaf and the frame.
+- Two door leaves in one doorway become a double door automatically.
+
+| Attribute | Value |
+|---|---|
+| `HingeSide` | `Left` or `Right` |
+| `DoorClass` | `Wooden`, `Metal`, `Double` or `Stall`. It sets the weight and the sound. |
+| `DoorLocked` | `true`: the door does not open |
+| `DoorEdgeThickness` | The thickness of the door edge in studs. Use it if a thick door does not open fully. |
+
+To set the position of the hinge, add an `Attachment` with the name `Hinge` to the door leaf. Its X axis must point up.
+
+A gate is one part in `Doors` with the tag `Gate`. It moves up. A player opens it with the **F** key.
+
+| Attribute or tag | Function |
+|---|---|
+| `GateTravel` | The distance that the gate moves, in studs |
+| `GateSpeed` | The speed of the gate, in studs per second |
+| `GateButton` | The tag for a part that operates the gate. Add an `ObjectValue` with the name `Gate` to this part. Set its value to the gate. |
+
+## Glass
+
+Put each pane in the `Glass` folder. Bullets and players break the glass.
+
+- Use only a `Part` with the `Block` shape.
+- The maximum thickness is 0.5 studs. If the pane has the attribute `GlassBrittleness`, the maximum thickness is 2 studs.
+- Use one pane for each opening. The pane must touch the frame.
+- Keep the glass of a door in the door model. Bullets go through this glass.
+
+| Attribute | Value |
+|---|---|
+| `GlassBrittleness` | A number from 0 to 1. At 0, bullets make holes and cracks. At 1, the full pane breaks. |
+| `GlassNoBodyBreak` | `true`: only bullets break the glass |
+
+## Bullets
+
+The material and the thickness of a part control if a bullet goes through it.
+
+| Material | Rifle | Pistol |
+|---|---|---|
+| Wood, concrete, brick, plaster, plastic | 1 stud | 0.5 studs |
+| Metal | 0.5 studs | 0.2 studs |
+| Fabric, leather, rubber | 0.8 studs | 0.4 studs |
+
+These values are approximate. To change the result for an object, use one of these settings:
+
+| Plugin button | Setting | Result |
+|---|---|---|
+| **Hollow** | Attribute `PierceDepth` = 0.5 | The game uses this thickness for the calculation. Use it for boxes and cabinets. |
+| **Never go through** | Tag `BulletStop` | The object stops all bullets |
+| **Fly through** | Tag `BulletPassthrough` | All bullets go through the object. Use it for fences. |
+| **By material** | No tag and no attribute | The material controls the result |
+
+- You can set a folder or a model. The setting is then applicable to all parts in it.
+- The setting of a part has priority over the setting of its folder.
+- Parts directly in `Collision` stop all bullets. To let the material control the result, add the tag `BulletPierce`.
+
+## Lamps
+
+Put a `SpotLight`, a `SurfaceLight` or a `PointLight` in a part. Lights with shadows decrease the performance of the game.
+
+- Use `Shadows` only for important lights.
+- For a light with shadows, use a `SpotLight` or a `SurfaceLight`. The maximum `Angle` is 120.
+
+A player can shoot a lamp off if it has these settings:
+
+| Tag or attribute | Function |
+|---|---|
+| `Lamp` | The tag for the part that contains the light |
+| `LampGlass` | The tag for the part that a bullet must hit. It can be the same part. |
+| `LampId` | The same number on the two parts |
+| `LampFlicker` | `faulty`: the lamp flickers occasionally. `dying`: the lamp is almost off. |
+
+## Lighting
+
+The game does not read the Lighting service of your place. It reads the `Lighting` folder of the map. Copy the settings into this folder.
+
+**With the plugin**
+
+1. Set the Lighting service in Studio.
+2. Click **Copy from Lighting**.
+
+The plugin replaces all the contents of the `Lighting` folder. If you change the Lighting service again, do these steps again.
+
+**Without the plugin**
+
+1. Write the name of your map folder in the first line of the script.
+2. Run the script in the **Command Bar**.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local SETTINGS = string.split("Ambient Brightness ClockTime ColorShift_Bottom ColorShift_Top EnvironmentDiffuseScale EnvironmentSpecularScale ExposureCompensation FogColor FogEnd FogStart GeographicLatitude GlobalShadows OutdoorAmbient ShadowSoftness", " ")
+local CLOUDS = string.split("Color Cover Density Enabled", " ")
+local EFFECTS = { "Sky", "Atmosphere", "BloomEffect", "ColorCorrectionEffect", "ColorGradingEffect", "SunRaysEffect" }
+
+local lighting = game:GetService("Lighting")
+local folder = map:FindFirstChild("Lighting") or Instance.new("Folder")
+folder.Name = "Lighting"
+folder.Parent = map
+folder:ClearAllChildren()
+
+for _, name in SETTINGS do
+	folder:SetAttribute(name, lighting[name])
+end
+
+for _, effect in lighting:GetChildren() do
+	if table.find(EFFECTS, effect.ClassName) then
+		effect:Clone().Parent = folder
+	else
+		print(`NOT COPIED {effect.ClassName}`)
+	end
+end
+
+local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds")
+if clouds then
+	local settings = Instance.new("Configuration")
+	settings.Name = "Clouds"
+	for _, name in CLOUDS do
+		settings:SetAttribute(name, clouds[name])
+	end
+	settings.Parent = folder
+end
+
+print(`{#SETTINGS} settings and {#folder:GetChildren()} objects copied to {folder:GetFullName()}`)
+```
+
+The plugin and the script copy these items:
+
+- Settings: `Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
+- Objects: `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+- Clouds: a `Configuration` with the name `Clouds` and the attributes `Color`, `Cover`, `Density`, `Enabled`
+
+The game does not use `BlurEffect` and `DepthOfFieldEffect`.
+
+## Other objects
+
+| Object | Rule |
+|---|---|
+| Terrain | The plugin adds the terrain of the place to the map. To keep the terrain out of the map, set the attribute `LeaveTerrain` = `true` on the map folder. Bullets do not go through terrain. |
+| Mesh | The mesh must be on Roblox and must be **Open Use**. Set this on the page of the mesh in Creator Hub. |
+| Union | Do not change the size of a completed union. Separate it, change the parts and make the union again. Unions of meshes are not permitted. |
+| Image | The image must be on Roblox. Use `Decal`, `Texture` or `SurfaceAppearance`. The game does not load a custom `MaterialVariant`. |
+| Sign | Use a `SurfaceGui` or a `BillboardGui` with a `TextLabel` or an `ImageLabel`. The maximum length of a text is 300 characters. Roblox filters each text. |
+| Sound | A sound in a part comes from this part. A sound directly in `Sounds` is audible on the full map. All users must have permission to use the sound. |
+| Seat | Use an anchored `Seat` with the tag `SitSpot`. Set `CanTouch` to `false`. The front side gives the direction in which the player looks. |
+
+After a map with signs, the same person must wait one minute before they load a different new map.
+
+## Permitted objects
+
+The game ignores all objects that are not in this list. Write each name exactly as shown.
+
+**Classes:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+
+**Tags:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. The game adds the tags `Door`, `BreakableGlass` and `ThinGlass` automatically.
+
+**Attributes:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`.
+
+Scripts, characters, tools, constraints and vehicles are not permitted.
+
+## Limits
+
+| Item | Maximum | Recommended maximum for phones |
+|---|---|---|
+| File size | 10 MB | |
+| Parts | 60,000 | 15,000 |
+| Lights | 1500 | 400 |
+| Lights with shadows | 200 | 60 |
+| Particle effects | 300 | 60 |
+| Images and textures | 15,000 | 3000 |
+| Sounds | 150 | |
+| Texts | 400 | |
+| Different unions | 3000 | |
+
+## Check without the plugin
+
+This script finds the errors that prevent an upload. It also finds spawn points that have no floor or that are in a wall.
+
+1. Write the name of your map folder in the first line of the script.
+2. Run the script in the **Command Bar**.
+3. Open the **Output** window.
+4. Correct each `ERROR`.
+5. Read each `WARNING`. It tells you about a possible problem.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
+local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
+local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
+local LIMITS = {
+	BasePart = 60000,
+	Light = 1500,
+	ParticleEmitter = 300,
+	Sound = 150,
+	Decal = 15000,
+	TextLabel = 400,
+}
+
+local errors, warnings = {}, {}
+local function bad(text) table.insert(errors, text) end
+local function odd(text) table.insert(warnings, text) end
+
+local function sizes(part)
+	local list = { part.Size.X, part.Size.Y, part.Size.Z }
+	table.sort(list)
+	return list[1], list[2], list[3]
+end
+
+if not map:IsA("Folder") then bad("the map must be a Folder") end
+if map:GetAttribute("Format") ~= 1 then bad("the map folder must have the attribute Format = 1") end
+
+local seen = {}
+for _, child in map:GetChildren() do
+	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: this name is not permitted here, move the object into World or Props`) end
+	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
+	if seen[child.Name] then bad(`two folders have the name {child.Name}`) end
+	seen[child.Name] = true
+end
+if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
+
+local counts = {
+	FFA = 0,
+	SideA = 0,
+	SideB = 0,
+}
+local ignored = RaycastParams.new()
+ignored.FilterType = Enum.RaycastFilterType.Exclude
+ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
+
+local room = OverlapParams.new()
+room.FilterType = Enum.RaycastFilterType.Exclude
+room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
+
+for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
+	if counts[group.Name] == nil then
+		bad(`Spawns.{group.Name}: only FFA, SideA and SideB are permitted here`)
+		continue
+	end
+
+	for _, spot in group:GetChildren() do
+		if not spot:IsA("SpawnLocation") then
+			bad(`{spot:GetFullName()} is not a SpawnLocation`)
+			continue
+		end
+
+		counts[group.Name] += 1
+		if not map:IsDescendantOf(workspace) then continue end
+
+		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
+		if not floor then odd(`{spot:GetFullName()} has no floor below it`) end
+		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} is in another object`) end
+	end
+end
+if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
+if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("fill SideA and SideB, or keep the two folders empty") end
+if counts.FFA < 16 then odd(`{counts.FFA} spawn points in FFA, the recommended number is 16`) end
+if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("the recommended number of spawn points is 8 in SideA and 8 in SideB") end
+
+for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
+	if not pane:IsA("BasePart") then continue end
+
+	local thin, middle, wide = sizes(pane)
+	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
+	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only a Part with the Block shape can break`) end
+	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
+	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
+end
+
+local function leafOf(item)
+	if item:IsA("BasePart") then return item end
+	if item.PrimaryPart then return item.PrimaryPart end
+
+	local best, area = nil, 0
+	for _, part in item:GetDescendants() do
+		if not part:IsA("BasePart") then continue end
+
+		local _, middle, wide = sizes(part)
+		if middle * wide > area then best, area = part, middle * wide end
+	end
+	return best
+end
+
+local function checkDoors(parent)
+	for _, item in parent:GetChildren() do
+		if item:IsA("Folder") then checkDoors(item) end
+		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
+
+		local leaf = leafOf(item)
+		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
+
+		local thin, middle = 9, 0
+		if leaf then thin, middle = sizes(leaf) end
+		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} does not have the shape of a door leaf`) end
+	end
+end
+if seen.Doors then checkDoors(map.Doors) end
+
+local held, totals, lost = {}, {}, {}
+for _, joint in map:GetDescendants() do
+	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
+	if joint.Part0 then held[joint.Part0] = true end
+	if joint.Part1 then held[joint.Part1] = true end
+end
+
+for _, item in map:GetDescendants() do
+	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
+	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
+	for _, tag in item:GetTags() do
+		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the game does not use the tag {tag}`) end
+	end
+	for class in LIMITS do
+		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
+	end
+end
+
+for class, count in lost do odd(`{count} {class}: this class is not permitted, the game ignores it`) end
+for class, count in totals do
+	if count > LIMITS[class] then bad(`{count} {class}, the maximum is {LIMITS[class]}`) end
+end
+if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, the recommended maximum for phones is 15000`) end
+
+for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
+for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
+print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
+```
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| The **Maps** button does not show | Make sure that the file is in the plugins folder. Open Studio again. |
+| The plugin does not find the map | Put the map folder directly in `Workspace` or `ServerStorage`. Set the attribute `Format` to the number 1. |
+| The message "helmetcam.dev cannot be reached" shows | Give the plugin access to helmetcam.dev. Try again after one minute. |
+| A mesh does not show in the game | Set the mesh to **Open Use** |
+| A door does not open | Make sure that the door is in `Doors`. Make sure that it does not touch the frame or the floor. |
+| A door turns on the incorrect side | Change `HingeSide` |
+| Glass does not break | Make sure that the glass is in `Glass` and that it is a `Part` |
+| Bullets go through a wall | Add the tag `BulletStop` |
+| Bullets do not go through a fence | Add the tag `BulletPassthrough` |
+| Parts fall when the round starts | Anchor the parts |
+| The light in the game is different from the light in Studio | Click **Copy from Lighting** and upload the map again |
+
+# Data for the AI
+
+This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
+
+## Procedure
+
+1. Ask the user for the name and the theme of the map.
+2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.
+3. Build the map in the folders from the table "Map folder". Anchor all parts.
+4. Use only the permitted classes, tags and attributes. Do not use scripts.
+5. Put the spawn points on the floor. Keep the space above them empty.
+6. Close all sides of the map with parts in `Collision/Barriers`. The recommended height is 60 studs.
+7. Run the script from "Check without the plugin". Correct each `ERROR`. Examine each `WARNING`.
+8. Tell the user to click **Upload** in the plugin window. Only the user can do this step.
+
+## More data
+
+- Build near the point 0, 0, 0.
+- The recommended size of a `SpawnLocation` is 3 × 1 × 3. Put it behind cover. Do not turn it to a wall.
+- The recommended height of a ceiling is 11 to 12 studs.
+- Parts in `Collision` are invisible in the game. In Studio, make them half transparent.
+- The material of the glass in a door model must be `Glass`.
+- Keep the `Range` of each light as small as possible.
+- For a sound that always plays, set `Looped` and `Playing` to `true`. The maximum `Volume` is 1. `RollOffMaxDistance` sets the audible distance.
+- For small meshes, set `CollisionFidelity` to `Box` or `Hull`.
+- To decrease the load on phones, use fewer parts, fewer shadows and the same mesh many times.
+
+## New map
 
 ```luau
 local NAME = "MyMap"
@@ -211,46 +635,7 @@ map.Parent = workspace
 print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
 ```
 
-You can also download the map the plugin starts with, [MapTemplate.rbxm](https://helmetcam.dev/MapTemplate.rbxm): right-click Workspace, **Insert from File**.
-
-## Sizes
-
-| What | Studs |
-|---|---|
-| A standing player | 5 high |
-| A crouching player | 4 high |
-| Doorway | 4 wide, 8 high |
-| Narrow passage | at least 3 wide |
-| Ceiling | 11 to 12 |
-| Window to climb through | sill at 3, opening at least 3 wide and 4 high |
-| Ledge a player climbs from the ground | up to 6 |
-| Ledge a player reaches with a jump | up to 9 |
-| Fall that hurts | from 13 |
-| Walking, sprinting | 11 and 17 studs a second |
-
-One stud is about 33 cm. Build around the point 0, 0, 0. Everything below Y = -500 is destroyed.
-
-## Spawns
-
-- 16 `SpawnLocation` in `Spawns/FFA`. Fewer work, but on a full server people will spawn close to each other.
-- 8 in `Spawns/SideA` and 8 in `Spawns/SideB`. Fill both or neither. Without them the game cuts the FFA spawns into two halves.
-- Players look where the front of the spawn looks. Turn it away from walls.
-- Keep them inside buildings or behind cover, so nobody is shot right after spawning.
-
-With the plugin: **Spawn**, **Team A spawn** and **Team B spawn** put one where you are looking. By hand: a `SpawnLocation`, 3 × 1 × 3, lying on the floor. The game makes spawns invisible and lets players walk through them.
-
-## Doors and gates
-
-Place the door closed, in its frame, in the folder `Doors`. It can be one part or a model with a handle and a window in it. In a model the `PrimaryPart` swings, or the biggest part if there is none, and the rest hangs on it. Leave a gap of about 0.1 studs on each side. The leaf can be up to 1.2 studs thick.
-
-Two leaves side by side in one doorway become a double door on their own.
-
-| Attribute | Values |
-|---|---|
-| `HingeSide` | `Left` or `Right`. If the door hangs on the wrong side, use the other one. |
-| `DoorClass` | `Wooden`, `Metal`, `Double` or `Stall` (a light toilet door). Changes the weight and the sound. |
-| `DoorLocked` | `true` for a door that never opens |
-| `DoorEdgeThickness` | For a thick leaf that opens too little: how thick its edge really is, in studs |
+## Door settings
 
 ```luau
 local door = workspace.MyMap.Doors.FrontDoor
@@ -259,9 +644,7 @@ door:SetAttribute("HingeSide", "Right")
 door:SetAttribute("DoorLocked", false)
 ```
 
-For a hinge in an unusual place add an `Attachment` named `Hinge` to the leaf, with its X axis pointing up.
-
-A shutter that rolls up is one part in `Doors` with the tag `Gate`. `GateTravel` is how far it opens in studs, `GateSpeed` how fast. It opens with F, on the gate itself or on a part with the tag `GateButton`:
+## Gate with a button
 
 ```luau
 local doors = workspace.MyMap.Doors
@@ -291,41 +674,7 @@ link.Value = gate
 link.Parent = button
 ```
 
-## Glass
-
-Put the panes into `Glass`. They break from bullets and from people who run or jump through them.
-
-- Only a plain block `Part`, no meshes and no unions.
-- Up to 0.5 studs thick. With `GlassBrittleness` up to 2.
-- One pane for each window opening, touching the frame.
-
-| Attribute | Values |
-|---|---|
-| `GlassBrittleness` | From 0 to 1. At 0 bullets leave holes and cracks, like in a windshield. At 1 the pane shatters at once. |
-| `GlassNoBodyBreak` | `true`: bullets break it, people don't |
-
-Glass inside a door stays in the door model with the material `Glass`. Bullets go through it.
-
-## Bullets
-
-Normally you do nothing: a bullet goes through a part depending on its material and thickness.
-
-| Material | A rifle goes through | A pistol goes through |
-|---|---|---|
-| Wood, concrete, brick, plaster, plastic | about 1 stud | about 0.5 |
-| Metal | about 0.5 | about 0.2 |
-| Fabric, leather, rubber | about 0.8 | about 0.4 |
-
-Change it only where this is wrong:
-
-| Button | By hand | For |
-|---|---|---|
-| Hollow | attribute `PierceDepth` = 0.5 | Crates, lockers, fridges. The number is how much material the bullet meets, whatever the size. |
-| Never go through | tag `BulletStop` | Solid cover |
-| Fly through | tag `BulletPassthrough` | Fences, railings, bushes |
-| By material | remove all of these | Back to normal |
-
-On a folder or a model it works for everything inside. A part with its own setting keeps it. Parts directly in `Collision` stop every bullet. With the tag `BulletPierce` the material decides there too.
+## Bullet settings
 
 ```luau
 local map = workspace.MyMap
@@ -335,24 +684,7 @@ map.World.House:AddTag("BulletStop")
 map.Props.Fence:AddTag("BulletPassthrough")
 ```
 
-## Invisible walls
-
-Everything in `Collision` is invisible in the game. Colour it and make it half transparent while you build.
-
-- `Collision/Clip`: only players are stopped, bullets fly through. For fences, piles of junk and stairs that are hard to walk on.
-- `Collision/Barriers`: the edge of the map. Also only for players. Make it high, players climb.
-- Directly in `Collision`: stops both players and bullets. For a simple shape inside a complicated mesh.
-
-Close every side of the map. Check roofs too: if a player can climb up there, they will.
-
-## Lamps
-
-Put a `SpotLight`, `SurfaceLight` or `PointLight` into a part. Light with shadows is the most expensive thing on a map:
-
-- Turn `Shadows` on only for the lamps that matter, and only for `SpotLight` and `SurfaceLight` with an `Angle` of 120 or less.
-- Keep `Range` as small as it can be.
-
-To make a lamp break when it is shot, give the part with the light the tag `Lamp`, the glowing tube the tag `LampGlass`, and both the same number in `LampId`. It can be one and the same part. `LampFlicker` makes it flicker: `faulty` for now and then, `dying` for almost out.
+## Lamp that a player can shoot off
 
 ```luau
 local lamp = workspace.MyMap.Lights.Lamp
@@ -362,63 +694,7 @@ lamp:SetAttribute("LampId", 1)
 lamp:SetAttribute("LampFlicker", "faulty")
 ```
 
-## Time of day and sky
-
-The folder `Lighting` holds attributes named like the properties of the Lighting service. What is missing stays as the game has it. Setting the Lighting service of your own place changes nothing in the game.
-
-`Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
-
-Put `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect` and `SunRaysEffect` into the same folder. Clouds are a `Configuration` named `Clouds` with the attributes `Color`, `Cover`, `Density`, `Enabled`.
-
-```luau
-local lighting = workspace.MyMap.Lighting
-lighting:SetAttribute("ClockTime", 18.2)
-lighting:SetAttribute("Brightness", 1.5)
-lighting:SetAttribute("Ambient", Color3.fromRGB(50, 52, 60))
-lighting:SetAttribute("OutdoorAmbient", Color3.fromRGB(90, 95, 110))
-
-local air = Instance.new("Atmosphere")
-air.Density = 0.35
-air.Haze = 1.5
-air.Parent = lighting
-
-local clouds = Instance.new("Configuration")
-clouds.Name = "Clouds"
-clouds:SetAttribute("Cover", 0.7)
-clouds:SetAttribute("Density", 0.6)
-clouds.Parent = lighting
-```
-
-To see the result in Studio, copy the same values into the Lighting service.
-
-## Terrain
-
-Terrain needs no folder. The plugin takes the terrain of the place the map stands in, with water and colours. If it belongs to something else, set the attribute `LeaveTerrain` = `true` on the map folder, or click that line in the results of the check. Bullets don't go through terrain. Pieces far away from everything else may be missed, the check says so.
-
-## Meshes, unions and textures
-
-- **Meshes** have to be uploaded to Roblox and be **Open Use**, or the game can't load them. You set that on the page of the mesh in Creator Hub.
-- **Unions** work. The game puts them together again from their parts, so don't stretch a finished union: separate it, stretch the parts, join them again. Unions made of meshes don't work.
-- **Textures** work: `Decal`, `Texture` and `SurfaceAppearance`. Images have to be uploaded to Roblox.
-- Your own `MaterialVariant` stays in your place. Use `Texture` or `SurfaceAppearance` instead.
-- Set `CollisionFidelity` of small and simple meshes to `Box` or `Hull`.
-
-## Signs
-
-A sign is a `SurfaceGui` in a part with a `TextLabel` or `ImageLabel` in it. `BillboardGui` works too. Up to 300 letters on one label. Roblox filters every text, and what doesn't pass stays empty. Buttons and text fields don't work.
-
-After a map with signs the same person can load the next new map only a minute later. That is a rule of Roblox.
-
-## Sounds and effects
-
-- A `Sound` inside a part is heard near that part, `RollOffMaxDistance` sets how far. Directly in the folder `Sounds` it is heard everywhere.
-- For a sound that always plays turn on `Looped` and `Playing`. `Volume` goes up to 1.
-- Take sounds from the Creator Store that everyone may use. Others stay silent.
-- `ParticleEmitter`, `Beam`, `Fire` and `Smoke` work.
-
-## Places to sit
-
-An anchored `Seat` with `CanTouch` off and the tag `SitSpot`. Its front is where the player looks. The seat can be invisible and stand inside a chair.
+## Seat
 
 ```luau
 local seat = Instance.new("Seat")
@@ -431,210 +707,3 @@ seat.Transparency = 1
 seat:AddTag("SitSpot")
 seat.Parent = workspace.MyMap.Props
 ```
-
-## What the game takes
-
-Anything that isn't listed here is missing in the game. The check tells you about it.
-
-**Classes:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
-
-**Tags:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. The game sets `Door`, `BreakableGlass` and `ThinGlass` itself.
-
-**Attributes:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`. Write the names exactly like this.
-
-Scripts, characters with a `Humanoid`, tools, `ScreenGui`, constraints and vehicles don't work.
-
-Anchor everything. A part that isn't anchored or welded to an anchored one falls when the round starts.
-
-## Limits
-
-| What | Limit | Phones struggle above |
-|---|---|---|
-| File | 10 MB | |
-| Parts | 60,000 | 15,000 |
-| Lights | 1500 | 400 |
-| Lights with shadows | 200 | 60 |
-| Particle effects | 300 | 60 |
-| Images and textures | 15,000 | 3000 |
-| Sounds | 150 | |
-| Texts | 400 | |
-| Different unions | 3000 | |
-
-Many people play on phones. Fewer parts, fewer shadows and repeated meshes help most.
-
-## Check without the plugin
-
-This finds the same errors as the plugin, and also spawns that hang in the air or stand in a wall. Change the name in the first line to the name of your map.
-
-```luau
-local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
-assert(map, "put the name of your map folder into the first line")
-
-local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
-local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
-local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
-local LIMITS = {
-	BasePart = 60000,
-	Light = 1500,
-	ParticleEmitter = 300,
-	Sound = 150,
-	Decal = 15000,
-	TextLabel = 400,
-}
-
-local errors, warnings = {}, {}
-local function bad(text) table.insert(errors, text) end
-local function odd(text) table.insert(warnings, text) end
-
-local function sizes(part)
-	local list = { part.Size.X, part.Size.Y, part.Size.Z }
-	table.sort(list)
-	return list[1], list[2], list[3]
-end
-
-if not map:IsA("Folder") then bad("the map has to be a Folder") end
-if map:GetAttribute("Format") ~= 1 then bad("the map folder needs the attribute Format = 1") end
-
-local seen = {}
-for _, child in map:GetChildren() do
-	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: not a folder of the format, move it into World or Props`) end
-	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
-	if seen[child.Name] then bad(`two folders are called {child.Name}`) end
-	seen[child.Name] = true
-end
-if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
-
-local counts = {
-	FFA = 0,
-	SideA = 0,
-	SideB = 0,
-}
-local ignored = RaycastParams.new()
-ignored.FilterType = Enum.RaycastFilterType.Exclude
-ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
-
-local room = OverlapParams.new()
-room.FilterType = Enum.RaycastFilterType.Exclude
-room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
-
-for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
-	if counts[group.Name] == nil then
-		bad(`Spawns.{group.Name}: only FFA, SideA and SideB belong here`)
-		continue
-	end
-
-	for _, spot in group:GetChildren() do
-		if not spot:IsA("SpawnLocation") then
-			bad(`{spot:GetFullName()} is not a SpawnLocation`)
-			continue
-		end
-
-		counts[group.Name] += 1
-		if not map:IsDescendantOf(workspace) then continue end
-
-		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
-		if not floor then odd(`{spot:GetFullName()} has no floor under it`) end
-		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} stands inside something`) end
-	end
-end
-if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
-if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("SideA and SideB: fill both or neither") end
-if counts.FFA < 16 then odd(`{counts.FFA} spawns in FFA, a full server wants 16`) end
-if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("a full server wants 8 spawns in SideA and 8 in SideB") end
-
-for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
-	if not pane:IsA("BasePart") then continue end
-
-	local thin, middle, wide = sizes(pane)
-	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
-	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only block Parts break`) end
-	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
-	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
-end
-
-local function leafOf(item)
-	if item:IsA("BasePart") then return item end
-	if item.PrimaryPart then return item.PrimaryPart end
-
-	local best, area = nil, 0
-	for _, part in item:GetDescendants() do
-		if not part:IsA("BasePart") then continue end
-
-		local _, middle, wide = sizes(part)
-		if middle * wide > area then best, area = part, middle * wide end
-	end
-	return best
-end
-
-local function checkDoors(parent)
-	for _, item in parent:GetChildren() do
-		if item:IsA("Folder") then checkDoors(item) end
-		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
-
-		local leaf = leafOf(item)
-		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
-
-		local thin, middle = 9, 0
-		if leaf then thin, middle = sizes(leaf) end
-		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} is not shaped like a door leaf`) end
-	end
-end
-if seen.Doors then checkDoors(map.Doors) end
-
-local held, totals, lost = {}, {}, {}
-for _, joint in map:GetDescendants() do
-	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
-	if joint.Part0 then held[joint.Part0] = true end
-	if joint.Part1 then held[joint.Part1] = true end
-end
-
-for _, item in map:GetDescendants() do
-	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
-	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
-	for _, tag in item:GetTags() do
-		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the tag {tag} means nothing in the game`) end
-	end
-	for class in LIMITS do
-		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
-	end
-end
-
-for class, count in lost do odd(`{count} {class} will be missing: the game does not take this class`) end
-for class, count in totals do
-	if count > LIMITS[class] then bad(`{count} {class}, the limit is {LIMITS[class]}`) end
-end
-if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, phones struggle above 15000`) end
-
-for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
-for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
-print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
-```
-
-`ERROR` stops the upload. `WARNING` is worth a look.
-
-## Upload and play
-
-1. Open the plugin window and click **Upload**. The first time Studio asks to connect to helmetcam.dev, allow it.
-2. You get a code of six letters and digits. It is also saved in the attribute `MapCode` of the map folder.
-3. In Helmetcam create a private server and join it.
-4. Press **F2**, open **Match** and enter the code. Or type `load CODE` in the **Console** tab. Add `ffa`, `tdm` or `gungame` to choose the mode: `load 7KQ2MX tdm`.
-
-The owner of the private server and its admins can load maps. For now players' maps are played on private servers only.
-
-To update a map, upload it again. The code stays the same. **Upload as a new map** gives a new code. You can update it only from the same computer and the same Roblox account.
-
-## If something is wrong
-
-| What you see | What to do |
-|---|---|
-| The plugin doesn't see the map | The map has to be a `Folder` directly in `Workspace` or `ServerStorage` with the attribute `Format` = 1, a number |
-| No **Maps** button | The file isn't in the plugins folder, or Studio wasn't restarted |
-| "helmetcam.dev cannot be reached" | Allow the connection when Studio asks. If you did, try again in a minute. |
-| A mesh is missing in the game | It isn't Open Use |
-| A door doesn't open | It touches the frame or the floor, or it isn't in `Doors` |
-| The door hangs on the wrong side | Change `HingeSide` |
-| The window doesn't break | It isn't in `Glass`, or it is a mesh |
-| Bullets go through cover | Tag `BulletStop` |
-| Bullets stop at a fence | Tag `BulletPassthrough` |
-| Parts fall at the start | Anchor them |
-| It's too dark or too bright | Set the attributes on the folder `Lighting`, not the Lighting service |

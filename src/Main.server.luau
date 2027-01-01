@@ -114,7 +114,7 @@ local function clickFor(map: Folder, finding: Inspection.Finding): (() -> (), st
 		return function()
 			Place.takeTerrain(map, not Place.takesTerrain(map))
 			check()
-		end, if Place.takesTerrain(map) then "Click to leave it out." else "Click to take it along."
+		end, if Place.takesTerrain(map) then "Click to remove it." else "Click to include it."
 	end
 
 	return function()
@@ -234,6 +234,30 @@ panel.on("bullets", function(rule: string)
 	withItems(function(_, items)
 		Place.setBullets(items, Place.bullets[rule])
 	end)
+end)
+
+panel.on("lighting", function()
+	local map = current
+	if map == nil then return end
+
+	local copy = Place.copyLighting(map)
+	if copy == nil then return end
+
+	local entries: { Panel.Entry } = {
+		{
+			kind = "good",
+			text = `Copied to the map: {table.concat({ "Lighting settings", table.unpack(copy.taken) }, ", ")}.`,
+		},
+	}
+
+	if #copy.missed > 0 then
+		table.insert(entries, {
+			kind = "warning",
+			text = `Not copied, because the game does not use them: {table.concat(copy.missed, ", ")}.`,
+		})
+	end
+
+	panel.showResults(entries)
 end)
 
 panel.on("check", check)

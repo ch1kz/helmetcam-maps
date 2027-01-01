@@ -1,87 +1,511 @@
-# Как сделать карту
+# Руководство по картам Helmetcam
 
-Всё здесь можно сделать двумя способами: кнопками в окне плагина или руками, через папки, атрибуты и теги. Для второго способа окно не нужно, поэтому целую карту может собрать нейросеть, которая работает в Studio.
+В этом руководстве приведены правила для карт Helmetcam. Оно описывает проверку, загрузку и запуск карты. Оно не описывает строительство в Roblox Studio.
 
-Плагин на английском, поэтому названия кнопок здесь оставлены как в нём.
+Интерфейс плагина на английском языке. Названия кнопок приведены без перевода.
 
 ## Установка плагина
 
-1. Скачай [HelmetcamMaps.rbxm](https://helmetcam.dev/HelmetcamMaps.rbxm).
-2. В Studio открой вкладку **Plugins**, нажми **Plugins Folder** и положи файл туда. В Windows это папка `%localappdata%\Roblox\Plugins`.
-3. Перезапусти Studio. На вкладке Plugins появится кнопка **Maps**.
+1. Скачайте файл [HelmetcamMaps.rbxm](https://helmetcam.dev/HelmetcamMaps.rbxm).
+2. Откройте Roblox Studio.
+3. Откройте вкладку **Plugins**.
+4. Нажмите **Plugins Folder**.
+5. Поместите файл в эту папку.
+6. Закройте Studio и откройте её снова.
+7. Убедитесь, что на вкладке **Plugins** есть кнопка **Maps**.
 
-Плагин нужен, чтобы загрузить карту. Построить её можно и без него.
+## Создание карты
 
-## Первая карта
+1. Откройте плейс в Studio.
+2. Нажмите **Maps**. Откроется окно плагина.
+3. Нажмите **New map**. Плагин добавит папку карты с примерами.
+4. Постройте карту в этой папке. Соблюдайте правила этого руководства.
+5. Удалите примеры, которые вы не используете.
+6. Нажмите **Check only**.
+7. Устраните причину каждой красной строки. Карту с красными строками загрузить нельзя.
+8. Прочитайте каждую жёлтую строку. Она сообщает о возможной проблеме.
 
-1. Открой любое место в Studio, подойдёт пустой Baseplate. Саму плиту удали.
-2. Нажми **Maps**, потом **New map**. Появится маленький дом с дверью, окном, забором и спавнами.
-3. Переделай его или удали лишнее и построй своё.
-4. Нажми **Check only**. Красные строки нужно исправить, жёлтые — это советы.
-5. Нажми **Upload** и скопируй код.
-6. Зайди на свой приватный сервер в Helmetcam, нажми **F2**, открой **Match** и введи код.
+## Загрузка карты
 
-## Карта с нейросетью
+1. Нажмите **Upload**.
+2. Если Studio запросит доступ к helmetcam.dev, дайте разрешение.
+3. Скопируйте код карты. Код состоит из шести символов.
 
-Нейросеть должна уметь запускать код в твоей Studio. Это встроенный помощник Roblox или любая другая, подключённая через [MCP-сервер Studio](https://create.roblox.com/docs/studio/mcp). Если твоя умеет только писать текст, вставляй её код в **Command Bar** сам.
+Плагин также записывает код в атрибут `MapCode` папки карты.
 
-Сначала дай ей этот гайд. Кнопка **Скопировать для ИИ** вверху копирует его целиком, или отправь ссылку `https://helmetcam.dev/ru/guide.md`. Потом напиши, что хочешь, например:
+Чтобы обновить карту, нажмите **Upload the update**. Код не изменится. Используйте тот же компьютер и тот же аккаунт Roblox.
 
-```text
-Прочитай https://helmetcam.dev/ru/guide.md и построй карту для Helmetcam в открытом месте Studio:
-маленькая заправка ночью, с магазином, гаражом и забором вокруг.
-В конце запусти проверку из гайда и исправь всё, что она найдёт.
-```
+Чтобы получить новый код для той же карты, нажмите **Upload as a new map**.
 
-Что должна делать нейросеть:
+## Запуск карты
 
-1. Запустить [скрипт новой карты](#new) или взять готовую папку карты.
-2. Строить в нужных [папках](#folders). Закреплять каждую деталь (`Anchored`).
-3. Брать только те [классы, теги и атрибуты](#allowed), которые принимает игра. Скриптов на карте не бывает.
-4. Ставить спавны на пол, со свободным местом вокруг.
-5. Запустить [проверку](#check) и исправить все ошибки.
-6. Попросить тебя загрузить карту. Эта кнопка в окне плагина, нажать её можешь только ты.
+Эти карты работают только на приватном сервере. Загрузить карту могут только владелец и администраторы сервера.
 
-## Папки
+1. Запустите свой приватный сервер в Helmetcam.
+2. Нажмите **F2**.
+3. Откройте вкладку **Match**.
+4. Введите код карты.
 
-Карта — это одна папка (`Folder`) в `Workspace` или `ServerStorage`. Имя папки — название карты. На папке стоит атрибут `Format` с числом 1, по нему плагин её находит.
+Также можно использовать команду. Откройте вкладку **Console** и введите одну из команд:
 
-```text
-MyMap            Folder, атрибут Format = 1
-  Spawns         обязательно
-    FFA          SpawnLocation для всех
-    SideA        SpawnLocation одной команды
-    SideB        SpawnLocation другой команды
-  World          обязательно, полы и стены
-  Props          мебель, ящики, машины
-  Doors          двери и ворота
-  Glass          окна, которые бьются
-  Lights         лампы
-  Sounds         звуки
-  Collision
-    Clip         стены только для игроков
-    Barriers     граница карты
-  Lighting       время суток, небо, эффекты
-```
-
-На верхнем уровне могут быть только эти имена, каждое один раз. Ненужные пропускай. Внутри папок можно делать сколько угодно своих.
-
-С плагином: выдели детали или модели и нажми, что это такое.
-
-| Кнопка | Руками: перенести в |
+| Команда | Результат |
 |---|---|
-| A door | `Doors` |
-| Breakable glass | `Glass` |
-| A wall for players only | `Collision/Clip` |
-| The edge of the map | `Collision/Barriers` |
-| A prop | `Props` |
-| Part of the world | `World` |
+| `load 7KQ2MX` | Загружает карту |
+| `load 7KQ2MX ffa` | Загружает карту в режиме «каждый за себя» |
+| `load 7KQ2MX tdm` | Загружает карту в командном режиме |
+| `load 7KQ2MX gungame` | Загружает карту в режиме Gun Game |
 
-`World` и `Props` в игре работают одинаково, две папки нужны только для порядка.
+## Использование ИИ
 
-## Новая карта скриптом
+ИИ может создать карту без окна плагина. ИИ должен иметь возможность запускать код в Studio. Используйте Roblox Assistant или [MCP-сервер Studio](https://create.roblox.com/docs/studio/mcp).
 
-Делает то же, что **New map**: пол, дом, дверь, окно, ящик, забор, границы, спавны 16 + 8 + 8, свет. Вставь в Command Bar или дай запустить нейросети.
+1. Нажмите **Скопировать для ИИ** в начале страницы. Этот текст также содержит данные и скрипты для ИИ.
+2. Передайте текст ИИ.
+3. Укажите, какую карту нужно создать.
+4. Выполните [проверку](#check) карты.
+5. Нажмите **Upload** в окне плагина. ИИ не может выполнить этот шаг.
+
+Также можно передать ИИ ссылку: `https://helmetcam.dev/ru/guide.md`
+
+## Папка карты
+
+Карта — это одна папка `Folder` в `Workspace` или в `ServerStorage`. Имя папки — это название карты. Папка должна иметь атрибут `Format` с числом 1.
+
+Поместите каждый объект в нужную папку:
+
+| Папка | Содержимое | Кнопка плагина |
+|---|---|---|
+| `World` | Полы, стены и здания. Эта папка обязательна, если на карте нет ландшафта. | **Part of the world** |
+| `Props` | Мебель, транспорт и другие предметы | **A prop** |
+| `Spawns/FFA` | Точки появления для всех игроков. Эта папка обязательна. | **Spawn** |
+| `Spawns/SideA` | Точки появления команды A | **Team A spawn** |
+| `Spawns/SideB` | Точки появления команды B | **Team B spawn** |
+| `Doors` | Двери и ворота | **A door** |
+| `Glass` | Стекло, которое может разбиться | **Breakable glass** |
+| `Lights` | Лампы | |
+| `Sounds` | Звуки | |
+| `Collision` | Невидимые стены, которые останавливают игроков и пули | |
+| `Collision/Clip` | Невидимые стены, которые останавливают только игроков | **A wall for players only** |
+| `Collision/Barriers` | Границы карты. Они останавливают только игроков. | **The edge of the map** |
+| `Lighting` | Время суток, небо и эффекты | **Copy from Lighting** |
+
+Чтобы переместить объект с помощью плагина, выделите объект и нажмите кнопку. Кнопки точек появления добавляют новую точку в центре обзора.
+
+- На верхнем уровне используйте только имена папок из этой таблицы.
+- Используйте каждое имя только один раз.
+- Внутри этих папок можно создавать другие папки.
+- `World` и `Props` выполняют в игре одну и ту же функцию.
+- Закрепите все детали (`Anchored`). Незакреплённая деталь упадёт в начале раунда.
+
+## Размеры
+
+| Элемент | Размер |
+|---|---|
+| Игрок стоит | Высота 5 стадов |
+| Игрок сидит на корточках | Высота 4 стада |
+| Дверной проём | Ширина 4 стада, высота 8 стадов |
+| Проход | Ширина 3 стада или более |
+| Окно, через которое может пролезть игрок | Подоконник на высоте 3 стадов. Проём 3 × 4 стада или более. |
+| Максимальная высота подъёма с пола | 6 стадов |
+| Максимальная высота подъёма в прыжке | 9 стадов |
+| Падение, которое вызывает травму | 13 стадов или более |
+| Скорость игрока | 11 стадов в секунду (шаг), 17 стадов в секунду (бег) |
+
+Один стад равен приблизительно 33 см. Игра удаляет все детали ниже Y = -500.
+
+## Точки появления
+
+| Папка | Рекомендуемое количество |
+|---|---|
+| `Spawns/FFA` | 16 |
+| `Spawns/SideA` | 8 |
+| `Spawns/SideB` | 8 |
+
+- Используйте только объекты `SpawnLocation`.
+- Поместите каждую точку появления на пол.
+- Передняя сторона точки задаёт направление взгляда игрока.
+- Заполните `SideA` и `SideB` или оставьте обе папки пустыми. Если они пусты, игра разделит точки FFA между командами.
+- В игре точки появления невидимы. Игроки проходят сквозь них.
+
+## Двери и ворота
+
+Поместите каждую дверь в папку `Doors` в закрытом положении. Дверь — это одна деталь или одна модель. В модели створкой является `PrimaryPart`. Если `PrimaryPart` не задан, створкой является самая большая деталь.
+
+- Максимальная толщина створки — 1.2 стада.
+- Оставьте зазор 0.1 стада между створкой и рамой.
+- Две створки в одном проёме автоматически становятся двойной дверью.
+
+| Атрибут | Значение |
+|---|---|
+| `HingeSide` | `Left` или `Right` |
+| `DoorClass` | `Wooden`, `Metal`, `Double` или `Stall`. Задаёт вес и звук. |
+| `DoorLocked` | `true`: дверь не открывается |
+| `DoorEdgeThickness` | Толщина края двери в стадах. Используйте этот атрибут, если толстая дверь открывается не полностью. |
+
+Чтобы задать положение петли, добавьте в створку `Attachment` с именем `Hinge`. Его ось X должна быть направлена вверх.
+
+Ворота — это одна деталь в `Doors` с тегом `Gate`. Ворота движутся вверх. Игрок открывает их клавишей **F**.
+
+| Атрибут или тег | Функция |
+|---|---|
+| `GateTravel` | Расстояние, на которое движутся ворота, в стадах |
+| `GateSpeed` | Скорость ворот в стадах в секунду |
+| `GateButton` | Тег детали, которая управляет воротами. Добавьте в эту деталь `ObjectValue` с именем `Gate`. Укажите в нём ворота. |
+
+## Стекло
+
+Поместите каждое стекло в папку `Glass`. Стекло разбивают пули и игроки.
+
+- Используйте только `Part` с формой `Block`.
+- Максимальная толщина — 0.5 стада. Если у стекла есть атрибут `GlassBrittleness`, максимальная толщина — 2 стада.
+- Используйте одно стекло для каждого проёма. Стекло должно касаться рамы.
+- Стекло двери оставьте в модели двери. Пули проходят сквозь это стекло.
+
+| Атрибут | Значение |
+|---|---|
+| `GlassBrittleness` | Число от 0 до 1. При значении 0 пули оставляют отверстия и трещины. При значении 1 разбивается всё стекло. |
+| `GlassNoBodyBreak` | `true`: стекло разбивают только пули |
+
+## Пули
+
+Материал и толщина детали определяют, пройдёт ли пуля сквозь неё.
+
+| Материал | Винтовка | Пистолет |
+|---|---|---|
+| Дерево, бетон, кирпич, штукатурка, пластик | 1 стад | 0.5 стада |
+| Металл | 0.5 стада | 0.2 стада |
+| Ткань, кожа, резина | 0.8 стада | 0.4 стада |
+
+Эти значения приблизительны. Чтобы изменить результат для объекта, используйте одну из настроек:
+
+| Кнопка плагина | Настройка | Результат |
+|---|---|---|
+| **Hollow** | Атрибут `PierceDepth` = 0.5 | Игра использует эту толщину в расчёте. Используйте для ящиков и шкафов. |
+| **Never go through** | Тег `BulletStop` | Объект останавливает все пули |
+| **Fly through** | Тег `BulletPassthrough` | Все пули проходят сквозь объект. Используйте для заборов. |
+| **By material** | Без тега и атрибута | Результат определяет материал |
+
+- Настройку можно задать папке или модели. Тогда она действует на все детали внутри.
+- Настройка детали имеет приоритет над настройкой папки.
+- Детали непосредственно в `Collision` останавливают все пули. Чтобы результат определял материал, добавьте тег `BulletPierce`.
+
+## Лампы
+
+Поместите `SpotLight`, `SurfaceLight` или `PointLight` в деталь. Источники света с тенями снижают производительность игры.
+
+- Включайте `Shadows` только для важных источников света.
+- Для света с тенями используйте `SpotLight` или `SurfaceLight`. Максимальный угол `Angle` — 120.
+
+Игрок может погасить лампу выстрелом, если заданы эти настройки:
+
+| Тег или атрибут | Функция |
+|---|---|
+| `Lamp` | Тег детали, которая содержит источник света |
+| `LampGlass` | Тег детали, в которую должна попасть пуля. Это может быть та же деталь. |
+| `LampId` | Одинаковое число на обеих деталях |
+| `LampFlicker` | `faulty`: лампа иногда мигает. `dying`: лампа почти погасла. |
+
+## Освещение
+
+Игра не читает сервис Lighting вашего плейса. Она читает папку `Lighting` карты. Скопируйте настройки в эту папку.
+
+**С плагином**
+
+1. Настройте сервис Lighting в Studio.
+2. Нажмите **Copy from Lighting**.
+
+Плагин заменяет всё содержимое папки `Lighting`. Если вы снова изменили сервис Lighting, повторите эти шаги.
+
+**Без плагина**
+
+1. Укажите имя папки карты в первой строке скрипта.
+2. Запустите скрипт в **Command Bar**.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local SETTINGS = string.split("Ambient Brightness ClockTime ColorShift_Bottom ColorShift_Top EnvironmentDiffuseScale EnvironmentSpecularScale ExposureCompensation FogColor FogEnd FogStart GeographicLatitude GlobalShadows OutdoorAmbient ShadowSoftness", " ")
+local CLOUDS = string.split("Color Cover Density Enabled", " ")
+local EFFECTS = { "Sky", "Atmosphere", "BloomEffect", "ColorCorrectionEffect", "ColorGradingEffect", "SunRaysEffect" }
+
+local lighting = game:GetService("Lighting")
+local folder = map:FindFirstChild("Lighting") or Instance.new("Folder")
+folder.Name = "Lighting"
+folder.Parent = map
+folder:ClearAllChildren()
+
+for _, name in SETTINGS do
+	folder:SetAttribute(name, lighting[name])
+end
+
+for _, effect in lighting:GetChildren() do
+	if table.find(EFFECTS, effect.ClassName) then
+		effect:Clone().Parent = folder
+	else
+		print(`NOT COPIED {effect.ClassName}`)
+	end
+end
+
+local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds")
+if clouds then
+	local settings = Instance.new("Configuration")
+	settings.Name = "Clouds"
+	for _, name in CLOUDS do
+		settings:SetAttribute(name, clouds[name])
+	end
+	settings.Parent = folder
+end
+
+print(`{#SETTINGS} settings and {#folder:GetChildren()} objects copied to {folder:GetFullName()}`)
+```
+
+Плагин и скрипт копируют следующее:
+
+- Настройки: `Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
+- Объекты: `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+- Облака: `Configuration` с именем `Clouds` и атрибутами `Color`, `Cover`, `Density`, `Enabled`
+
+Игра не использует `BlurEffect` и `DepthOfFieldEffect`.
+
+## Другие объекты
+
+| Объект | Правило |
+|---|---|
+| Ландшафт (Terrain) | Плагин добавляет в карту ландшафт плейса. Чтобы не добавлять ландшафт, задайте папке карты атрибут `LeaveTerrain` = `true`. Пули не проходят сквозь ландшафт. |
+| Меш | Меш должен быть загружен в Roblox и иметь доступ **Open Use**. Доступ задаётся на странице меша в Creator Hub. |
+| Юнион | Не изменяйте размер готового юниона. Разъедините его, измените детали и создайте юнион снова. Юнионы из мешей не допускаются. |
+| Изображение | Изображение должно быть загружено в Roblox. Используйте `Decal`, `Texture` или `SurfaceAppearance`. Игра не загружает собственный `MaterialVariant`. |
+| Табличка | Используйте `SurfaceGui` или `BillboardGui` с `TextLabel` или `ImageLabel`. Максимальная длина текста — 300 символов. Roblox фильтрует каждый текст. |
+| Звук | Звук в детали исходит от этой детали. Звук непосредственно в `Sounds` слышен на всей карте. Звук должен быть доступен всем пользователям. |
+| Сиденье | Используйте закреплённый `Seat` с тегом `SitSpot`. Установите `CanTouch` = `false`. Передняя сторона задаёт направление взгляда игрока. |
+
+После карты с табличками тот же пользователь может загрузить другую новую карту только через одну минуту.
+
+## Допустимые объекты
+
+Игра игнорирует все объекты, которых нет в этом списке. Пишите каждое имя точно так, как показано.
+
+**Классы:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
+
+**Теги:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. Теги `Door`, `BreakableGlass` и `ThinGlass` игра добавляет автоматически.
+
+**Атрибуты:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`.
+
+Скрипты, персонажи, инструменты, ограничения (Constraints) и транспортные средства не допускаются.
+
+## Ограничения
+
+| Элемент | Максимум | Рекомендуемый максимум для телефонов |
+|---|---|---|
+| Размер файла | 10 МБ | |
+| Детали | 60 000 | 15 000 |
+| Источники света | 1500 | 400 |
+| Источники света с тенями | 200 | 60 |
+| Эффекты частиц | 300 | 60 |
+| Изображения и текстуры | 15 000 | 3000 |
+| Звуки | 150 | |
+| Тексты | 400 | |
+| Разные юнионы | 3000 | |
+
+## Проверка без плагина
+
+Скрипт находит ошибки, которые не позволяют загрузить карту. Он также находит точки появления без пола и точки появления внутри стен.
+
+1. Укажите имя папки карты в первой строке скрипта.
+2. Запустите скрипт в **Command Bar**.
+3. Откройте окно **Output**.
+4. Исправьте каждую строку `ERROR`.
+5. Прочитайте каждую строку `WARNING`. Она сообщает о возможной проблеме.
+
+```luau
+local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
+assert(map, "Write the name of your map folder in the first line")
+
+local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
+local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
+local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
+local LIMITS = {
+	BasePart = 60000,
+	Light = 1500,
+	ParticleEmitter = 300,
+	Sound = 150,
+	Decal = 15000,
+	TextLabel = 400,
+}
+
+local errors, warnings = {}, {}
+local function bad(text) table.insert(errors, text) end
+local function odd(text) table.insert(warnings, text) end
+
+local function sizes(part)
+	local list = { part.Size.X, part.Size.Y, part.Size.Z }
+	table.sort(list)
+	return list[1], list[2], list[3]
+end
+
+if not map:IsA("Folder") then bad("the map must be a Folder") end
+if map:GetAttribute("Format") ~= 1 then bad("the map folder must have the attribute Format = 1") end
+
+local seen = {}
+for _, child in map:GetChildren() do
+	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: this name is not permitted here, move the object into World or Props`) end
+	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
+	if seen[child.Name] then bad(`two folders have the name {child.Name}`) end
+	seen[child.Name] = true
+end
+if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
+
+local counts = {
+	FFA = 0,
+	SideA = 0,
+	SideB = 0,
+}
+local ignored = RaycastParams.new()
+ignored.FilterType = Enum.RaycastFilterType.Exclude
+ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
+
+local room = OverlapParams.new()
+room.FilterType = Enum.RaycastFilterType.Exclude
+room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
+
+for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
+	if counts[group.Name] == nil then
+		bad(`Spawns.{group.Name}: only FFA, SideA and SideB are permitted here`)
+		continue
+	end
+
+	for _, spot in group:GetChildren() do
+		if not spot:IsA("SpawnLocation") then
+			bad(`{spot:GetFullName()} is not a SpawnLocation`)
+			continue
+		end
+
+		counts[group.Name] += 1
+		if not map:IsDescendantOf(workspace) then continue end
+
+		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
+		if not floor then odd(`{spot:GetFullName()} has no floor below it`) end
+		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} is in another object`) end
+	end
+end
+if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
+if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("fill SideA and SideB, or keep the two folders empty") end
+if counts.FFA < 16 then odd(`{counts.FFA} spawn points in FFA, the recommended number is 16`) end
+if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("the recommended number of spawn points is 8 in SideA and 8 in SideB") end
+
+for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
+	if not pane:IsA("BasePart") then continue end
+
+	local thin, middle, wide = sizes(pane)
+	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
+	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only a Part with the Block shape can break`) end
+	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
+	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
+end
+
+local function leafOf(item)
+	if item:IsA("BasePart") then return item end
+	if item.PrimaryPart then return item.PrimaryPart end
+
+	local best, area = nil, 0
+	for _, part in item:GetDescendants() do
+		if not part:IsA("BasePart") then continue end
+
+		local _, middle, wide = sizes(part)
+		if middle * wide > area then best, area = part, middle * wide end
+	end
+	return best
+end
+
+local function checkDoors(parent)
+	for _, item in parent:GetChildren() do
+		if item:IsA("Folder") then checkDoors(item) end
+		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
+
+		local leaf = leafOf(item)
+		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
+
+		local thin, middle = 9, 0
+		if leaf then thin, middle = sizes(leaf) end
+		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} does not have the shape of a door leaf`) end
+	end
+end
+if seen.Doors then checkDoors(map.Doors) end
+
+local held, totals, lost = {}, {}, {}
+for _, joint in map:GetDescendants() do
+	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
+	if joint.Part0 then held[joint.Part0] = true end
+	if joint.Part1 then held[joint.Part1] = true end
+end
+
+for _, item in map:GetDescendants() do
+	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
+	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
+	for _, tag in item:GetTags() do
+		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the game does not use the tag {tag}`) end
+	end
+	for class in LIMITS do
+		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
+	end
+end
+
+for class, count in lost do odd(`{count} {class}: this class is not permitted, the game ignores it`) end
+for class, count in totals do
+	if count > LIMITS[class] then bad(`{count} {class}, the maximum is {LIMITS[class]}`) end
+end
+if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, the recommended maximum for phones is 15000`) end
+
+for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
+for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
+print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
+```
+
+## Устранение неполадок
+
+| Проблема | Решение |
+|---|---|
+| Кнопка **Maps** не отображается | Убедитесь, что файл находится в папке плагинов. Откройте Studio снова. |
+| Плагин не находит карту | Поместите папку карты непосредственно в `Workspace` или `ServerStorage`. Задайте атрибут `Format` с числом 1. |
+| Появляется сообщение «helmetcam.dev cannot be reached» | Разрешите плагину доступ к helmetcam.dev. Повторите попытку через одну минуту. |
+| Меш не отображается в игре | Задайте мешу доступ **Open Use** |
+| Дверь не открывается | Убедитесь, что дверь находится в `Doors`. Убедитесь, что она не касается рамы или пола. |
+| Дверь поворачивается не с той стороны | Измените `HingeSide` |
+| Стекло не разбивается | Убедитесь, что стекло находится в `Glass` и является `Part` |
+| Пули проходят сквозь стену | Добавьте тег `BulletStop` |
+| Пули не проходят сквозь забор | Добавьте тег `BulletPassthrough` |
+| Детали падают в начале раунда | Закрепите детали |
+| Освещение в игре отличается от освещения в Studio | Нажмите **Copy from Lighting** и загрузите карту снова |
+
+# Data for the AI
+
+This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
+
+## Procedure
+
+1. Ask the user for the name and the theme of the map.
+2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.
+3. Build the map in the folders from the table "Map folder". Anchor all parts.
+4. Use only the permitted classes, tags and attributes. Do not use scripts.
+5. Put the spawn points on the floor. Keep the space above them empty.
+6. Close all sides of the map with parts in `Collision/Barriers`. The recommended height is 60 studs.
+7. Run the script from "Check without the plugin". Correct each `ERROR`. Examine each `WARNING`.
+8. Tell the user to click **Upload** in the plugin window. Only the user can do this step.
+
+## More data
+
+- Build near the point 0, 0, 0.
+- The recommended size of a `SpawnLocation` is 3 × 1 × 3. Put it behind cover. Do not turn it to a wall.
+- The recommended height of a ceiling is 11 to 12 studs.
+- Parts in `Collision` are invisible in the game. In Studio, make them half transparent.
+- The material of the glass in a door model must be `Glass`.
+- Keep the `Range` of each light as small as possible.
+- For a sound that always plays, set `Looped` and `Playing` to `true`. The maximum `Volume` is 1. `RollOffMaxDistance` sets the audible distance.
+- For small meshes, set `CollisionFidelity` to `Box` or `Hull`.
+- To decrease the load on phones, use fewer parts, fewer shadows and the same mesh many times.
+
+## New map
 
 ```luau
 local NAME = "MyMap"
@@ -213,46 +637,7 @@ map.Parent = workspace
 print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
 ```
 
-Ещё можно скачать карту, с которой начинает плагин: [MapTemplate.rbxm](https://helmetcam.dev/MapTemplate.rbxm). Правой кнопкой по Workspace, **Insert from File**.
-
-## Размеры
-
-| Что | Стады |
-|---|---|
-| Игрок стоя | высота 5 |
-| Игрок в приседе | высота 4 |
-| Дверной проём | ширина 4, высота 8 |
-| Узкий проход | ширина от 3 |
-| Потолок | от 11 до 12 |
-| Окно, в которое можно залезть | подоконник на 3, проём от 3 в ширину и от 4 в высоту |
-| Уступ, на который залезают с земли | до 6 |
-| Уступ, до которого достают в прыжке | до 9 |
-| Падение, от которого больно | от 13 |
-| Шаг и бег | 11 и 17 стадов в секунду |
-
-Один стад — примерно 33 см. Строй возле точки 0, 0, 0. Всё, что ниже Y = -500, удаляется.
-
-## Спавны
-
-- 16 штук `SpawnLocation` в `Spawns/FFA`. Меньше тоже работает, но на полном сервере люди будут появляться рядом друг с другом.
-- 8 в `Spawns/SideA` и 8 в `Spawns/SideB`. Заполняй обе папки или ни одной. Без них игра поделит спавны FFA пополам.
-- Игрок смотрит туда, куда смотрит передняя сторона спавна. Не ставь её лицом к стене.
-- Ставь спавны в зданиях или за укрытиями, чтобы никого не убивали сразу после появления.
-
-С плагином: **Spawn**, **Team A spawn** и **Team B spawn** ставят спавн туда, куда ты смотришь. Руками: `SpawnLocation` размером 3 × 1 × 3, лежит на полу. В игре спавны невидимы, через них можно ходить.
-
-## Двери и ворота
-
-Поставь дверь закрытой, в проём, в папку `Doors`. Это может быть одна деталь или модель с ручкой и стеклом. В модели поворачивается `PrimaryPart`, а если его нет, самая большая деталь. Остальное висит на ней. Оставь зазор около 0.1 стада с каждой стороны. Толщина створки до 1.2 стада.
-
-Две створки рядом в одном проёме сами становятся двойной дверью.
-
-| Атрибут | Значения |
-|---|---|
-| `HingeSide` | `Left` или `Right`. Если дверь висит не на той стороне, поставь другое. |
-| `DoorClass` | `Wooden`, `Metal`, `Double` или `Stall` (лёгкая дверь туалетной кабинки). Меняет вес и звук. |
-| `DoorLocked` | `true`, если дверь никогда не открывается |
-| `DoorEdgeThickness` | Для толстой створки, которая открывается слишком мало: настоящая толщина её края в стадах |
+## Door settings
 
 ```luau
 local door = workspace.MyMap.Doors.FrontDoor
@@ -261,9 +646,7 @@ door:SetAttribute("HingeSide", "Right")
 door:SetAttribute("DoorLocked", false)
 ```
 
-Если петли в необычном месте, добавь в створку `Attachment` с именем `Hinge`, осью X вверх.
-
-Рольставни — это одна деталь в `Doors` с тегом `Gate`. `GateTravel` — на сколько стадов они открываются, `GateSpeed` — скорость. Открываются на F: на самих воротах или на детали с тегом `GateButton`.
+## Gate with a button
 
 ```luau
 local doors = workspace.MyMap.Doors
@@ -293,41 +676,7 @@ link.Value = gate
 link.Parent = button
 ```
 
-## Стекло
-
-Складывай стёкла в `Glass`. Они бьются от пуль и от людей, которые пробегают или прыгают сквозь них.
-
-- Только обычный блок `Part`, без мешей и юнионов.
-- Толщина до 0.5 стада. С атрибутом `GlassBrittleness` до 2.
-- Одно стекло на один проём, вплотную к раме.
-
-| Атрибут | Значения |
-|---|---|
-| `GlassBrittleness` | От 0 до 1. При 0 пули оставляют дырки и трещины, как на лобовом стекле. При 1 стекло сразу разлетается. |
-| `GlassNoBodyBreak` | `true`: пули разбивают, люди нет |
-
-Стекло в двери остаётся в модели двери, с материалом `Glass`. Пули проходят сквозь него.
-
-## Пули
-
-Обычно делать ничего не надо: пробьёт пуля или нет, зависит от материала и толщины детали.
-
-| Материал | Винтовка пробивает | Пистолет пробивает |
-|---|---|---|
-| Дерево, бетон, кирпич, штукатурка, пластик | около 1 стада | около 0.5 |
-| Металл | около 0.5 | около 0.2 |
-| Ткань, кожа, резина | около 0.8 | около 0.4 |
-
-Меняй только там, где это неправильно:
-
-| Кнопка | Руками | Для чего |
-|---|---|---|
-| Hollow | атрибут `PierceDepth` = 0.5 | Ящики, шкафы, холодильники. Число — сколько материала встретит пуля, какого бы размера ни был предмет. |
-| Never go through | тег `BulletStop` | Надёжное укрытие |
-| Fly through | тег `BulletPassthrough` | Заборы, перила, кусты |
-| By material | убрать всё это | Вернуть как было |
-
-На папке или модели это действует на всё внутри. Деталь со своей настройкой остаётся при ней. Детали прямо в `Collision` останавливают любую пулю. С тегом `BulletPierce` и там решает материал.
+## Bullet settings
 
 ```luau
 local map = workspace.MyMap
@@ -337,24 +686,7 @@ map.World.House:AddTag("BulletStop")
 map.Props.Fence:AddTag("BulletPassthrough")
 ```
 
-## Невидимые стены
-
-Всё в `Collision` в игре невидимо. Пока строишь, покрась и сделай полупрозрачным.
-
-- `Collision/Clip`: останавливает только игроков, пули пролетают. Для заборов, куч хлама и неудобных лестниц.
-- `Collision/Barriers`: граница карты. Тоже только для игроков. Делай высокой, игроки лазают.
-- Прямо в `Collision`: останавливает и игроков, и пули. Простая форма внутри сложного меша.
-
-Закрой карту со всех сторон. Проверь крыши: если туда можно залезть, туда залезут.
-
-## Лампы
-
-Положи `SpotLight`, `SurfaceLight` или `PointLight` в деталь. Свет с тенями — самое тяжёлое, что есть на карте:
-
-- Включай `Shadows` только у важных ламп и только у `SpotLight` и `SurfaceLight` с углом `Angle` до 120.
-- Ставь `Range` как можно меньше.
-
-Чтобы лампу можно было разбить выстрелом, поставь детали со светом тег `Lamp`, светящейся трубке тег `LampGlass`, и обеим одинаковое число в `LampId`. Это может быть одна и та же деталь. `LampFlicker` заставляет мигать: `faulty` иногда, `dying` почти погасла.
+## Lamp that a player can shoot off
 
 ```luau
 local lamp = workspace.MyMap.Lights.Lamp
@@ -364,63 +696,7 @@ lamp:SetAttribute("LampId", 1)
 lamp:SetAttribute("LampFlicker", "faulty")
 ```
 
-## Время суток и небо
-
-На папке `Lighting` стоят атрибуты с именами свойств сервиса Lighting. Чего нет, остаётся как в игре. Настройки сервиса Lighting в твоём месте на игру не влияют.
-
-`Ambient`, `Brightness`, `ClockTime`, `ColorShift_Bottom`, `ColorShift_Top`, `EnvironmentDiffuseScale`, `EnvironmentSpecularScale`, `ExposureCompensation`, `FogColor`, `FogEnd`, `FogStart`, `GeographicLatitude`, `GlobalShadows`, `OutdoorAmbient`, `ShadowSoftness`
-
-`Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect` и `SunRaysEffect` клади в ту же папку. Облака — это `Configuration` с именем `Clouds` и атрибутами `Color`, `Cover`, `Density`, `Enabled`.
-
-```luau
-local lighting = workspace.MyMap.Lighting
-lighting:SetAttribute("ClockTime", 18.2)
-lighting:SetAttribute("Brightness", 1.5)
-lighting:SetAttribute("Ambient", Color3.fromRGB(50, 52, 60))
-lighting:SetAttribute("OutdoorAmbient", Color3.fromRGB(90, 95, 110))
-
-local air = Instance.new("Atmosphere")
-air.Density = 0.35
-air.Haze = 1.5
-air.Parent = lighting
-
-local clouds = Instance.new("Configuration")
-clouds.Name = "Clouds"
-clouds:SetAttribute("Cover", 0.7)
-clouds:SetAttribute("Density", 0.6)
-clouds.Parent = lighting
-```
-
-Чтобы увидеть результат в Studio, поставь те же значения в сервисе Lighting.
-
-## Террейн
-
-Для террейна папка не нужна. Плагин берёт террейн места, в котором стоит карта, вместе с водой и цветами. Если он чужой, поставь на папку карты атрибут `LeaveTerrain` = `true` или нажми на эту строку в результатах проверки. Пули сквозь террейн не проходят. Куски далеко от всего остального могут не попасть в карту, проверка об этом скажет.
-
-## Меши, юнионы и текстуры
-
-- **Меши** должны быть загружены в Roblox и открыты для всех (**Open Use**), иначе игра их не загрузит. Это настраивается на странице меша в Creator Hub.
-- **Юнионы** работают. Игра собирает их заново из деталей, поэтому не растягивай готовый юнион: разъедини, растяни детали и соедини снова. Юнионы из мешей не работают.
-- **Текстуры** работают: `Decal`, `Texture` и `SurfaceAppearance`. Картинки должны быть загружены в Roblox.
-- Свой `MaterialVariant` остаётся в твоём месте. Вместо него бери `Texture` или `SurfaceAppearance`.
-- Маленьким и простым мешам ставь `CollisionFidelity` `Box` или `Hull`.
-
-## Таблички
-
-Табличка — это `SurfaceGui` в детали, а в нём `TextLabel` или `ImageLabel`. `BillboardGui` тоже работает. До 300 букв на одну надпись. Каждый текст проходит фильтр Roblox, и что не прошло, остаётся пустым. Кнопки и поля ввода не работают.
-
-После карты с надписями тот же человек сможет загрузить следующую новую карту только через минуту. Это правило Roblox.
-
-## Звуки и эффекты
-
-- `Sound` внутри детали слышно рядом с ней, дальность задаёт `RollOffMaxDistance`. Прямо в папке `Sounds` его слышно везде.
-- Чтобы звук играл всё время, включи `Looped` и `Playing`. `Volume` до 1.
-- Бери из Creator Store звуки, которыми можно пользоваться всем. Остальные будут молчать.
-- `ParticleEmitter`, `Beam`, `Fire` и `Smoke` работают.
-
-## Места, где можно сесть
-
-Закреплённый `Seat` с выключенным `CanTouch` и тегом `SitSpot`. Игрок смотрит туда, куда смотрит передняя сторона. Сиденье может быть невидимым и стоять внутри стула.
+## Seat
 
 ```luau
 local seat = Instance.new("Seat")
@@ -433,210 +709,3 @@ seat.Transparency = 1
 seat:AddTag("SitSpot")
 seat.Parent = workspace.MyMap.Props
 ```
-
-## Что принимает игра
-
-Чего нет в этом списке, того не будет в игре. Проверка об этом предупредит.
-
-**Классы:** `Folder`, `Configuration`, `Model`, `Part`, `WedgePart`, `CornerWedgePart`, `TrussPart`, `MeshPart`, `UnionOperation`, `IntersectOperation`, `SpawnLocation`, `Seat`, `SpecialMesh`, `BlockMesh`, `CylinderMesh`, `SurfaceGui`, `BillboardGui`, `Frame`, `TextLabel`, `ImageLabel`, `UIAspectRatioConstraint`, `UICorner`, `UIGradient`, `UIGridLayout`, `UIListLayout`, `UIPadding`, `UIScale`, `UIStroke`, `UITextSizeConstraint`, `Decal`, `Texture`, `SurfaceAppearance`, `PointLight`, `SpotLight`, `SurfaceLight`, `Attachment`, `WeldConstraint`, `Weld`, `ObjectValue`, `ParticleEmitter`, `Beam`, `Fire`, `Smoke`, `Sound`, `Sky`, `Atmosphere`, `BloomEffect`, `ColorCorrectionEffect`, `ColorGradingEffect`, `SunRaysEffect`
-
-**Теги:** `BulletStop`, `BulletPierce`, `BulletPassthrough`, `Gate`, `GateButton`, `Lamp`, `LampGlass`, `SitSpot`. Теги `Door`, `BreakableGlass` и `ThinGlass` игра ставит сама.
-
-**Атрибуты:** `Format`, `PierceDepth`, `HingeSide`, `DoorClass`, `DoorLocked`, `DoorEdgeThickness`, `GateTravel`, `GateSpeed`, `GlassBrittleness`, `GlassNoBodyBreak`, `LampId`, `LampFlicker`. Пиши имена точно так же.
-
-Скрипты, персонажи с `Humanoid`, инструменты, `ScreenGui`, констрейнты и транспорт не работают.
-
-Закрепляй всё. Деталь, которая не закреплена и не приварена к закреплённой, упадёт в начале раунда.
-
-## Пределы
-
-| Что | Предел | Телефонам тяжело от |
-|---|---|---|
-| Файл | 10 МБ | |
-| Детали | 60 000 | 15 000 |
-| Источники света | 1500 | 400 |
-| Свет с тенями | 200 | 60 |
-| Частицы | 300 | 60 |
-| Картинки и текстуры | 15 000 | 3000 |
-| Звуки | 150 | |
-| Надписи | 400 | |
-| Разные юнионы | 3000 | |
-
-Многие играют с телефона. Сильнее всего помогает, когда меньше деталей, меньше теней и повторяются одни и те же меши.
-
-## Проверка без плагина
-
-Находит те же ошибки, что и плагин, а ещё спавны, которые висят в воздухе или стоят в стене. В первой строке поставь имя своей карты.
-
-```luau
-local map = workspace:FindFirstChild("MyMap") or game.ServerStorage:FindFirstChild("MyMap")
-assert(map, "put the name of your map folder into the first line")
-
-local FOLDERS = { "Spawns", "World", "Props", "Doors", "Glass", "Lights", "Sounds", "Collision", "Lighting" }
-local CLASSES = string.split("Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect", " ")
-local TAGS = string.split("BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot", " ")
-local LIMITS = {
-	BasePart = 60000,
-	Light = 1500,
-	ParticleEmitter = 300,
-	Sound = 150,
-	Decal = 15000,
-	TextLabel = 400,
-}
-
-local errors, warnings = {}, {}
-local function bad(text) table.insert(errors, text) end
-local function odd(text) table.insert(warnings, text) end
-
-local function sizes(part)
-	local list = { part.Size.X, part.Size.Y, part.Size.Z }
-	table.sort(list)
-	return list[1], list[2], list[3]
-end
-
-if not map:IsA("Folder") then bad("the map has to be a Folder") end
-if map:GetAttribute("Format") ~= 1 then bad("the map folder needs the attribute Format = 1") end
-
-local seen = {}
-for _, child in map:GetChildren() do
-	if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: not a folder of the format, move it into World or Props`) end
-	if not child:IsA("Folder") then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
-	if seen[child.Name] then bad(`two folders are called {child.Name}`) end
-	seen[child.Name] = true
-end
-if not seen.World and workspace.Terrain:CountCells() == 0 then bad("there is no World folder") end
-
-local counts = {
-	FFA = 0,
-	SideA = 0,
-	SideB = 0,
-}
-local ignored = RaycastParams.new()
-ignored.FilterType = Enum.RaycastFilterType.Exclude
-ignored.FilterDescendantsInstances = { map:FindFirstChild("Spawns"), map:FindFirstChild("Collision") }
-
-local room = OverlapParams.new()
-room.FilterType = Enum.RaycastFilterType.Exclude
-room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
-
-for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
-	if counts[group.Name] == nil then
-		bad(`Spawns.{group.Name}: only FFA, SideA and SideB belong here`)
-		continue
-	end
-
-	for _, spot in group:GetChildren() do
-		if not spot:IsA("SpawnLocation") then
-			bad(`{spot:GetFullName()} is not a SpawnLocation`)
-			continue
-		end
-
-		counts[group.Name] += 1
-		if not map:IsDescendantOf(workspace) then continue end
-
-		local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
-		if not floor then odd(`{spot:GetFullName()} has no floor under it`) end
-		if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) > 0 then odd(`{spot:GetFullName()} stands inside something`) end
-	end
-end
-if counts.FFA == 0 then bad("Spawns.FFA has no SpawnLocation") end
-if (counts.SideA == 0) ~= (counts.SideB == 0) then bad("SideA and SideB: fill both or neither") end
-if counts.FFA < 16 then odd(`{counts.FFA} spawns in FFA, a full server wants 16`) end
-if counts.SideA > 0 and math.min(counts.SideA, counts.SideB) < 8 then odd("a full server wants 8 spawns in SideA and 8 in SideB") end
-
-for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
-	if not pane:IsA("BasePart") then continue end
-
-	local thin, middle, wide = sizes(pane)
-	local most = if pane:GetAttribute("GlassBrittleness") then 2 else 0.5
-	if pane.ClassName ~= "Part" or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only block Parts break`) end
-	if thin > most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
-	if middle < 0.2 or middle * wide < 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
-end
-
-local function leafOf(item)
-	if item:IsA("BasePart") then return item end
-	if item.PrimaryPart then return item.PrimaryPart end
-
-	local best, area = nil, 0
-	for _, part in item:GetDescendants() do
-		if not part:IsA("BasePart") then continue end
-
-		local _, middle, wide = sizes(part)
-		if middle * wide > area then best, area = part, middle * wide end
-	end
-	return best
-end
-
-local function checkDoors(parent)
-	for _, item in parent:GetChildren() do
-		if item:IsA("Folder") then checkDoors(item) end
-		if not item:IsA("Model") and not item:IsA("BasePart") then continue end
-
-		local leaf = leafOf(item)
-		if leaf and (leaf:HasTag("Gate") or leaf:HasTag("GateButton")) then continue end
-
-		local thin, middle = 9, 0
-		if leaf then thin, middle = sizes(leaf) end
-		if thin > 1.2 or middle < 2 then bad(`{item:GetFullName()} is not shaped like a door leaf`) end
-	end
-end
-if seen.Doors then checkDoors(map.Doors) end
-
-local held, totals, lost = {}, {}, {}
-for _, joint in map:GetDescendants() do
-	if not joint:IsA("JointInstance") and not joint:IsA("WeldConstraint") then continue end
-	if joint.Part0 then held[joint.Part0] = true end
-	if joint.Part1 then held[joint.Part1] = true end
-end
-
-for _, item in map:GetDescendants() do
-	if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
-	if item:IsA("BasePart") and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
-	for _, tag in item:GetTags() do
-		if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the tag {tag} means nothing in the game`) end
-	end
-	for class in LIMITS do
-		if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
-	end
-end
-
-for class, count in lost do odd(`{count} {class} will be missing: the game does not take this class`) end
-for class, count in totals do
-	if count > LIMITS[class] then bad(`{count} {class}, the limit is {LIMITS[class]}`) end
-end
-if (totals.BasePart or 0) > 15000 then odd(`{totals.BasePart} parts, phones struggle above 15000`) end
-
-for index, text in errors do if index <= 40 then print(`ERROR {text}`) end end
-for index, text in warnings do if index <= 40 then print(`WARNING {text}`) end end
-print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
-```
-
-`ERROR` не даст загрузить карту. На `WARNING` стоит взглянуть.
-
-## Загрузить и играть
-
-1. Открой окно плагина и нажми **Upload**. В первый раз Studio спросит разрешение подключиться к helmetcam.dev, разреши.
-2. Появится код из шести букв и цифр. Он сохраняется и в атрибуте `MapCode` на папке карты.
-3. В Helmetcam создай приватный сервер и зайди на него.
-4. Нажми **F2**, открой **Match** и введи код. Или напиши `load КОД` во вкладке **Console**. Режим выбирают словами `ffa`, `tdm` или `gungame`: `load 7KQ2MX tdm`.
-
-Загружать карты могут владелец приватного сервера и его админы. Пока карты игроков работают только на приватных серверах.
-
-Чтобы обновить карту, загрузи её ещё раз. Код останется тем же. **Upload as a new map** даёт новый код. Обновить карту можно только с того же компьютера и того же аккаунта Roblox.
-
-## Если что-то не так
-
-| Что видишь | Что делать |
-|---|---|
-| Плагин не видит карту | Карта должна быть папкой `Folder` прямо в `Workspace` или `ServerStorage` с атрибутом `Format` = 1, именно числом |
-| Нет кнопки **Maps** | Файл лежит не в папке плагинов или Studio не перезапущена |
-| «helmetcam.dev cannot be reached» | Разреши подключение, когда Studio спросит. Если уже разрешил, попробуй через минуту. |
-| В игре нет меша | Он не открыт для всех (Open Use) |
-| Дверь не открывается | Она задевает раму или пол, или лежит не в `Doors` |
-| Дверь висит не на той стороне | Поменяй `HingeSide` |
-| Окно не бьётся | Оно не в `Glass`, или это меш |
-| Пули проходят сквозь укрытие | Тег `BulletStop` |
-| Пули застревают в заборе | Тег `BulletPassthrough` |
-| Детали падают в начале | Закрепи их |
-| Слишком темно или светло | Меняй атрибуты на папке `Lighting`, а не сервис Lighting |

@@ -196,7 +196,7 @@ function Panel.new(widget: DockWidgetPluginGui)
 	end
 
 	local start = column("Start", scroll)
-	label("Hint", "There is no map in this place. A new one comes with a house, a door, a window, a fence and spawns: build on it or delete what you do not need.", start, Color.SubText)
+	label("Hint", "There is no map in this place. A new map contains examples: a house, a door, a window, a fence and spawn points. Delete the examples that you do not use.", start, Color.SubText)
 	button("NewMap", "New map", start, fire("new"), true)
 
 	local tools = column("Tools", scroll)
@@ -230,6 +230,10 @@ function Panel.new(widget: DockWidgetPluginGui)
 	button("BulletsHollow", "Hollow", bullets, fire("bullets", "hollow"))
 	button("BulletsStop", "Never go through", bullets, fire("bullets", "stop"))
 	button("BulletsPass", "Fly through", bullets, fire("bullets", "pass"))
+
+	label("LightingCaption", "LIGHTING", tools, Color.SubText, CAPTION, BOLD)
+	local lighting = row("Lighting", tools)
+	button("CopyLighting", "Copy from Lighting", lighting, fire("lighting"))
 
 	local publish = column("Publish", scroll)
 	label("UploadCaption", "UPLOAD", publish, Color.SubText, CAPTION, BOLD)

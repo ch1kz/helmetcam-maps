@@ -1,10 +1,12 @@
 local ChangeHistoryService = game:GetService("ChangeHistoryService")
+local Lighting = game:GetService("Lighting")
 local Selection = game:GetService("Selection")
 local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
 
 local Systems = script.Parent.Systems
 local MapFormat = require(Systems.RoundSystem.MapFormat)
+local MapSchema = require(Systems.UserMapSystem.MapSchema)
 
 -- Everything the plugin does to the open place.
 local Place = {}
@@ -214,6 +216,49 @@ function Place.setBullets(items: { Instance }, rule: { tag: string?, depth: numb
 			if rule.tag ~= nil then item:AddTag(rule.tag) end
 			item:SetAttribute("PierceDepth", rule.depth)
 		end
+	end)
+end
+
+export type LightingCopy = {
+	taken: { string },
+	missed: { string },
+}
+
+-- Clouds live under Terrain and only there, so a map carries them as attributes of a Configuration.
+local function cloudsOf(clouds: Clouds): Configuration
+	local settings = Instance.new("Configuration")
+	settings.Name = MapSchema.cloudsName
+	for property in MapSchema.clouds do settings:SetAttribute(property, (clouds :: any)[property]) end
+
+	return settings
+end
+
+-- What the place looks like right now becomes the look of the map, whatever the map had before.
+function Place.copyLighting(map: Folder): LightingCopy?
+	return Place.record("Copy from Lighting", function()
+		local folder = folderAt(map, { MapSchema.lightingFolder })
+		local copy: LightingCopy = {
+			taken = {},
+			missed = {},
+		}
+
+		folder:ClearAllChildren()
+		for property in MapSchema.lighting do folder:SetAttribute(property, (Lighting :: any)[property]) end
+
+		for _, effect in Lighting:GetChildren() do
+			local taken = MapSchema.classes[effect.ClassName] ~= nil and (effect:IsA("PostEffect") or effect:IsA("Sky") or effect:IsA("Atmosphere"))
+			table.insert(if taken then copy.taken else copy.missed, effect.ClassName)
+			if taken then effect:Clone().Parent = folder end
+		end
+
+		local clouds = Workspace.Terrain:FindFirstChildOfClass("Clouds")
+
+		if clouds ~= nil then
+			cloudsOf(clouds).Parent = folder
+			table.insert(copy.taken, clouds.ClassName)
+		end
+
+		return copy
 	end)
 end
 

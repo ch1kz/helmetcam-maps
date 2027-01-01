@@ -273,7 +273,7 @@ The game does not use `BlurEffect` and `DepthOfFieldEffect`.
 | Terrain | The plugin adds the terrain of the place to the map. To keep the terrain out of the map, set the attribute `LeaveTerrain` = `true` on the map folder. Bullets do not go through terrain. |
 | Mesh | The mesh must be on Roblox and must be **Open Use**. Set this on the page of the mesh in Creator Hub. |
 | Union | Do not change the size of a completed union. Separate it, change the parts and make the union again. Unions of meshes are not permitted. |
-| Image | The image must be on Roblox. Use `Decal`, `Texture` or `SurfaceAppearance`. The game shows only the `ColorMap` of a `SurfaceAppearance`. The game does not load a custom `MaterialVariant`. |
+| Image | The image must be on Roblox. Use `Decal`, `Texture` or `SurfaceAppearance`. The game shows only the `ColorMap` and the `Color` of a `SurfaceAppearance`. The game does not load a custom `MaterialVariant`. |
 | Sign | Use a `SurfaceGui` or a `BillboardGui` with a `TextLabel` or an `ImageLabel`. The maximum length of a text is 300 characters. Roblox filters each text. |
 | Sound | A sound in a part comes from this part. A sound directly in `Sounds` is audible on the full map. All users must have permission to use the sound. |
 | Seat | Use an anchored `Seat` with the tag `SitSpot`. Set `CanTouch` to `false`. The front side gives the direction in which the player looks. |

@@ -7,6 +7,7 @@ local MapSolids = require(script.Parent.MapSolids)
 local MapTerrain = require(script.Parent.MapTerrain)
 local MapValues = require(script.Parent.MapValues)
 local runWorkers = require(script.Parent.Workers)
+local MapFormat = require(script.Parent.Parent.RoundSystem.MapFormat)
 
 local Writer, Reader = MapBytes.Writer, MapBytes.Reader
 local TYPES, TYPE_ID, WRITE, READ = MapValues.types, MapValues.typeId, MapValues.write, MapValues.read
@@ -26,6 +27,7 @@ local FETCH_THREADS = 64
 
 -- An opaque mesh fills the holes of its texture with black, a hardly transparent one leaves them open.
 local CUT_OUT = 0.02
+local FLAT = 0.01
 
 export type Report = {
 	instances: number,
@@ -635,11 +637,20 @@ local function dress(classes, made: { Instance }, missing: { [Instance]: boolean
 	end
 end
 
+-- Only a stand-in with one-sided faces can show a tint, see MapTint. Two of them back to back make a flat sheet or a plant
+-- two-sided again, any other open mesh would be a hole from behind and keeps its plain texture.
+function MapCodec.keepsTint(mesh: MeshPart, surface: SurfaceAppearance): boolean
+	if not mesh.DoubleSided or surface.AlphaMode == Enum.AlphaMode.Transparency then return true end
+
+	return math.min(mesh.Size.X, mesh.Size.Y, mesh.Size.Z) < FLAT
+end
+
 local function paint(mesh: MeshPart, surface: SurfaceAppearance, color: string)
 	if color == "" then return end
 
 	mesh.TextureID = color
 	if surface.AlphaMode == Enum.AlphaMode.Transparency then mesh.Transparency = math.max(mesh.Transparency, CUT_OUT) end
+	if surface.Color ~= Color3.new(1, 1, 1) and MapCodec.keepsTint(mesh, surface) then mesh:SetAttribute(MapFormat.tint, surface.Color) end
 end
 
 -- A box in place of a mesh would wall off whatever the mesh went around, so it is neither seen nor met.

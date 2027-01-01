@@ -5,6 +5,7 @@ local MapFormat = {}
 
 MapFormat.version = 1
 MapFormat.attribute = "Format"
+MapFormat.tint = "TextureTint"
 
 MapFormat.folder = {
 	spawns = "Spawns",

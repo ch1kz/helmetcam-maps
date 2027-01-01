@@ -90,14 +90,18 @@ local function leftOutOf(map: Folder, report, add: (string, string, { Instance }
 end
 
 local function surfacesOf(map: Folder, add: (string, string, { Instance }?) -> ())
-	local detailed = {}
+	local detailed, untinted = {}, {}
 
 	for _, surface in map:GetDescendants() do
 		if not surface:IsA("SurfaceAppearance") then continue end
-		if surface.NormalMap ~= "" or surface.RoughnessMap ~= "" or surface.MetalnessMap ~= "" or surface.Color ~= Color3.new(1, 1, 1) then table.insert(detailed, surface) end
+
+		local mesh = surface.Parent
+		if surface.Color ~= Color3.new(1, 1, 1) and mesh:IsA("MeshPart") and not MapCodec.keepsTint(mesh, surface) then table.insert(untinted, mesh) end
+		if surface.NormalMap ~= "" or surface.RoughnessMap ~= "" or surface.MetalnessMap ~= "" then table.insert(detailed, surface) end
 	end
 
-	if #detailed > 0 then add("warning", `{MapReview.count(#detailed, "SurfaceAppearance")} will show only the ColorMap, without the Color property and the other maps. Roblox does not let the game load them yet.`, detailed) end
+	if #detailed > 0 then add("warning", `{MapReview.count(#detailed, "SurfaceAppearance")} will show only the ColorMap and the Color, without the other maps. Roblox does not let the game load them yet.`, detailed) end
+	if #untinted > 0 then add("warning", `{MapReview.count(#untinted, "double-sided MeshPart")} will show the texture without the Color of the SurfaceAppearance. Turn off DoubleSided to keep the Color.`, untinted) end
 end
 
 local function unionsOf(report, add: (string, string, { Instance }?) -> ())

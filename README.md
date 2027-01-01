@@ -1,11 +1,14 @@
 # Helmetcam maps
 
 The Roblox Studio plugin for making maps for [Helmetcam](https://www.roblox.com/games/124079485347539).
-[How to make a map](https://helmetcam.dev/guide.html)
+Guide: [English](https://helmetcam.dev/guide.html), [Русский](https://helmetcam.dev/ru/guide.html),
+[Español](https://helmetcam.dev/es/guide.html), [Português](https://helmetcam.dev/pt/guide.html),
+[Indonesia](https://helmetcam.dev/id/guide.html). The same as plain text for an AI:
+[guide.md](https://helmetcam.dev/guide.md)
 
 ## Install
 
-Download [HelmetcamMaps.rbxm](https://helmetcam.dev/HelmetcamMaps.rbxm), put it in your plugins folder
+Download `HelmetcamMaps.rbxm` from the [latest release](https://github.com/ch1kz/helmetcam-maps/releases/latest), put it in your plugins folder
 (Studio: Plugins tab, Plugins Folder) and restart Studio.
 
 ## Build

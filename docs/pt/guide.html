@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como fazer um mapa - Helmetcam</title>
+<meta name="description" content="Crie seus próprios mapas para o Helmetcam no Roblox Studio.">
+<link rel="alternate" hreflang="en" href="https://helmetcam.dev/guide.html">
+<link rel="alternate" hreflang="ru" href="https://helmetcam.dev/ru/guide.html">
+<link rel="alternate" hreflang="es" href="https://helmetcam.dev/es/guide.html">
+<link rel="alternate" hreflang="pt-BR" href="https://helmetcam.dev/pt/guide.html">
+<link rel="alternate" hreflang="id" href="https://helmetcam.dev/id/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
+<link rel="alternate" type="text/markdown" href="/pt/guide.md">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css?v=96fdf9ad">
+<script src="/site.js?v=96fdf9ad"></script>
+</head>
+<body class="guide">
+<header>
+<a href="/pt/"><img class="logo" src="/logo.webp" width="1000" height="274" alt="Helmetcam"></a>
+<nav class="languages"><a href="/guide.html" lang="en" title="English" data-language="en">EN</a><a href="/ru/guide.html" lang="ru" title="Русский" data-language="ru">RU</a><a href="/es/guide.html" lang="es" title="Español" data-language="es">ES</a><a href="/pt/guide.html" lang="pt-BR" title="Português" data-language="pt" aria-current="true">PT</a><a href="/id/guide.html" lang="id" title="Indonesia" data-language="id">ID</a></nav>
+</header>
+<div class="page">
+<details class="contents" open>
+<summary>Conteúdo</summary>
+<a href="#install">Instalar o plugin</a>
+<a href="#start">Seu primeiro mapa</a>
+<a href="#ai">Construir com uma IA</a>
+<a href="#folders">Pastas</a>
+<a href="#new">Mapa novo por script</a>
+<a href="#sizes">Medidas</a>
+<a href="#spawns">Spawns</a>
+<a href="#doors">Portas e portões</a>
+<a href="#glass">Vidro</a>
+<a href="#bullets">Balas</a>
+<a href="#walls">Paredes invisíveis</a>
+<a href="#lights">Lâmpadas</a>
+<a href="#lighting">Hora do dia e céu</a>
+<a href="#terrain">Terreno</a>
+<a href="#meshes">Meshes, unions e texturas</a>
+<a href="#signs">Placas</a>
+<a href="#sounds">Sons e efeitos</a>
+<a href="#seats">Lugares para sentar</a>
+<a href="#allowed">O que o jogo aceita</a>
+<a href="#limits">Limites</a>
+<a href="#check">Verificar sem o plugin</a>
+<a href="#play">Enviar e jogar</a>
+<a href="#trouble">Se algo der errado</a>
+</details>
+<main data-copy-code="Copiar" data-done="Copiado">
+<h1>Como fazer um mapa</h1>
+<div class="actions">
+<a href="/HelmetcamMaps.rbxm" download>Baixar o plugin</a>
+<button type="button" data-copy="/pt/guide.md" data-done="Copiado">Copiar para a IA</button>
+</div>
+<p>Tudo aqui pode ser feito de dois jeitos: com os botões do plugin ou à mão, com pastas, atributos e tags. O segundo jeito não precisa da janela, então uma IA que trabalha no Studio consegue montar um mapa inteiro.</p>
+<p>O plugin está em inglês, por isso os nomes dos botões aparecem aqui como nele.</p>
+<h2 id="install">Instalar o plugin</h2>
+<ol>
+<li>Baixe <a href="/HelmetcamMaps.rbxm">HelmetcamMaps.rbxm</a>.</li>
+<li>No Studio abra a aba <strong>Plugins</strong>, clique em <strong>Plugins Folder</strong> e coloque o arquivo lá. No Windows a pasta é <code>%localappdata%\Roblox\Plugins</code>.</li>
+<li>Reinicie o Studio. Na aba Plugins aparece o botão <strong>Maps</strong>.</li>
+</ol>
+<p>O plugin é necessário para enviar o mapa. Construir dá para fazer sem ele.</p>
+<h2 id="start">Seu primeiro mapa</h2>
+<ol>
+<li>Abra qualquer lugar no Studio, um Baseplate vazio serve. Apague a base.</li>
+<li>Clique em <strong>Maps</strong> e depois em <strong>New map</strong>. Aparece uma casinha com porta, janela, cerca e spawns.</li>
+<li>Mude o que quiser, ou apague o que não precisa e construa o seu.</li>
+<li>Clique em <strong>Check only</strong>. As linhas vermelhas precisam ser corrigidas, as amarelas são conselhos.</li>
+<li>Clique em <strong>Upload</strong> e copie o código.</li>
+<li>Entre no seu servidor privado do Helmetcam, aperte <strong>F2</strong>, abra <strong>Match</strong> e digite o código.</li>
+</ol>
+<h2 id="ai">Construir com uma IA</h2>
+<p>A IA precisa conseguir rodar código no seu Studio: o assistente do próprio Roblox ou qualquer outra conectada pelo <a href="https://create.roblox.com/docs/studio/mcp">servidor MCP do Studio</a>. Se a sua só escreve texto, cole você mesmo o código dela na <strong>Command Bar</strong>.</p>
+<p>Primeiro dê este guia a ela. O botão <strong>Copiar para a IA</strong> lá em cima copia tudo, ou mande o link <code>https://helmetcam.dev/pt/guide.md</code>. Depois escreva o que você quer, por exemplo:</p>
+<pre><code class="language-text">Leia https://helmetcam.dev/pt/guide.md e construa um mapa do Helmetcam no lugar que está aberto no meu Studio:
+um posto de gasolina pequeno à noite, com loja, oficina e uma cerca em volta.
+No final rode a verificação do guia e corrija o que ela encontrar.
+</code></pre>
+<p>O que a IA deve fazer:</p>
+<ol>
+<li>Rodar o <a href="#new">script de mapa novo</a> ou partir de uma pasta de mapa que já existe.</li>
+<li>Construir nas <a href="#folders">pastas</a> certas. Ancorar todas as peças (<code>Anchored</code>).</li>
+<li>Usar só as <a href="#allowed">classes, tags e atributos</a> que o jogo aceita. Não existem scripts em um mapa.</li>
+<li>Colocar os spawns no chão, com espaço livre em volta.</li>
+<li>Rodar a <a href="#check">verificação</a> e corrigir todos os erros.</li>
+<li>Pedir para você enviar o mapa. Esse botão fica na janela do plugin e só você pode apertar.</li>
+</ol>
+<h2 id="folders">Pastas</h2>
+<p>Um mapa é uma única pasta (<code>Folder</code>) em <code>Workspace</code> ou <code>ServerStorage</code>. O nome dela é o nome do mapa. Ela tem o atributo <code>Format</code> com o número 1, é assim que o plugin a encontra.</p>
+<pre><code class="language-text">MyMap            Folder, atributo Format = 1
+  Spawns         obrigatória
+    FFA          SpawnLocation para todos
+    SideA        SpawnLocation de um time
+    SideB        SpawnLocation do outro time
+  World          obrigatória, chão e paredes
+  Props          móveis, caixas, carros
+  Doors          portas e portões
+  Glass          janelas que quebram
+  Lights         lâmpadas
+  Sounds         sons
+  Collision
+    Clip         paredes só para jogadores
+    Barriers     a borda do mapa
+  Lighting       hora do dia, céu, efeitos
+</code></pre>
+<p>No primeiro nível só podem existir esses nomes, cada um uma vez. Pule os que não precisar. Dentro de uma pasta você pode criar quantas quiser.</p>
+<p>Com o plugin: selecione peças ou modelos e clique no que eles são.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Botão</th>
+<th>À mão: mover para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A door</td>
+<td><code>Doors</code></td>
+</tr>
+<tr>
+<td>Breakable glass</td>
+<td><code>Glass</code></td>
+</tr>
+<tr>
+<td>A wall for players only</td>
+<td><code>Collision/Clip</code></td>
+</tr>
+<tr>
+<td>The edge of the map</td>
+<td><code>Collision/Barriers</code></td>
+</tr>
+<tr>
+<td>A prop</td>
+<td><code>Props</code></td>
+</tr>
+<tr>
+<td>Part of the world</td>
+<td><code>World</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>World</code> e <code>Props</code> funcionam igual no jogo, as duas pastas servem só para organizar.</p>
+<h2 id="new">Mapa novo por script</h2>
+<p>Faz o mesmo que <strong>New map</strong>: chão, casa, porta, janela, caixa, cerca, bordas, 16 + 8 + 8 spawns e luz. Cole na Command Bar ou deixe a IA rodar.</p>
+<pre><code class="language-luau">local NAME = &quot;MyMap&quot;
+local YARD = 160
+
+local map = Instance.new(&quot;Folder&quot;)
+map.Name = NAME
+map:SetAttribute(&quot;Format&quot;, 1)
+
+local function folder(parent, name)
+    local made = Instance.new(&quot;Folder&quot;)
+    made.Name = name
+    made.Parent = parent
+    return made
+end
+
+local function part(parent, name, size, position, material, color)
+    local made = Instance.new(&quot;Part&quot;)
+    made.Name = name
+    made.Anchored = true
+    made.Size = size
+    made.Position = position
+    made.Material = material
+    made.Color = color
+    made.TopSurface = Enum.SurfaceType.Smooth
+    made.BottomSurface = Enum.SurfaceType.Smooth
+    made.Parent = parent
+    return made
+end
+
+local GREY = Color3.fromRGB(148, 146, 140)
+local BROWN = Color3.fromRGB(122, 88, 56)
+local WHITE = Color3.fromRGB(196, 190, 176)
+
+-- The top of the floor is at Y = 0.
+local world = folder(map, &quot;World&quot;)
+part(world, &quot;Ground&quot;, Vector3.new(YARD, 1, YARD), Vector3.new(0, -0.5, 0), Enum.Material.Concrete, GREY)
+
+local house = folder(world, &quot;House&quot;)
+local function wall(x, y, z, width, height, depth)
+    part(house, &quot;Wall&quot;, Vector3.new(width, height, depth), Vector3.new(x, y, z), Enum.Material.Plaster, WHITE)
+end
+
+-- Front wall with a doorway 4 wide and 8 high, back wall with a window.
+wall(-9, 6, -10, 14, 12, 1)
+wall(9, 6, -10, 14, 12, 1)
+wall(0, 10, -10, 4, 4, 1)
+wall(-9.5, 6, 10, 13, 12, 1)
+wall(9.5, 6, 10, 13, 12, 1)
+wall(0, 1.5, 10, 6, 3, 1)
+wall(0, 10, 10, 6, 4, 1)
+wall(-15.5, 6, 0, 1, 12, 19)
+wall(15.5, 6, 0, 1, 12, 19)
+part(house, &quot;Roof&quot;, Vector3.new(32, 1, 21), Vector3.new(0, 12.5, 0), Enum.Material.Concrete, GREY)
+
+local doors = folder(map, &quot;Doors&quot;)
+local door = part(doors, &quot;FrontDoor&quot;, Vector3.new(3.8, 7.8, 0.3), Vector3.new(0, 4, -10), Enum.Material.Wood, BROWN)
+door:SetAttribute(&quot;DoorClass&quot;, &quot;Wooden&quot;)
+door:SetAttribute(&quot;HingeSide&quot;, &quot;Left&quot;)
+
+local glass = folder(map, &quot;Glass&quot;)
+local window = part(glass, &quot;Window&quot;, Vector3.new(6, 5, 0.2), Vector3.new(0, 5.5, 10), Enum.Material.Glass, WHITE)
+window.Transparency = 0.6
+
+local props = folder(map, &quot;Props&quot;)
+local crate = part(props, &quot;Crate&quot;, Vector3.new(4, 4, 4), Vector3.new(-24, 2, 6), Enum.Material.WoodPlanks, BROWN)
+crate:SetAttribute(&quot;PierceDepth&quot;, 0.5)
+
+local fence = folder(props, &quot;Fence&quot;)
+fence:AddTag(&quot;BulletPassthrough&quot;)
+for index = 0, 12 do
+    part(fence, &quot;Rail&quot;, Vector3.new(0.15, 6, 0.15), Vector3.new(-33 + index * 1.5, 3, 28), Enum.Material.Metal, GREY)
+end
+
+local lights = folder(map, &quot;Lights&quot;)
+local lamp = part(lights, &quot;Lamp&quot;, Vector3.new(4, 0.2, 1), Vector3.new(0, 11.9, 0), Enum.Material.Neon, WHITE)
+local light = Instance.new(&quot;SpotLight&quot;)
+light.Face = Enum.NormalId.Bottom
+light.Angle = 120
+light.Range = 24
+light.Brightness = 2
+light.Parent = lamp
+
+local collision = folder(map, &quot;Collision&quot;)
+local clip = folder(collision, &quot;Clip&quot;)
+part(clip, &quot;FenceClip&quot;, Vector3.new(18.5, 7, 0.4), Vector3.new(-24, 3.5, 28), Enum.Material.SmoothPlastic, GREY).Transparency = 0.7
+
+local barriers = folder(collision, &quot;Barriers&quot;)
+for _, side in { -1, 1 } do
+    part(barriers, &quot;Edge&quot;, Vector3.new(YARD, 60, 1), Vector3.new(0, 30, side * YARD / 2), Enum.Material.SmoothPlastic, GREY).Transparency = 0.8
+    part(barriers, &quot;Edge&quot;, Vector3.new(1, 60, YARD), Vector3.new(side * YARD / 2, 30, 0), Enum.Material.SmoothPlastic, GREY).Transparency = 0.8
+end
+
+local spawns = folder(map, &quot;Spawns&quot;)
+local groups = {
+    FFA = folder(spawns, &quot;FFA&quot;),
+    SideA = folder(spawns, &quot;SideA&quot;),
+    SideB = folder(spawns, &quot;SideB&quot;),
+}
+
+local function spawnAt(group, x, z, lookX, lookZ)
+    local spot = Instance.new(&quot;SpawnLocation&quot;)
+    spot.Name = string.format(&quot;Spawn%02d&quot;, #groups[group]:GetChildren() + 1)
+    spot.Anchored = true
+    spot.Neutral = true
+    spot.Size = Vector3.new(3, 1, 3)
+    spot.CFrame = CFrame.lookAt(Vector3.new(x, 0.5, z), Vector3.new(lookX, 0.5, lookZ))
+    spot.Transparency = 0.5
+    spot.Parent = groups[group]
+end
+
+for index = 0, 15 do
+    local angle = index / 16 * math.pi * 2
+    spawnAt(&quot;FFA&quot;, math.cos(angle) * 50, math.sin(angle) * 50, 0, 0)
+end
+for index = 0, 7 do
+    local x = -28 + index * 8
+    spawnAt(&quot;SideA&quot;, x, -70, x, 0)
+    spawnAt(&quot;SideB&quot;, x, 70, x, 0)
+end
+
+local lighting = folder(map, &quot;Lighting&quot;)
+lighting:SetAttribute(&quot;ClockTime&quot;, 14.5)
+lighting:SetAttribute(&quot;Brightness&quot;, 2)
+lighting:SetAttribute(&quot;Ambient&quot;, Color3.fromRGB(70, 70, 72))
+lighting:SetAttribute(&quot;OutdoorAmbient&quot;, Color3.fromRGB(120, 122, 128))
+
+map.Parent = workspace
+print(`{map:GetFullName()}: {#map:GetDescendants()} instances`)
+</code></pre>
+<p>Você também pode baixar o mapa com que o plugin começa: <a href="/MapTemplate.rbxm">MapTemplate.rbxm</a>. Clique com o botão direito em Workspace, <strong>Insert from File</strong>.</p>
+<h2 id="sizes">Medidas</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Studs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jogador em pé</td>
+<td>5 de altura</td>
+</tr>
+<tr>
+<td>Jogador agachado</td>
+<td>4 de altura</td>
+</tr>
+<tr>
+<td>Vão de porta</td>
+<td>4 de largura, 8 de altura</td>
+</tr>
+<tr>
+<td>Passagem estreita</td>
+<td>pelo menos 3 de largura</td>
+</tr>
+<tr>
+<td>Teto</td>
+<td>de 11 a 12</td>
+</tr>
+<tr>
+<td>Janela para entrar escalando</td>
+<td>parapeito a 3, vão de pelo menos 3 de largura e 4 de altura</td>
+</tr>
+<tr>
+<td>Borda que se escala do chão</td>
+<td>até 6</td>
+</tr>
+<tr>
+<td>Borda que se alcança pulando</td>
+<td>até 9</td>
+</tr>
+<tr>
+<td>Queda que machuca</td>
+<td>a partir de 13</td>
+</tr>
+<tr>
+<td>Andar e correr</td>
+<td>11 e 17 studs por segundo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Um stud tem cerca de 33 cm. Construa perto do ponto 0, 0, 0. Tudo abaixo de Y = -500 é destruído.</p>
+<h2 id="spawns">Spawns</h2>
+<ul>
+<li>16 <code>SpawnLocation</code> em <code>Spawns/FFA</code>. Com menos funciona, mas em um servidor cheio as pessoas vão nascer perto umas das outras.</li>
+<li>8 em <code>Spawns/SideA</code> e 8 em <code>Spawns/SideB</code>. Preencha as duas ou nenhuma. Sem elas o jogo divide os spawns de FFA ao meio.</li>
+<li>O jogador olha para onde a frente do spawn aponta. Não vire para a parede.</li>
+<li>Deixe os spawns dentro de prédios ou atrás de cobertura, para ninguém morrer logo ao nascer.</li>
+</ul>
+<p>Com o plugin: <strong>Spawn</strong>, <strong>Team A spawn</strong> e <strong>Team B spawn</strong> colocam um onde você está olhando. À mão: um <code>SpawnLocation</code> de 3 × 1 × 3 deitado no chão. No jogo os spawns são invisíveis e dá para passar por eles.</p>
+<h2 id="doors">Portas e portões</h2>
+<p>Coloque a porta fechada, no vão, na pasta <code>Doors</code>. Pode ser uma peça ou um modelo com maçaneta e vidro. No modelo quem gira é a <code>PrimaryPart</code>, ou a maior peça se não houver, e o resto fica preso nela. Deixe uma folga de cerca de 0.1 stud de cada lado. A folha pode ter até 1.2 stud de espessura.</p>
+<p>Duas folhas lado a lado no mesmo vão viram sozinhas uma porta dupla.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HingeSide</code></td>
+<td><code>Left</code> ou <code>Right</code>. Se a porta ficou presa do lado errado, use o outro.</td>
+</tr>
+<tr>
+<td><code>DoorClass</code></td>
+<td><code>Wooden</code>, <code>Metal</code>, <code>Double</code> ou <code>Stall</code> (porta leve de cabine de banheiro). Muda o peso e o som.</td>
+</tr>
+<tr>
+<td><code>DoorLocked</code></td>
+<td><code>true</code> para uma porta que nunca abre</td>
+</tr>
+<tr>
+<td><code>DoorEdgeThickness</code></td>
+<td>Para uma folha grossa que abre pouco: a espessura real da borda, em studs</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-luau">local door = workspace.MyMap.Doors.FrontDoor
+door:SetAttribute(&quot;DoorClass&quot;, &quot;Metal&quot;)
+door:SetAttribute(&quot;HingeSide&quot;, &quot;Right&quot;)
+door:SetAttribute(&quot;DoorLocked&quot;, false)
+</code></pre>
+<p>Para uma dobradiça em lugar incomum, adicione à folha um <code>Attachment</code> chamado <code>Hinge</code>, com o eixo X para cima.</p>
+<p>Um portão de enrolar é uma única peça em <code>Doors</code> com a tag <code>Gate</code>. <code>GateTravel</code> é quantos studs ele abre e <code>GateSpeed</code> a velocidade. Abre com F, no próprio portão ou em uma peça com a tag <code>GateButton</code>:</p>
+<pre><code class="language-luau">local doors = workspace.MyMap.Doors
+
+local gate = Instance.new(&quot;Part&quot;)
+gate.Name = &quot;Shutter&quot;
+gate.Anchored = true
+gate.Size = Vector3.new(12, 10, 0.4)
+gate.Position = Vector3.new(40, 5, 0)
+gate.Material = Enum.Material.Metal
+gate:AddTag(&quot;Gate&quot;)
+gate:SetAttribute(&quot;GateTravel&quot;, 9)
+gate:SetAttribute(&quot;GateSpeed&quot;, 4)
+gate.Parent = doors
+
+local button = Instance.new(&quot;Part&quot;)
+button.Name = &quot;ShutterButton&quot;
+button.Anchored = true
+button.Size = Vector3.new(0.6, 0.8, 0.3)
+button.Position = Vector3.new(47, 4, 0)
+button:AddTag(&quot;GateButton&quot;)
+button.Parent = doors
+
+local link = Instance.new(&quot;ObjectValue&quot;)
+link.Name = &quot;Gate&quot;
+link.Value = gate
+link.Parent = button
+</code></pre>
+<h2 id="glass">Vidro</h2>
+<p>Coloque os vidros em <code>Glass</code>. Eles quebram com balas e com pessoas que correm ou pulam através deles.</p>
+<ul>
+<li>Só um <code>Part</code> de bloco comum, sem meshes e sem unions.</li>
+<li>Até 0.5 stud de espessura. Com <code>GlassBrittleness</code>, até 2.</li>
+<li>Um vidro para cada vão, encostado na moldura.</li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Valores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GlassBrittleness</code></td>
+<td>De 0 a 1. Com 0 as balas deixam furos e rachaduras, como em um para-brisa. Com 1 o vidro estilhaça na hora.</td>
+</tr>
+<tr>
+<td><code>GlassNoBodyBreak</code></td>
+<td><code>true</code>: balas quebram, pessoas não</td>
+</tr>
+</tbody>
+</table></div>
+<p>O vidro de uma porta fica no modelo da porta, com o material <code>Glass</code>. As balas passam por ele.</p>
+<h2 id="bullets">Balas</h2>
+<p>Normalmente não precisa fazer nada: a bala atravessa ou não a peça dependendo do material e da espessura.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Um fuzil atravessa</th>
+<th>Uma pistola atravessa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Madeira, concreto, tijolo, gesso, plástico</td>
+<td>cerca de 1 stud</td>
+<td>cerca de 0.5</td>
+</tr>
+<tr>
+<td>Metal</td>
+<td>cerca de 0.5</td>
+<td>cerca de 0.2</td>
+</tr>
+<tr>
+<td>Tecido, couro, borracha</td>
+<td>cerca de 0.8</td>
+<td>cerca de 0.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mude só onde isso estiver errado:</p>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Botão</th>
+<th>À mão</th>
+<th>Para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hollow</td>
+<td>atributo <code>PierceDepth</code> = 0.5</td>
+<td>Caixas, armários, geladeiras. O número é quanto material a bala encontra, qualquer que seja o tamanho.</td>
+</tr>
+<tr>
+<td>Never go through</td>
+<td>tag <code>BulletStop</code></td>
+<td>Cobertura segura</td>
+</tr>
+<tr>
+<td>Fly through</td>
+<td>tag <code>BulletPassthrough</code></td>
+<td>Cercas, corrimãos, arbustos</td>
+</tr>
+<tr>
+<td>By material</td>
+<td>tirar tudo isso</td>
+<td>Voltar ao normal</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em uma pasta ou modelo vale para tudo que está dentro. Uma peça com ajuste próprio fica com o dela. Peças direto em <code>Collision</code> param qualquer bala. Com a tag <code>BulletPierce</code> o material decide ali também.</p>
+<pre><code class="language-luau">local map = workspace.MyMap
+
+map.Props.Crate:SetAttribute(&quot;PierceDepth&quot;, 0.5)
+map.World.House:AddTag(&quot;BulletStop&quot;)
+map.Props.Fence:AddTag(&quot;BulletPassthrough&quot;)
+</code></pre>
+<h2 id="walls">Paredes invisíveis</h2>
+<p>Tudo em <code>Collision</code> é invisível no jogo. Enquanto constrói, pinte e deixe meio transparente.</p>
+<ul>
+<li><code>Collision/Clip</code>: só para os jogadores, as balas passam. Para cercas, pilhas de entulho e escadas ruins de andar.</li>
+<li><code>Collision/Barriers</code>: a borda do mapa. Também só para jogadores. Faça alta, os jogadores escalam.</li>
+<li>Direto em <code>Collision</code>: para jogadores e balas. Uma forma simples dentro de um mesh complicado.</li>
+</ul>
+<p>Feche todos os lados do mapa. Confira os telhados: se dá para subir, alguém vai subir.</p>
+<h2 id="lights">Lâmpadas</h2>
+<p>Coloque um <code>SpotLight</code>, <code>SurfaceLight</code> ou <code>PointLight</code> dentro de uma peça. Luz com sombra é o que mais pesa em um mapa:</p>
+<ul>
+<li>Ligue <code>Shadows</code> só nas lâmpadas importantes, e só em <code>SpotLight</code> e <code>SurfaceLight</code> com <code>Angle</code> de até 120.</li>
+<li>Deixe <code>Range</code> o menor possível.</li>
+</ul>
+<p>Para a lâmpada quebrar com um tiro, dê a tag <code>Lamp</code> à peça com a luz, a tag <code>LampGlass</code> ao tubo que brilha e o mesmo número em <code>LampId</code> às duas. Pode ser a mesma peça. <code>LampFlicker</code> faz piscar: <code>faulty</code> de vez em quando, <code>dying</code> quase apagada.</p>
+<pre><code class="language-luau">local lamp = workspace.MyMap.Lights.Lamp
+lamp:AddTag(&quot;Lamp&quot;)
+lamp:AddTag(&quot;LampGlass&quot;)
+lamp:SetAttribute(&quot;LampId&quot;, 1)
+lamp:SetAttribute(&quot;LampFlicker&quot;, &quot;faulty&quot;)
+</code></pre>
+<h2 id="lighting">Hora do dia e céu</h2>
+<p>A pasta <code>Lighting</code> guarda atributos com os nomes das propriedades do serviço Lighting. O que faltar fica como no jogo. O serviço Lighting do seu lugar não muda nada no jogo.</p>
+<p><code>Ambient</code>, <code>Brightness</code>, <code>ClockTime</code>, <code>ColorShift_Bottom</code>, <code>ColorShift_Top</code>, <code>EnvironmentDiffuseScale</code>, <code>EnvironmentSpecularScale</code>, <code>ExposureCompensation</code>, <code>FogColor</code>, <code>FogEnd</code>, <code>FogStart</code>, <code>GeographicLatitude</code>, <code>GlobalShadows</code>, <code>OutdoorAmbient</code>, <code>ShadowSoftness</code></p>
+<p>Coloque <code>Sky</code>, <code>Atmosphere</code>, <code>BloomEffect</code>, <code>ColorCorrectionEffect</code>, <code>ColorGradingEffect</code> e <code>SunRaysEffect</code> na mesma pasta. As nuvens são um <code>Configuration</code> chamado <code>Clouds</code> com os atributos <code>Color</code>, <code>Cover</code>, <code>Density</code>, <code>Enabled</code>.</p>
+<pre><code class="language-luau">local lighting = workspace.MyMap.Lighting
+lighting:SetAttribute(&quot;ClockTime&quot;, 18.2)
+lighting:SetAttribute(&quot;Brightness&quot;, 1.5)
+lighting:SetAttribute(&quot;Ambient&quot;, Color3.fromRGB(50, 52, 60))
+lighting:SetAttribute(&quot;OutdoorAmbient&quot;, Color3.fromRGB(90, 95, 110))
+
+local air = Instance.new(&quot;Atmosphere&quot;)
+air.Density = 0.35
+air.Haze = 1.5
+air.Parent = lighting
+
+local clouds = Instance.new(&quot;Configuration&quot;)
+clouds.Name = &quot;Clouds&quot;
+clouds:SetAttribute(&quot;Cover&quot;, 0.7)
+clouds:SetAttribute(&quot;Density&quot;, 0.6)
+clouds.Parent = lighting
+</code></pre>
+<p>Para ver o resultado no Studio, copie os mesmos valores para o serviço Lighting.</p>
+<h2 id="terrain">Terreno</h2>
+<p>O terreno não precisa de pasta. O plugin pega o terreno do lugar onde o mapa está, com água e cores. Se ele for de outra coisa, coloque na pasta do mapa o atributo <code>LeaveTerrain</code> = <code>true</code>, ou clique nessa linha nos resultados. As balas não atravessam o terreno. Pedaços muito longe do resto podem ficar de fora, a verificação avisa.</p>
+<h2 id="meshes">Meshes, unions e texturas</h2>
+<ul>
+<li><strong>Meshes</strong> precisam estar enviados ao Roblox e ser <strong>Open Use</strong>, senão o jogo não consegue carregar. Isso se configura na página do mesh no Creator Hub.</li>
+<li><strong>Unions</strong> funcionam. O jogo monta de novo a partir das peças, então não estique um union pronto: separe, estique as peças e junte outra vez. Unions feitos de meshes não funcionam.</li>
+<li><strong>Texturas</strong> funcionam: <code>Decal</code>, <code>Texture</code> e <code>SurfaceAppearance</code>. As imagens precisam estar enviadas ao Roblox.</li>
+<li>O seu próprio <code>MaterialVariant</code> fica no seu lugar. Use <code>Texture</code> ou <code>SurfaceAppearance</code>.</li>
+<li>Em meshes pequenos e simples coloque <code>CollisionFidelity</code> em <code>Box</code> ou <code>Hull</code>.</li>
+</ul>
+<h2 id="signs">Placas</h2>
+<p>Uma placa é um <code>SurfaceGui</code> em uma peça, com um <code>TextLabel</code> ou <code>ImageLabel</code> dentro. <code>BillboardGui</code> também funciona. Até 300 letras por texto. O Roblox filtra todos os textos, e o que não passa fica vazio. Botões e campos de texto não funcionam.</p>
+<p>Depois de um mapa com placas, a mesma pessoa só pode carregar o próximo mapa novo um minuto depois. É uma regra do Roblox.</p>
+<h2 id="sounds">Sons e efeitos</h2>
+<ul>
+<li>Um <code>Sound</code> dentro de uma peça é ouvido perto dela, <code>RollOffMaxDistance</code> define até onde. Direto na pasta <code>Sounds</code> ele é ouvido em todo lugar.</li>
+<li>Para um som contínuo ligue <code>Looped</code> e <code>Playing</code>. <code>Volume</code> vai até 1.</li>
+<li>Use sons da Creator Store que todos podem usar. Os outros ficam mudos.</li>
+<li><code>ParticleEmitter</code>, <code>Beam</code>, <code>Fire</code> e <code>Smoke</code> funcionam.</li>
+</ul>
+<h2 id="seats">Lugares para sentar</h2>
+<p>Um <code>Seat</code> ancorado, com <code>CanTouch</code> desligado e a tag <code>SitSpot</code>. O jogador olha para onde a frente aponta. O assento pode ser invisível e ficar dentro de uma cadeira.</p>
+<pre><code class="language-luau">local seat = Instance.new(&quot;Seat&quot;)
+seat.Name = &quot;Chair&quot;
+seat.Anchored = true
+seat.CanTouch = false
+seat.Size = Vector3.new(2, 0.4, 2)
+seat.Position = Vector3.new(-6, 1.6, 4)
+seat.Transparency = 1
+seat:AddTag(&quot;SitSpot&quot;)
+seat.Parent = workspace.MyMap.Props
+</code></pre>
+<h2 id="allowed">O que o jogo aceita</h2>
+<p>O que não está nesta lista não aparece no jogo. A verificação avisa.</p>
+<p><strong>Classes:</strong> <code>Folder</code>, <code>Configuration</code>, <code>Model</code>, <code>Part</code>, <code>WedgePart</code>, <code>CornerWedgePart</code>, <code>TrussPart</code>, <code>MeshPart</code>, <code>UnionOperation</code>, <code>IntersectOperation</code>, <code>SpawnLocation</code>, <code>Seat</code>, <code>SpecialMesh</code>, <code>BlockMesh</code>, <code>CylinderMesh</code>, <code>SurfaceGui</code>, <code>BillboardGui</code>, <code>Frame</code>, <code>TextLabel</code>, <code>ImageLabel</code>, <code>UIAspectRatioConstraint</code>, <code>UICorner</code>, <code>UIGradient</code>, <code>UIGridLayout</code>, <code>UIListLayout</code>, <code>UIPadding</code>, <code>UIScale</code>, <code>UIStroke</code>, <code>UITextSizeConstraint</code>, <code>Decal</code>, <code>Texture</code>, <code>SurfaceAppearance</code>, <code>PointLight</code>, <code>SpotLight</code>, <code>SurfaceLight</code>, <code>Attachment</code>, <code>WeldConstraint</code>, <code>Weld</code>, <code>ObjectValue</code>, <code>ParticleEmitter</code>, <code>Beam</code>, <code>Fire</code>, <code>Smoke</code>, <code>Sound</code>, <code>Sky</code>, <code>Atmosphere</code>, <code>BloomEffect</code>, <code>ColorCorrectionEffect</code>, <code>ColorGradingEffect</code>, <code>SunRaysEffect</code></p>
+<p><strong>Tags:</strong> <code>BulletStop</code>, <code>BulletPierce</code>, <code>BulletPassthrough</code>, <code>Gate</code>, <code>GateButton</code>, <code>Lamp</code>, <code>LampGlass</code>, <code>SitSpot</code>. O próprio jogo coloca <code>Door</code>, <code>BreakableGlass</code> e <code>ThinGlass</code>.</p>
+<p><strong>Atributos:</strong> <code>Format</code>, <code>PierceDepth</code>, <code>HingeSide</code>, <code>DoorClass</code>, <code>DoorLocked</code>, <code>DoorEdgeThickness</code>, <code>GateTravel</code>, <code>GateSpeed</code>, <code>GlassBrittleness</code>, <code>GlassNoBodyBreak</code>, <code>LampId</code>, <code>LampFlicker</code>. Escreva os nomes exatamente assim.</p>
+<p>Scripts, personagens com <code>Humanoid</code>, ferramentas, <code>ScreenGui</code>, constraints e veículos não funcionam.</p>
+<p>Ancore tudo. Uma peça que não está ancorada nem soldada a outra ancorada cai quando a rodada começa.</p>
+<h2 id="limits">Limites</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>O quê</th>
+<th>Limite</th>
+<th>Celulares sofrem a partir de</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivo</td>
+<td>10 MB</td>
+<td></td>
+</tr>
+<tr>
+<td>Peças</td>
+<td>60.000</td>
+<td>15.000</td>
+</tr>
+<tr>
+<td>Luzes</td>
+<td>1500</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Luzes com sombra</td>
+<td>200</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Partículas</td>
+<td>300</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Imagens e texturas</td>
+<td>15.000</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>Sons</td>
+<td>150</td>
+<td></td>
+</tr>
+<tr>
+<td>Textos</td>
+<td>400</td>
+<td></td>
+</tr>
+<tr>
+<td>Unions diferentes</td>
+<td>3000</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Muita gente joga no celular. O que mais ajuda é ter menos peças, menos sombras e repetir os mesmos meshes.</p>
+<h2 id="check">Verificar sem o plugin</h2>
+<p>Encontra os mesmos erros que o plugin e também spawns que flutuam ou estão dentro de uma parede. Na primeira linha coloque o nome do seu mapa.</p>
+<pre><code class="language-luau">local map = workspace:FindFirstChild(&quot;MyMap&quot;) or game.ServerStorage:FindFirstChild(&quot;MyMap&quot;)
+assert(map, &quot;put the name of your map folder into the first line&quot;)
+
+local FOLDERS = { &quot;Spawns&quot;, &quot;World&quot;, &quot;Props&quot;, &quot;Doors&quot;, &quot;Glass&quot;, &quot;Lights&quot;, &quot;Sounds&quot;, &quot;Collision&quot;, &quot;Lighting&quot; }
+local CLASSES = string.split(&quot;Folder Configuration Model Part WedgePart CornerWedgePart TrussPart MeshPart UnionOperation IntersectOperation SpawnLocation Seat SpecialMesh BlockMesh CylinderMesh SurfaceGui BillboardGui Frame TextLabel ImageLabel UIAspectRatioConstraint UICorner UIGradient UIGridLayout UIListLayout UIPadding UIScale UIStroke UITextSizeConstraint Decal Texture SurfaceAppearance PointLight SpotLight SurfaceLight Attachment WeldConstraint Weld ObjectValue ParticleEmitter Beam Fire Smoke Sound Sky Atmosphere BloomEffect ColorCorrectionEffect ColorGradingEffect SunRaysEffect&quot;, &quot; &quot;)
+local TAGS = string.split(&quot;BulletStop BulletPierce BulletPassthrough BreakableGlass ThinGlass Door Gate GateButton Lamp LampGlass SitSpot&quot;, &quot; &quot;)
+local LIMITS = {
+    BasePart = 60000,
+    Light = 1500,
+    ParticleEmitter = 300,
+    Sound = 150,
+    Decal = 15000,
+    TextLabel = 400,
+}
+
+local errors, warnings = {}, {}
+local function bad(text) table.insert(errors, text) end
+local function odd(text) table.insert(warnings, text) end
+
+local function sizes(part)
+    local list = { part.Size.X, part.Size.Y, part.Size.Z }
+    table.sort(list)
+    return list[1], list[2], list[3]
+end
+
+if not map:IsA(&quot;Folder&quot;) then bad(&quot;the map has to be a Folder&quot;) end
+if map:GetAttribute(&quot;Format&quot;) ~= 1 then bad(&quot;the map folder needs the attribute Format = 1&quot;) end
+
+local seen = {}
+for _, child in map:GetChildren() do
+    if not table.find(FOLDERS, child.Name) then bad(`{child.Name}: not a folder of the format, move it into World or Props`) end
+    if not child:IsA(&quot;Folder&quot;) then bad(`{child.Name} is a {child.ClassName}, not a Folder`) end
+    if seen[child.Name] then bad(`two folders are called {child.Name}`) end
+    seen[child.Name] = true
+end
+if not seen.World and workspace.Terrain:CountCells() == 0 then bad(&quot;there is no World folder&quot;) end
+
+local counts = {
+    FFA = 0,
+    SideA = 0,
+    SideB = 0,
+}
+local ignored = RaycastParams.new()
+ignored.FilterType = Enum.RaycastFilterType.Exclude
+ignored.FilterDescendantsInstances = { map:FindFirstChild(&quot;Spawns&quot;), map:FindFirstChild(&quot;Collision&quot;) }
+
+local room = OverlapParams.new()
+room.FilterType = Enum.RaycastFilterType.Exclude
+room.FilterDescendantsInstances = ignored.FilterDescendantsInstances
+
+for _, group in if seen.Spawns then map.Spawns:GetChildren() else {} do
+    if counts[group.Name] == nil then
+        bad(`Spawns.{group.Name}: only FFA, SideA and SideB belong here`)
+        continue
+    end
+
+    for _, spot in group:GetChildren() do
+        if not spot:IsA(&quot;SpawnLocation&quot;) then
+            bad(`{spot:GetFullName()} is not a SpawnLocation`)
+            continue
+        end
+
+        counts[group.Name] += 1
+        if not map:IsDescendantOf(workspace) then continue end
+
+        local floor = workspace:Raycast(spot.Position + Vector3.yAxis, Vector3.yAxis * -8, ignored)
+        if not floor then odd(`{spot:GetFullName()} has no floor under it`) end
+        if #workspace:GetPartBoundsInBox(spot.CFrame * CFrame.new(0, 3.2, 0), Vector3.new(2, 4.5, 2), room) &gt; 0 then odd(`{spot:GetFullName()} stands inside something`) end
+    end
+end
+if counts.FFA == 0 then bad(&quot;Spawns.FFA has no SpawnLocation&quot;) end
+if (counts.SideA == 0) ~= (counts.SideB == 0) then bad(&quot;SideA and SideB: fill both or neither&quot;) end
+if counts.FFA &lt; 16 then odd(`{counts.FFA} spawns in FFA, a full server wants 16`) end
+if counts.SideA &gt; 0 and math.min(counts.SideA, counts.SideB) &lt; 8 then odd(&quot;a full server wants 8 spawns in SideA and 8 in SideB&quot;) end
+
+for _, pane in if seen.Glass then map.Glass:GetDescendants() else {} do
+    if not pane:IsA(&quot;BasePart&quot;) then continue end
+
+    local thin, middle, wide = sizes(pane)
+    local most = if pane:GetAttribute(&quot;GlassBrittleness&quot;) then 2 else 0.5
+    if pane.ClassName ~= &quot;Part&quot; or pane.Shape ~= Enum.PartType.Block then bad(`{pane:GetFullName()}: only block Parts break`) end
+    if thin &gt; most then bad(`{pane:GetFullName()} is thicker than {most} studs`) end
+    if middle &lt; 0.2 or middle * wide &lt; 0.5 then bad(`{pane:GetFullName()} is too small to break`) end
+end
+
+local function leafOf(item)
+    if item:IsA(&quot;BasePart&quot;) then return item end
+    if item.PrimaryPart then return item.PrimaryPart end
+
+    local best, area = nil, 0
+    for _, part in item:GetDescendants() do
+        if not part:IsA(&quot;BasePart&quot;) then continue end
+
+        local _, middle, wide = sizes(part)
+        if middle * wide &gt; area then best, area = part, middle * wide end
+    end
+    return best
+end
+
+local function checkDoors(parent)
+    for _, item in parent:GetChildren() do
+        if item:IsA(&quot;Folder&quot;) then checkDoors(item) end
+        if not item:IsA(&quot;Model&quot;) and not item:IsA(&quot;BasePart&quot;) then continue end
+
+        local leaf = leafOf(item)
+        if leaf and (leaf:HasTag(&quot;Gate&quot;) or leaf:HasTag(&quot;GateButton&quot;)) then continue end
+
+        local thin, middle = 9, 0
+        if leaf then thin, middle = sizes(leaf) end
+        if thin &gt; 1.2 or middle &lt; 2 then bad(`{item:GetFullName()} is not shaped like a door leaf`) end
+    end
+end
+if seen.Doors then checkDoors(map.Doors) end
+
+local held, totals, lost = {}, {}, {}
+for _, joint in map:GetDescendants() do
+    if not joint:IsA(&quot;JointInstance&quot;) and not joint:IsA(&quot;WeldConstraint&quot;) then continue end
+    if joint.Part0 then held[joint.Part0] = true end
+    if joint.Part1 then held[joint.Part1] = true end
+end
+
+for _, item in map:GetDescendants() do
+    if not table.find(CLASSES, item.ClassName) then lost[item.ClassName] = (lost[item.ClassName] or 0) + 1 end
+    if item:IsA(&quot;BasePart&quot;) and not item.Anchored and not held[item] then odd(`{item:GetFullName()} is not anchored and will fall`) end
+    for _, tag in item:GetTags() do
+        if not table.find(TAGS, tag) then odd(`{item:GetFullName()}: the tag {tag} means nothing in the game`) end
+    end
+    for class in LIMITS do
+        if item:IsA(class) then totals[class] = (totals[class] or 0) + 1 end
+    end
+end
+
+for class, count in lost do odd(`{count} {class} will be missing: the game does not take this class`) end
+for class, count in totals do
+    if count &gt; LIMITS[class] then bad(`{count} {class}, the limit is {LIMITS[class]}`) end
+end
+if (totals.BasePart or 0) &gt; 15000 then odd(`{totals.BasePart} parts, phones struggle above 15000`) end
+
+for index, text in errors do if index &lt;= 40 then print(`ERROR {text}`) end end
+for index, text in warnings do if index &lt;= 40 then print(`WARNING {text}`) end end
+print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spawns {counts.FFA} / {counts.SideA} / {counts.SideB}`)
+</code></pre>
+<p><code>ERROR</code> impede o envio. <code>WARNING</code> vale uma olhada.</p>
+<h2 id="play">Enviar e jogar</h2>
+<ol>
+<li>Abra a janela do plugin e clique em <strong>Upload</strong>. Na primeira vez o Studio pede permissão para se conectar a helmetcam.dev, aceite.</li>
+<li>Você recebe um código de seis letras e números. Ele também fica guardado no atributo <code>MapCode</code> da pasta do mapa.</li>
+<li>Crie um servidor privado no Helmetcam e entre nele.</li>
+<li>Aperte <strong>F2</strong>, abra <strong>Match</strong> e digite o código. Ou digite <code>load CÓDIGO</code> na aba <strong>Console</strong>. Acrescente <code>ffa</code>, <code>tdm</code> ou <code>gungame</code> para escolher o modo: <code>load 7KQ2MX tdm</code>.</li>
+</ol>
+<p>O dono do servidor privado e os administradores dele podem carregar mapas. Por enquanto os mapas dos jogadores só funcionam em servidores privados.</p>
+<p>Para atualizar um mapa, envie de novo. O código continua o mesmo. <strong>Upload as a new map</strong> dá um código novo. Só dá para atualizar do mesmo computador e da mesma conta do Roblox.</p>
+<h2 id="trouble">Se algo der errado</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>O que você vê</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O plugin não vê o mapa</td>
+<td>O mapa precisa ser um <code>Folder</code> direto em <code>Workspace</code> ou <code>ServerStorage</code> com o atributo <code>Format</code> = 1, um número</td>
+</tr>
+<tr>
+<td>Não há botão <strong>Maps</strong></td>
+<td>O arquivo não está na pasta de plugins ou o Studio não foi reiniciado</td>
+</tr>
+<tr>
+<td>"helmetcam.dev cannot be reached"</td>
+<td>Aceite a conexão quando o Studio perguntar. Se já aceitou, tente de novo em um minuto.</td>
+</tr>
+<tr>
+<td>Falta um mesh no jogo</td>
+<td>Ele não é Open Use</td>
+</tr>
+<tr>
+<td>Uma porta não abre</td>
+<td>Ela encosta na moldura ou no chão, ou não está em <code>Doors</code></td>
+</tr>
+<tr>
+<td>A porta ficou presa do lado errado</td>
+<td>Troque <code>HingeSide</code></td>
+</tr>
+<tr>
+<td>A janela não quebra</td>
+<td>Ela não está em <code>Glass</code> ou é um mesh</td>
+</tr>
+<tr>
+<td>As balas atravessam a cobertura</td>
+<td>Tag <code>BulletStop</code></td>
+</tr>
+<tr>
+<td>As balas param em uma cerca</td>
+<td>Tag <code>BulletPassthrough</code></td>
+</tr>
+<tr>
+<td>Peças caem no começo</td>
+<td>Ancore as peças</td>
+</tr>
+<tr>
+<td>Está escuro ou claro demais</td>
+<td>Mude os atributos da pasta <code>Lighting</code>, não o serviço Lighting</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+</div>
+</body>
+</html>

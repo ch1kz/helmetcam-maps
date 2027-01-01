@@ -182,33 +182,51 @@ th {
 }
 
 .menu-button:focus-visible,
-.more:focus-visible {
+.tools button:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 4px;
 }
 
-.more {
-	border: 0;
-	cursor: pointer;
+.tools {
 	position: fixed;
 	right: 32px;
 	bottom: 36px;
+	display: grid;
+	gap: 4px;
+}
+
+.tools[hidden] {
+	display: none;
+}
+
+.tools button {
 	width: 56px;
 	height: 56px;
 	padding: 0;
+	border: 0;
 	background: none;
+	color: #fff;
 	font-size: 46px;
 	line-height: 1;
+	filter: drop-shadow(0 0 5px #000) drop-shadow(0 0 2px #000);
+	cursor: pointer;
 	transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.more:hover {
-	background: none;
+.tools button:hover {
 	transform: scale(1.15);
 }
 
-.more:active {
+.tools button:active {
 	transform: scale(0.9);
+}
+
+.reset svg {
+	display: block;
+	width: 34px;
+	margin: auto;
+	fill: currentColor;
+	transform: rotate(-45deg);
 }
 
 @media (max-width: 1240px) {
@@ -217,7 +235,7 @@ th {
 		font-size: 25px;
 	}
 
-	.more {
+	.tools {
 		bottom: 130px;
 	}
 }
@@ -245,9 +263,8 @@ th {
 		font-size: clamp(15px, 4.9vw, 22px);
 	}
 
-	.more {
-		right: 12px;
-		bottom: 128px;
+	.tools {
+		inset: 56px 8px auto auto;
 	}
 }
 
@@ -268,8 +285,8 @@ th {
 		font-size: 18px;
 	}
 
-	.more {
-		bottom: 60px;
+	.tools {
+		inset: auto 20px 60px auto;
 	}
 }
 

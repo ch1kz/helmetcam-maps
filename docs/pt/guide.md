@@ -275,7 +275,7 @@ O jogo não usa `BlurEffect` nem `DepthOfFieldEffect`.
 | Terreno (Terrain) | O plugin adiciona ao mapa o terreno do lugar. Para não incluir o terreno, defina o atributo `LeaveTerrain` = `true` na pasta do mapa. As balas não atravessam o terreno. |
 | Malha | A malha deve estar no Roblox e deve ser **Open Use**. Esta opção está na página da malha no Creator Hub. |
 | União | Não altere o tamanho de uma união pronta. Separe-a, altere as peças e crie a união novamente. Uniões de malhas não são permitidas. |
-| Imagem | A imagem deve estar no Roblox. Use `Decal`, `Texture` ou `SurfaceAppearance`. O jogo não carrega um `MaterialVariant` próprio. |
+| Imagem | A imagem deve estar no Roblox. Use `Decal`, `Texture` ou `SurfaceAppearance`. De um `SurfaceAppearance`, o jogo mostra somente o `ColorMap`. O jogo não carrega um `MaterialVariant` próprio. |
 | Placa | Use um `SurfaceGui` ou um `BillboardGui` com um `TextLabel` ou um `ImageLabel`. O comprimento máximo de um texto é de 300 caracteres. O Roblox filtra cada texto. |
 | Som | Um som em uma peça vem dessa peça. Um som diretamente em `Sounds` é ouvido no mapa inteiro. Todos os usuários devem ter permissão para usar o som. |
 | Assento | Use um `Seat` ancorado com a tag `SitSpot`. Defina `CanTouch` como `false`. A face frontal define a direção para a qual o jogador olha. |

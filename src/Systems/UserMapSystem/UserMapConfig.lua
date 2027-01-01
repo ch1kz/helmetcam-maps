@@ -25,6 +25,10 @@ Config.signDelay = 60
 Config.textThreads = 4
 Config.textsShown = 20
 
+-- Seconds between two loads of one player: the whole server shares one limit of HTTP requests a minute.
+Config.askDelay = 2
+Config.stepDelay = 0.15
+
 -- Players' maps a server holds at once, the one being played included.
 Config.kept = 3
 

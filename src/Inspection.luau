@@ -89,6 +89,17 @@ local function leftOutOf(map: Folder, report, add: (string, string, { Instance }
 	if #report.badAssets > 0 then add("warning", `{#report.badAssets} files are on this computer and not on Roblox. Upload them to Roblox. Example: {report.badAssets[1]}`) end
 end
 
+local function surfacesOf(map: Folder, add: (string, string, { Instance }?) -> ())
+	local detailed = {}
+
+	for _, surface in map:GetDescendants() do
+		if not surface:IsA("SurfaceAppearance") then continue end
+		if surface.NormalMap ~= "" or surface.RoughnessMap ~= "" or surface.MetalnessMap ~= "" or surface.Color ~= Color3.new(1, 1, 1) then table.insert(detailed, surface) end
+	end
+
+	if #detailed > 0 then add("warning", `{MapReview.count(#detailed, "SurfaceAppearance")} will show only the ColorMap, without the Color property and the other maps. Roblox does not let the game load them yet.`, detailed) end
+end
+
 local function unionsOf(report, add: (string, string, { Instance }?) -> ())
 	local lost, long = report.lostUnions, report.longTexts
 	if #lost > 0 then add("warning", `{MapReview.count(#lost, "union")} will not be in the game: Studio cannot separate them into parts. Export them and import them as meshes.`, lost) end
@@ -171,6 +182,7 @@ function Inspection.run(map: Folder): Result
 
 	if packed then
 		leftOutOf(map, report, add)
+		surfacesOf(map, add)
 		unionsOf(report, add)
 
 		if report.terrain.missed then add("warning", "Some terrain will not be in the game: it is too far from the parts of the map.") end

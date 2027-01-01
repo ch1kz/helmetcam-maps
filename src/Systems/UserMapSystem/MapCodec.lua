@@ -22,7 +22,10 @@ local ALGORITHM = Enum.CompressionAlgorithm.Zstd
 local LEVEL = 15
 local HEADER = 5
 local STRING_LIMIT = 1200
-local FETCH_THREADS = 16
+local FETCH_THREADS = 64
+
+-- An opaque mesh fills the holes of its texture with black, a hardly transparent one leaves them open.
+local CUT_OUT = 0.02
 
 export type Report = {
 	instances: number,
@@ -41,6 +44,8 @@ export type Report = {
 
 -- What a map is made of besides its folder. A place gives its terrain, a plugin takes unions apart: without either the
 -- map is packed without them.
+export type OnStep = (stage: string, done: number, total: number) -> ()
+
 export type Sources = {
 	terrain: Terrain?,
 	separate: MapSolids.Separate?,
@@ -451,10 +456,15 @@ local function meshKey(id: string, collision: any, detail: any): string
 end
 
 -- A fetch waits for the network, so a few run at once; every further copy of a mesh or a surface is a clone.
-local function runAll(jobs: { () -> () }, pause: () -> ())
+local function runAll(jobs: { () -> () }, pause: () -> (), stage: string, onStep: OnStep)
+	local done = 0
+
 	runWorkers(#jobs, FETCH_THREADS, function(index)
 		pause()
 		jobs[index]()
+
+		done += 1
+		onStep(stage, done, #jobs)
 	end)
 end
 
@@ -472,7 +482,7 @@ local function meshOptions(entry, index: number): (string, any, any)
 	return columnValue(entry, "MeshId", index) or "", columnValue(entry, "CollisionFidelity", index) or Enum.CollisionFidelity.Default, columnValue(entry, "RenderFidelity", index) or Enum.RenderFidelity.Automatic
 end
 
-local function fetchMeshes(entry, report: Report, pause: () -> ()): { [string]: MeshPart }
+local function fetchMeshes(entry, report: Report, pause: () -> (), onStep: OnStep): { [string]: MeshPart }
 	local meshes = {}
 	local jobs = {}
 
@@ -498,7 +508,7 @@ local function fetchMeshes(entry, report: Report, pause: () -> ()): { [string]: 
 		end)
 	end
 
-	runAll(jobs, pause)
+	runAll(jobs, pause, "models", onStep)
 
 	return meshes
 end
@@ -512,7 +522,9 @@ local function surfaceKey(entry, index: number): string
 	return table.concat(ids, "|")
 end
 
-local function fetchSurfaces(entry, pause: () -> ()): { [string]: SurfaceAppearance }
+-- Asset ids are still a Studio beta here (DevForum 4977713, November 2026) and a running game may not write the maps
+-- itself. Until the engine takes them, every surface fails and is painted from its color map instead.
+local function fetchSurfaces(entry, pause: () -> (), onStep: OnStep): { [string]: SurfaceAppearance }
 	local surfaces = {}
 	local jobs = {}
 
@@ -531,7 +543,7 @@ local function fetchSurfaces(entry, pause: () -> ()): { [string]: SurfaceAppeara
 		end)
 	end
 
-	runAll(jobs, pause)
+	runAll(jobs, pause, "textures", onStep)
 
 	return surfaces
 end
@@ -540,7 +552,7 @@ local function solidOptions(entry, index: number): (number, any, any)
 	return columnValue(entry, "Shape", index) or 0, columnValue(entry, "CollisionFidelity", index) or Enum.CollisionFidelity.Default, columnValue(entry, "RenderFidelity", index) or Enum.RenderFidelity.Automatic
 end
 
-local function buildSolids(entry, solids: { MapSolids.Solid }, pause: () -> ()): { [string]: PartOperation }
+local function buildSolids(entry, solids: { MapSolids.Solid }, pause: () -> (), onStep: OnStep): { [string]: PartOperation }
 	local built = {}
 	local jobs = {}
 
@@ -561,18 +573,18 @@ local function buildSolids(entry, solids: { MapSolids.Solid }, pause: () -> ()):
 		end)
 	end
 
-	runAll(jobs, pause)
+	runAll(jobs, pause, "models", onStep)
 
 	return built
 end
 
-local function build(classes, total: number, solids: { MapSolids.Solid }, report: Report, pause: () -> ()): ({ Instance }, { [Instance]: boolean })
-	local made, missing = table.create(total), {}
+local function build(classes, total: number, solids: { MapSolids.Solid }, report: Report, pause: () -> (), onStep: OnStep): ({ Instance }, { [Instance]: boolean }, { [Instance]: string })
+	local made, missing, painted = table.create(total), {}, {}
 
 	for _, entry in ipairs(classes) do
-		local meshes = if entry.name == "MeshPart" then fetchMeshes(entry, report, pause) else nil
-		local unions = if MapSchema.whole[entry.name] then buildSolids(entry, solids, pause) else nil
-		local surfaces = if entry.name == "SurfaceAppearance" then fetchSurfaces(entry, pause) else nil
+		local meshes = if entry.name == "MeshPart" then fetchMeshes(entry, report, pause, onStep) else nil
+		local unions = if MapSchema.whole[entry.name] then buildSolids(entry, solids, pause, onStep) else nil
+		local surfaces = if entry.name == "SurfaceAppearance" then fetchSurfaces(entry, pause, onStep) else nil
 
 		for index, id in ipairs(entry.ids) do
 			if meshes ~= nil then
@@ -590,6 +602,7 @@ local function build(classes, total: number, solids: { MapSolids.Solid }, report
 			elseif surfaces ~= nil then
 				local surface = surfaces[surfaceKey(entry, index)]
 				made[id] = if surface then surface:Clone() else Instance.new("SurfaceAppearance")
+				if not surface then painted[made[id]] = columnValue(entry, "ColorMap", index) or "" end
 			else
 				made[id] = Instance.new(entry.name)
 			end
@@ -598,7 +611,7 @@ local function build(classes, total: number, solids: { MapSolids.Solid }, report
 		end
 	end
 
-	return made, missing
+	return made, missing, painted
 end
 
 -- A Part stands in for what could not be made, it takes only what every part has.
@@ -620,6 +633,13 @@ local function dress(classes, made: { Instance }, missing: { [Instance]: boolean
 			for _, id in ipairs(entry.ids) do (made[id] :: any)[name] = value end
 		end
 	end
+end
+
+local function paint(mesh: MeshPart, surface: SurfaceAppearance, color: string)
+	if color == "" then return end
+
+	mesh.TextureID = color
+	if surface.AlphaMode == Enum.AlphaMode.Transparency then mesh.Transparency = math.max(mesh.Transparency, CUT_OUT) end
 end
 
 -- A box in place of a mesh would wall off whatever the mesh went around, so it is neither seen nor met.
@@ -719,8 +739,9 @@ local function readHeader(reader, context): ({ any }, { number }, { string })
 end
 
 -- Raises an error that says what is wrong with the file, so call it through pcall.
-function MapCodec.decode(file: buffer, pause: (() -> ())?): (Folder, Report)
+function MapCodec.decode(file: buffer, pause: (() -> ())?, onStep: OnStep?): (Folder, Report)
 	local rest = pause or function() end
+	local step = onStep or function() end
 	local report = newReport()
 	local reader = Reader.new(unpack(file))
 	local strings = readStrings(reader)
@@ -743,7 +764,7 @@ function MapCodec.decode(file: buffer, pause: (() -> ())?): (Folder, Report)
 
 	readColumns(reader, classes, context, rest)
 
-	local made, missing = build(classes, total, solids, report, rest)
+	local made, missing, painted = build(classes, total, solids, report, rest, step)
 	dress(classes, made, missing, rest)
 	hide(missing)
 
@@ -751,6 +772,7 @@ function MapCodec.decode(file: buffer, pause: (() -> ())?): (Folder, Report)
 
 	for id, instance in ipairs(made) do
 		instance.Name = names[id]
+		step("parts", id, total)
 		rest()
 		if id == 1 then continue end
 
@@ -759,7 +781,9 @@ function MapCodec.decode(file: buffer, pause: (() -> ())?): (Folder, Report)
 
 		-- The engine raises an error for a SurfaceAppearance on anything else, and a missing mesh is a Part by now.
 		local parent = made[parents[id]]
-		if not instance:IsA("SurfaceAppearance") or parent:IsA("MeshPart") then instance.Parent = parent end
+		if instance:IsA("SurfaceAppearance") and not parent:IsA("MeshPart") then continue end
+
+		if painted[instance] ~= nil then paint(parent, instance, painted[instance]) else instance.Parent = parent end
 	end
 
 	if not made[1]:IsA(MapSchema.root) then error("the map is not a folder", 0) end

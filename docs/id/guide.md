@@ -275,7 +275,7 @@ Game tidak menggunakan `BlurEffect` dan `DepthOfFieldEffect`.
 | Terrain | Plugin menambahkan terrain dari place ke map. Agar terrain tidak ikut, atur atribut `LeaveTerrain` = `true` pada folder map. Peluru tidak menembus terrain. |
 | Mesh | Mesh harus berada di Roblox dan harus **Open Use**. Atur ini di halaman mesh di Creator Hub. |
 | Union | Jangan mengubah ukuran union yang sudah jadi. Pisahkan union, ubah part-nya, lalu buat union lagi. Union dari mesh tidak diizinkan. |
-| Gambar | Gambar harus berada di Roblox. Gunakan `Decal`, `Texture`, atau `SurfaceAppearance`. Game tidak memuat `MaterialVariant` buatan sendiri. |
+| Gambar | Gambar harus berada di Roblox. Gunakan `Decal`, `Texture`, atau `SurfaceAppearance`. Dari `SurfaceAppearance`, game hanya menampilkan `ColorMap`. Game tidak memuat `MaterialVariant` buatan sendiri. |
 | Papan tanda | Gunakan `SurfaceGui` atau `BillboardGui` dengan `TextLabel` atau `ImageLabel`. Panjang maksimum teks adalah 300 karakter. Roblox memfilter setiap teks. |
 | Suara | Suara di dalam part berasal dari part tersebut. Suara yang berada langsung di `Sounds` terdengar di seluruh map. Semua pengguna harus memiliki izin untuk menggunakan suara tersebut. |
 | Tempat duduk | Gunakan `Seat` dengan `Anchored` aktif dan tag `SitSpot`. Atur `CanTouch` ke `false`. Sisi depan menentukan arah pandang pemain. |

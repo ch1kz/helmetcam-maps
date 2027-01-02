@@ -14,7 +14,26 @@ A interface do plugin está em inglês. Os nomes dos botões não estão traduzi
 6. Feche o Studio e abra-o novamente.
 7. Certifique-se de que a guia **Plugins** mostra o botão **Maps**.
 
-## Criar um mapa
+## Adicionar rapidamente um mapa pronto
+
+Use este procedimento se o mapa já estiver construído.
+
+1. Abra o lugar que contém o mapa. Se o mapa for um modelo, insira o modelo no `Workspace`.
+2. Clique em **Maps**. A janela do plugin é aberta.
+3. Clique em **Use this place**. O plugin move todas as peças e os modelos do `Workspace` para uma pasta de mapa, ancora as peças e copia a iluminação.
+4. Digite o nome do mapa no campo **MAP NAME**.
+5. Aponte o centro da visão para o chão e clique em **Spawn**. Adicione no mínimo um ponto de surgimento. A quantidade recomendada é 16.
+6. Clique em **Upload**. Se o Studio solicitar acesso a helmetcam.dev, conceda a permissão.
+7. Copie o código do mapa.
+8. Digite o código no seu [servidor privado](#play): **F2**, guia **Match**.
+
+- Se o mapa já tiver objetos `SpawnLocation`, o plugin os move para `Spawns/FFA`. Se houver 16 ou mais, pule a etapa 5.
+- Para adicionar somente uma parte do lugar, selecione os objetos e clique em **Use the selection**.
+- Para cancelar a etapa 3, pressione **Ctrl+Z**.
+- Os scripts do mapa não funcionam no jogo. Para que uma porta abra, selecione somente essa porta e clique em **A door**.
+- As malhas devem ser [Open Use](#objects).
+
+## Criar um mapa novo
 
 1. Abra um lugar no Studio.
 2. Clique em **Maps**. A janela do plugin é aberta.
@@ -483,6 +502,8 @@ print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spa
 This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
 
 ## Procedure
+
+If the user has a finished map, do not build a new one. Tell the user to do the procedure "Add a finished map quickly" in the plugin window.
 
 1. Ask the user for the name and the theme of the map.
 2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.

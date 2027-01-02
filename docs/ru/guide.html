@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" type="text/markdown" href="/ru/guide.md">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=62aeacf4">
-<script src="/site.js?v=62aeacf4"></script>
+<link rel="stylesheet" href="/style.css?v=9a840e2e">
+<script src="/site.js?v=9a840e2e"></script>
 </head>
 <body class="guide">
 <header>
@@ -25,7 +25,8 @@
 <details class="contents" open>
 <summary>Содержание</summary>
 <a href="#install">Установка плагина</a>
-<a href="#start">Создание карты</a>
+<a href="#quick">Быстрое добавление готовой карты</a>
+<a href="#start">Создание новой карты</a>
 <a href="#upload">Загрузка карты</a>
 <a href="#play">Запуск карты</a>
 <a href="#ai">Использование ИИ</a>
@@ -61,7 +62,26 @@
 <li>Закройте Studio и откройте её снова.</li>
 <li>Убедитесь, что на вкладке <strong>Plugins</strong> есть кнопка <strong>Maps</strong>.</li>
 </ol>
-<h2 id="start">Создание карты</h2>
+<h2 id="quick">Быстрое добавление готовой карты</h2>
+<p>Используйте этот способ, если карта уже построена.</p>
+<ol>
+<li>Откройте плейс с картой. Если карта сохранена как модель, вставьте модель в <code>Workspace</code>.</li>
+<li>Нажмите <strong>Maps</strong>. Откроется окно плагина.</li>
+<li>Нажмите <strong>Use this place</strong>. Плагин переместит все детали и модели из <code>Workspace</code> в папку карты, закрепит детали и скопирует освещение.</li>
+<li>Введите название карты в поле <strong>MAP NAME</strong>.</li>
+<li>Наведите центр обзора на пол и нажмите <strong>Spawn</strong>. Добавьте минимум одну точку появления. Рекомендуемое количество — 16.</li>
+<li>Нажмите <strong>Upload</strong>. Если Studio запросит доступ к helmetcam.dev, дайте разрешение.</li>
+<li>Скопируйте код карты.</li>
+<li>Введите код на своём <a href="#play">приватном сервере</a>: <strong>F2</strong>, вкладка <strong>Match</strong>.</li>
+</ol>
+<ul>
+<li>Если на карте уже есть объекты <code>SpawnLocation</code>, плагин переместит их в <code>Spawns/FFA</code>. Если их 16 или более, пропустите шаг 5.</li>
+<li>Чтобы добавить только часть плейса, выделите нужные объекты и нажмите <strong>Use the selection</strong>.</li>
+<li>Чтобы отменить шаг 3, нажмите <strong>Ctrl+Z</strong>.</li>
+<li>Скрипты карты не работают в игре. Чтобы дверь открывалась, выделите только эту дверь и нажмите <strong>A door</strong>.</li>
+<li>Меши должны иметь доступ <a href="#objects">Open Use</a>.</li>
+</ul>
+<h2 id="start">Создание новой карты</h2>
 <ol>
 <li>Откройте плейс в Studio.</li>
 <li>Нажмите <strong>Maps</strong>. Откроется окно плагина.</li>

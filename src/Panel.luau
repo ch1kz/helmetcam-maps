@@ -196,8 +196,14 @@ function Panel.new(widget: DockWidgetPluginGui)
 	end
 
 	local start = column("Start", scroll)
-	label("Hint", "There is no map in this place. A new map contains examples: a house, a door, a window, a fence and spawn points. Delete the examples that you do not use.", start, Color.SubText)
-	button("NewMap", "New map", start, fire("new"), true)
+	label("ReadyCaption", "YOU HAVE A MAP", start, Color.SubText, CAPTION, BOLD)
+	label("ReadyHint", "The plugin moves all parts and models in Workspace into a map folder and copies the lighting. To move only some objects, select them.", start, Color.SubText)
+	button("UsePlace", "Use this place", start, fire("place"), true)
+	local selectionButton = button("UseSelection", "", start, fire("selection"))
+
+	label("NewCaption", "YOU START A NEW MAP", start, Color.SubText, CAPTION, BOLD)
+	label("NewHint", "A new map contains examples: a house, a door, a window, a fence and spawn points. Delete the examples that you do not use.", start, Color.SubText)
+	button("NewMap", "New map", start, fire("new"))
 
 	local tools = column("Tools", scroll)
 
@@ -254,8 +260,12 @@ function Panel.new(widget: DockWidgetPluginGui)
 		start.Visible = name == nil
 		tools.Visible = name ~= nil
 		publish.Visible = name ~= nil
-		results.Visible = name ~= nil
 		if name ~= nil and not nameField:IsFocused() then nameField.Text = name end
+	end
+
+	function panel.showSelection(count: number)
+		selectionButton.Visible = count > 0
+		selectionButton.Text = `Use the selection ({count})`
 	end
 
 	function panel.showCode(mapCode: string?, status: string)
@@ -298,6 +308,7 @@ function Panel.new(widget: DockWidgetPluginGui)
 
 	panel.connection = studio.ThemeChanged:Connect(repaint)
 	panel.showMap(nil)
+	panel.showSelection(0)
 	panel.showCode(nil, "")
 
 	return panel

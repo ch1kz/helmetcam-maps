@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" type="text/markdown" href="/guide.md">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=62aeacf4">
-<script src="/site.js?v=62aeacf4"></script>
+<link rel="stylesheet" href="/style.css?v=9a840e2e">
+<script src="/site.js?v=9a840e2e"></script>
 </head>
 <body class="guide">
 <header>
@@ -25,7 +25,8 @@
 <details class="contents" open>
 <summary>Contents</summary>
 <a href="#install">Install the plugin</a>
-<a href="#start">Make a map</a>
+<a href="#quick">Add a finished map quickly</a>
+<a href="#start">Make a new map</a>
 <a href="#upload">Upload a map</a>
 <a href="#play">Play a map</a>
 <a href="#ai">Use an AI</a>
@@ -60,7 +61,26 @@
 <li>Close Studio and open it again.</li>
 <li>Make sure that the <strong>Plugins</strong> tab shows the <strong>Maps</strong> button.</li>
 </ol>
-<h2 id="start">Make a map</h2>
+<h2 id="quick">Add a finished map quickly</h2>
+<p>Use this procedure if your map is already built.</p>
+<ol>
+<li>Open the place that contains the map. If the map is a model, insert the model into <code>Workspace</code>.</li>
+<li>Click <strong>Maps</strong>. The plugin window opens.</li>
+<li>Click <strong>Use this place</strong>. The plugin moves all parts and models in <code>Workspace</code> into a map folder, anchors the parts and copies the lighting.</li>
+<li>Enter the name of the map in the <strong>MAP NAME</strong> field.</li>
+<li>Point the center of the view at the floor and click <strong>Spawn</strong>. Add a minimum of one spawn point. The recommended number is 16.</li>
+<li>Click <strong>Upload</strong>. If Studio asks for access to helmetcam.dev, give the permission.</li>
+<li>Copy the map code.</li>
+<li>Enter the code on your <a href="#play">private server</a>: <strong>F2</strong>, <strong>Match</strong> tab.</li>
+</ol>
+<ul>
+<li>If the map already has <code>SpawnLocation</code> objects, the plugin moves them into <code>Spawns/FFA</code>. If there are 16 or more, skip step 5.</li>
+<li>To add only a part of the place, select the objects and click <strong>Use the selection</strong>.</li>
+<li>To cancel step 3, press <strong>Ctrl+Z</strong>.</li>
+<li>The scripts of the map do not operate in the game. To make a door open, select only that door and click <strong>A door</strong>.</li>
+<li>Meshes must be <a href="#objects">Open Use</a>.</li>
+</ul>
+<h2 id="start">Make a new map</h2>
 <ol>
 <li>Open a place in Studio.</li>
 <li>Click <strong>Maps</strong>. The plugin window opens.</li>

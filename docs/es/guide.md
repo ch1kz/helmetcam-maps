@@ -14,7 +14,26 @@ La interfaz del plugin está en inglés. Los nombres de los botones no están tr
 6. Cierre Studio y ábralo de nuevo.
 7. Asegúrese de que la pestaña **Plugins** muestra el botón **Maps**.
 
-## Crear un mapa
+## Añadir rápidamente un mapa terminado
+
+Utilice este procedimiento si el mapa ya está construido.
+
+1. Abra el lugar que contiene el mapa. Si el mapa es un modelo, inserte el modelo en `Workspace`.
+2. Haga clic en **Maps**. Se abre la ventana del plugin.
+3. Haga clic en **Use this place**. El plugin mueve todas las piezas y los modelos de `Workspace` a una carpeta de mapa, las ancla y copia la iluminación.
+4. Introduzca el nombre del mapa en el campo **MAP NAME**.
+5. Apunte el centro de la vista al suelo y haga clic en **Spawn**. Añada como mínimo un punto de aparición. La cantidad recomendada es 16.
+6. Haga clic en **Upload**. Si Studio solicita acceso a helmetcam.dev, conceda el permiso.
+7. Copie el código del mapa.
+8. Introduzca el código en su [servidor privado](#play): **F2**, pestaña **Match**.
+
+- Si el mapa ya tiene objetos `SpawnLocation`, el plugin los mueve a `Spawns/FFA`. Si hay 16 o más, omita el paso 5.
+- Para añadir solo una parte del lugar, seleccione los objetos y haga clic en **Use the selection**.
+- Para cancelar el paso 3, pulse **Ctrl+Z**.
+- Los scripts del mapa no funcionan en el juego. Para que una puerta se abra, seleccione solo esa puerta y haga clic en **A door**.
+- Las mallas deben ser [Open Use](#objects).
+
+## Crear un mapa nuevo
 
 1. Abra un lugar en Studio.
 2. Haga clic en **Maps**. Se abre la ventana del plugin.
@@ -483,6 +502,8 @@ print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spa
 This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
 
 ## Procedure
+
+If the user has a finished map, do not build a new one. Tell the user to do the procedure "Add a finished map quickly" in the plugin window.
 
 1. Ask the user for the name and the theme of the map.
 2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.

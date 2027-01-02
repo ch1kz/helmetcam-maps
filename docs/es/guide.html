@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" type="text/markdown" href="/es/guide.md">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=62aeacf4">
-<script src="/site.js?v=62aeacf4"></script>
+<link rel="stylesheet" href="/style.css?v=9a840e2e">
+<script src="/site.js?v=9a840e2e"></script>
 </head>
 <body class="guide">
 <header>
@@ -25,7 +25,8 @@
 <details class="contents" open>
 <summary>Contenido</summary>
 <a href="#install">Instalar el plugin</a>
-<a href="#start">Crear un mapa</a>
+<a href="#quick">Añadir rápidamente un mapa terminado</a>
+<a href="#start">Crear un mapa nuevo</a>
 <a href="#upload">Subir un mapa</a>
 <a href="#play">Jugar un mapa</a>
 <a href="#ai">Utilizar una IA</a>
@@ -61,7 +62,26 @@
 <li>Cierre Studio y ábralo de nuevo.</li>
 <li>Asegúrese de que la pestaña <strong>Plugins</strong> muestra el botón <strong>Maps</strong>.</li>
 </ol>
-<h2 id="start">Crear un mapa</h2>
+<h2 id="quick">Añadir rápidamente un mapa terminado</h2>
+<p>Utilice este procedimiento si el mapa ya está construido.</p>
+<ol>
+<li>Abra el lugar que contiene el mapa. Si el mapa es un modelo, inserte el modelo en <code>Workspace</code>.</li>
+<li>Haga clic en <strong>Maps</strong>. Se abre la ventana del plugin.</li>
+<li>Haga clic en <strong>Use this place</strong>. El plugin mueve todas las piezas y los modelos de <code>Workspace</code> a una carpeta de mapa, las ancla y copia la iluminación.</li>
+<li>Introduzca el nombre del mapa en el campo <strong>MAP NAME</strong>.</li>
+<li>Apunte el centro de la vista al suelo y haga clic en <strong>Spawn</strong>. Añada como mínimo un punto de aparición. La cantidad recomendada es 16.</li>
+<li>Haga clic en <strong>Upload</strong>. Si Studio solicita acceso a helmetcam.dev, conceda el permiso.</li>
+<li>Copie el código del mapa.</li>
+<li>Introduzca el código en su <a href="#play">servidor privado</a>: <strong>F2</strong>, pestaña <strong>Match</strong>.</li>
+</ol>
+<ul>
+<li>Si el mapa ya tiene objetos <code>SpawnLocation</code>, el plugin los mueve a <code>Spawns/FFA</code>. Si hay 16 o más, omita el paso 5.</li>
+<li>Para añadir solo una parte del lugar, seleccione los objetos y haga clic en <strong>Use the selection</strong>.</li>
+<li>Para cancelar el paso 3, pulse <strong>Ctrl+Z</strong>.</li>
+<li>Los scripts del mapa no funcionan en el juego. Para que una puerta se abra, seleccione solo esa puerta y haga clic en <strong>A door</strong>.</li>
+<li>Las mallas deben ser <a href="#objects">Open Use</a>.</li>
+</ul>
+<h2 id="start">Crear un mapa nuevo</h2>
 <ol>
 <li>Abra un lugar en Studio.</li>
 <li>Haga clic en <strong>Maps</strong>. Se abre la ventana del plugin.</li>

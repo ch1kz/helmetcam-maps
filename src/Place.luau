@@ -1,5 +1,6 @@
 local ChangeHistoryService = game:GetService("ChangeHistoryService")
 local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Selection = game:GetService("Selection")
 local ServerStorage = game:GetService("ServerStorage")
 local Workspace = game:GetService("Workspace")
@@ -14,6 +15,7 @@ local Place = {}
 Place.codeAttribute = "MapCode"
 
 local NO_TERRAIN = "LeaveTerrain"
+local NEW_NAME = "MyMap"
 
 local REACH = 400
 local AHEAD = 20
@@ -96,17 +98,21 @@ local function folderAt(map: Folder, path: { string }): Folder
 	return folder
 end
 
+local function freeName(): string
+	local name, number = NEW_NAME, 1
+
+	while Workspace:FindFirstChild(name) ~= nil do
+		number += 1
+		name = `{NEW_NAME}{number}`
+	end
+
+	return name
+end
+
 function Place.create(template: Folder): Folder?
 	return Place.record("New Helmetcam map", function()
 		local map = template:Clone()
-		local number = 1
-
-		map.Name = "MyMap"
-		while Workspace:FindFirstChild(map.Name) ~= nil do
-			number += 1
-			map.Name = `MyMap{number}`
-		end
-
+		map.Name = freeName()
 		map.Parent = Workspace
 		Selection:Set({ map })
 
@@ -188,12 +194,53 @@ function Place.addSample(map: Folder, sample: PVInstance, folderName: string)
 	end)
 end
 
--- Parts and models only: a folder of the map has its place already.
-function Place.selected(): { Instance }
+local function isThing(instance: Instance): boolean
+	return instance:IsA("BasePart") and not instance:IsA("Terrain") or instance:IsA("Model") and instance ~= Workspace
+end
+
+local function holdsParts(instance: Instance): boolean
+	return (isThing(instance) or instance:IsA("Folder")) and (instance:IsA("BasePart") or instance:FindFirstChildWhichIsA("BasePart", true) ~= nil)
+end
+
+-- A folder of the map has its place already, so only folders from outside of it count.
+function Place.selected(map: Folder): { Instance }
 	local items = {}
 
 	for _, instance in Selection:Get() do
-		if instance:IsA("BasePart") and not instance:IsA("Terrain") or instance:IsA("Model") and instance ~= Workspace then table.insert(items, instance) end
+		local outside = instance:IsA("Folder") and holdsParts(instance) and Place.mapOf(instance) == nil and not map:IsDescendantOf(instance)
+		if outside or isThing(instance) then table.insert(items, instance) end
+	end
+
+	return items
+end
+
+function Place.finished(): { Instance }
+	local items = {}
+
+	for _, child in Workspace:GetChildren() do
+		if holdsParts(child) then table.insert(items, child) end
+	end
+
+	return items
+end
+
+function Place.finishedInSelection(): { Instance }
+	local chosen, items = {}, {}
+
+	for _, instance in Selection:Get() do
+		local stored = instance:IsDescendantOf(Workspace) or instance:IsDescendantOf(ServerStorage) or instance:IsDescendantOf(ReplicatedStorage)
+		if stored and holdsParts(instance) then chosen[instance] = true end
+	end
+
+	local function insideChosen(instance: Instance): boolean
+		local above = instance.Parent
+		while above ~= nil and not chosen[above] do above = above.Parent end
+
+		return above ~= nil
+	end
+
+	for instance in chosen do
+		if not insideChosen(instance) then table.insert(items, instance) end
 	end
 
 	return items
@@ -233,32 +280,79 @@ local function cloudsOf(clouds: Clouds): Configuration
 	return settings
 end
 
+local function takeLighting(map: Folder): LightingCopy
+	local folder = folderAt(map, { MapSchema.lightingFolder })
+	local copy: LightingCopy = {
+		taken = {},
+		missed = {},
+	}
+
+	folder:ClearAllChildren()
+	for property in MapSchema.lighting do folder:SetAttribute(property, (Lighting :: any)[property]) end
+
+	for _, effect in Lighting:GetChildren() do
+		local taken = MapSchema.classes[effect.ClassName] ~= nil and (effect:IsA("PostEffect") or effect:IsA("Sky") or effect:IsA("Atmosphere"))
+		table.insert(if taken then copy.taken else copy.missed, effect.ClassName)
+		if taken then effect:Clone().Parent = folder end
+	end
+
+	local clouds = Workspace.Terrain:FindFirstChildOfClass("Clouds")
+
+	if clouds ~= nil then
+		cloudsOf(clouds).Parent = folder
+		table.insert(copy.taken, clouds.ClassName)
+	end
+
+	return copy
+end
+
 -- What the place looks like right now becomes the look of the map, whatever the map had before.
 function Place.copyLighting(map: Folder): LightingCopy?
 	return Place.record("Copy from Lighting", function()
-		local folder = folderAt(map, { MapSchema.lightingFolder })
-		local copy: LightingCopy = {
-			taken = {},
-			missed = {},
+		return takeLighting(map)
+	end)
+end
+
+export type Adoption = {
+	spawns: number,
+	anchored: number,
+}
+
+-- A map that was built without the plugin. The only spawn points it gets are the ones its author has put there.
+function Place.adopt(items: { Instance }): Adoption?
+	return Place.record("Use a finished map", function()
+		local map = Instance.new("Folder")
+		map.Name = freeName()
+		map:SetAttribute(MapFormat.attribute, MapFormat.version)
+		map.Parent = Workspace
+
+		local world = folderAt(map, { MapFormat.folder.world })
+		local spawns = folderAt(map, { MapFormat.folder.spawns, MapFormat.everyone })
+		for _, item in items do item.Parent = world end
+
+		local adoption: Adoption = {
+			spawns = 0,
+			anchored = 0,
 		}
 
-		folder:ClearAllChildren()
-		for property in MapSchema.lighting do folder:SetAttribute(property, (Lighting :: any)[property]) end
+		for _, part in world:GetDescendants() do
+			if not part:IsA("BasePart") then continue end
 
-		for _, effect in Lighting:GetChildren() do
-			local taken = MapSchema.classes[effect.ClassName] ~= nil and (effect:IsA("PostEffect") or effect:IsA("Sky") or effect:IsA("Atmosphere"))
-			table.insert(if taken then copy.taken else copy.missed, effect.ClassName)
-			if taken then effect:Clone().Parent = folder end
+			if not part.Anchored then
+				part.Anchored = true
+				adoption.anchored += 1
+			end
+
+			if part:IsA("SpawnLocation") then
+				part.Parent = spawns
+				adoption.spawns += 1
+			end
 		end
 
-		local clouds = Workspace.Terrain:FindFirstChildOfClass("Clouds")
+		takeLighting(map)
+		Selection:Set({ map })
 
-		if clouds ~= nil then
-			cloudsOf(clouds).Parent = folder
-			table.insert(copy.taken, clouds.ClassName)
-		end
-
-		return copy
+		return adoption
 	end)
 end
 

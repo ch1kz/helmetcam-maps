@@ -12,7 +12,26 @@ This guide gives the rules for Helmetcam maps. It tells you how to check, upload
 6. Close Studio and open it again.
 7. Make sure that the **Plugins** tab shows the **Maps** button.
 
-## Make a map
+## Add a finished map quickly
+
+Use this procedure if your map is already built.
+
+1. Open the place that contains the map. If the map is a model, insert the model into `Workspace`.
+2. Click **Maps**. The plugin window opens.
+3. Click **Use this place**. The plugin moves all parts and models in `Workspace` into a map folder, anchors the parts and copies the lighting.
+4. Enter the name of the map in the **MAP NAME** field.
+5. Point the center of the view at the floor and click **Spawn**. Add a minimum of one spawn point. The recommended number is 16.
+6. Click **Upload**. If Studio asks for access to helmetcam.dev, give the permission.
+7. Copy the map code.
+8. Enter the code on your [private server](#play): **F2**, **Match** tab.
+
+- If the map already has `SpawnLocation` objects, the plugin moves them into `Spawns/FFA`. If there are 16 or more, skip step 5.
+- To add only a part of the place, select the objects and click **Use the selection**.
+- To cancel step 3, press **Ctrl+Z**.
+- The scripts of the map do not operate in the game. To make a door open, select only that door and click **A door**.
+- Meshes must be [Open Use](#objects).
+
+## Make a new map
 
 1. Open a place in Studio.
 2. Click **Maps**. The plugin window opens.
@@ -481,6 +500,8 @@ print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spa
 This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
 
 ## Procedure
+
+If the user has a finished map, do not build a new one. Tell the user to do the procedure "Add a finished map quickly" in the plugin window.
 
 1. Ask the user for the name and the theme of the map.
 2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.

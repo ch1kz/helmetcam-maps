@@ -1,4 +1,5 @@
 local Selection = game:GetService("Selection")
+local Workspace = game:GetService("Workspace")
 
 local Root = script.Parent
 local Inspection = require(Root.Inspection)
@@ -24,6 +25,7 @@ local STATUS = {
 	blocked = "This map is blocked: %s",
 }
 
+local SPAWNS = 16
 local HOW_TO_PLAY = "Play it on your private server: press F2 and enter the code on the Match tab."
 
 local toolbar = plugin:CreateToolbar("Helmetcam")
@@ -78,6 +80,7 @@ end
 
 local function follow()
 	local map = Place.find(current)
+	if map == nil then panel.showSelection(#Place.finishedInSelection()) end
 	if map == current then return end
 
 	for _, connection in watched do connection:Disconnect() end
@@ -100,8 +103,8 @@ local function withItems(action: (Folder, { Instance }) -> ())
 	local map = current
 	if map == nil then return end
 
-	local items = Place.selected()
-	if #items == 0 then return message("warning", "Select parts or models first.") end
+	local items = Place.selected(map)
+	if #items == 0 then return message("warning", "Select parts, models or folders first.") end
 
 	panel.showResults({})
 	action(map, items)
@@ -207,6 +210,46 @@ end
 panel.on("new", function()
 	Place.create(Template)
 	follow()
+end)
+
+local function adopt(items: { Instance })
+	if #items == 0 and Workspace.Terrain:CountCells() == 0 then return message("warning", "There are no parts in Workspace. Insert your map into this place first.") end
+
+	local adoption = Place.adopt(items)
+	if adoption == nil then return message("warning", "Studio is busy. Click the button again.") end
+
+	follow()
+
+	local entries: { Panel.Entry } = {
+		{
+			kind = "good",
+			text = "Your map is in the map folder. The lighting is copied. To cancel, press Ctrl+Z.",
+		},
+	}
+
+	if adoption.anchored > 0 then
+		table.insert(entries, {
+			kind = "fact",
+			text = `Parts that were not anchored and are anchored now: {adoption.anchored}.`,
+		})
+	end
+
+	if adoption.spawns < SPAWNS then
+		table.insert(entries, {
+			kind = "warning",
+			text = `Spawn points: {adoption.spawns}. The recommended number is {SPAWNS}. To add one, look at the floor and click Spawn.`,
+		})
+	end
+
+	panel.showResults(entries)
+end
+
+panel.on("place", function()
+	adopt(Place.finished())
+end)
+
+panel.on("selection", function()
+	adopt(Place.finishedInSelection())
 end)
 
 panel.on("rename", function(name: string)

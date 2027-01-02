@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://helmetcam.dev/guide.html">
 <link rel="alternate" type="text/markdown" href="/id/guide.md">
 <link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/style.css?v=62aeacf4">
-<script src="/site.js?v=62aeacf4"></script>
+<link rel="stylesheet" href="/style.css?v=9a840e2e">
+<script src="/site.js?v=9a840e2e"></script>
 </head>
 <body class="guide">
 <header>
@@ -25,7 +25,8 @@
 <details class="contents" open>
 <summary>Daftar isi</summary>
 <a href="#install">Memasang plugin</a>
-<a href="#start">Membuat map</a>
+<a href="#quick">Menambahkan map yang sudah jadi dengan cepat</a>
+<a href="#start">Membuat map baru</a>
 <a href="#upload">Mengunggah map</a>
 <a href="#play">Memainkan map</a>
 <a href="#ai">Menggunakan AI</a>
@@ -61,7 +62,26 @@
 <li>Tutup Studio, lalu buka kembali.</li>
 <li>Pastikan tab <strong>Plugins</strong> menampilkan tombol <strong>Maps</strong>.</li>
 </ol>
-<h2 id="start">Membuat map</h2>
+<h2 id="quick">Menambahkan map yang sudah jadi dengan cepat</h2>
+<p>Gunakan prosedur ini jika map Anda sudah selesai dibangun.</p>
+<ol>
+<li>Buka place yang berisi map. Jika map berupa model, masukkan model ke <code>Workspace</code>.</li>
+<li>Klik <strong>Maps</strong>. Jendela plugin terbuka.</li>
+<li>Klik <strong>Use this place</strong>. Plugin memindahkan semua part dan model di <code>Workspace</code> ke folder map, mengunci posisi semua part (<code>Anchored</code>), dan menyalin pencahayaan.</li>
+<li>Masukkan nama map di kolom <strong>MAP NAME</strong>.</li>
+<li>Arahkan pusat tampilan ke lantai, lalu klik <strong>Spawn</strong>. Tambahkan minimal satu titik muncul. Jumlah yang disarankan adalah 16.</li>
+<li>Klik <strong>Upload</strong>. Jika Studio meminta akses ke helmetcam.dev, berikan izin.</li>
+<li>Salin kode map.</li>
+<li>Masukkan kode di <a href="#play">server pribadi</a> Anda: <strong>F2</strong>, tab <strong>Match</strong>.</li>
+</ol>
+<ul>
+<li>Jika map sudah memiliki objek <code>SpawnLocation</code>, plugin memindahkannya ke <code>Spawns/FFA</code>. Jika jumlahnya 16 atau lebih, lewati langkah 5.</li>
+<li>Untuk menambahkan hanya sebagian place, pilih objeknya, lalu klik <strong>Use the selection</strong>.</li>
+<li>Untuk membatalkan langkah 3, tekan <strong>Ctrl+Z</strong>.</li>
+<li>Skrip map tidak berfungsi di game. Agar pintu dapat dibuka, pilih hanya pintu itu, lalu klik <strong>A door</strong>.</li>
+<li>Mesh harus <a href="#objects">Open Use</a>.</li>
+</ul>
+<h2 id="start">Membuat map baru</h2>
 <ol>
 <li>Buka sebuah place di Studio.</li>
 <li>Klik <strong>Maps</strong>. Jendela plugin terbuka.</li>

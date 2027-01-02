@@ -14,7 +14,26 @@
 6. Закройте Studio и откройте её снова.
 7. Убедитесь, что на вкладке **Plugins** есть кнопка **Maps**.
 
-## Создание карты
+## Быстрое добавление готовой карты
+
+Используйте этот способ, если карта уже построена.
+
+1. Откройте плейс с картой. Если карта сохранена как модель, вставьте модель в `Workspace`.
+2. Нажмите **Maps**. Откроется окно плагина.
+3. Нажмите **Use this place**. Плагин переместит все детали и модели из `Workspace` в папку карты, закрепит детали и скопирует освещение.
+4. Введите название карты в поле **MAP NAME**.
+5. Наведите центр обзора на пол и нажмите **Spawn**. Добавьте минимум одну точку появления. Рекомендуемое количество — 16.
+6. Нажмите **Upload**. Если Studio запросит доступ к helmetcam.dev, дайте разрешение.
+7. Скопируйте код карты.
+8. Введите код на своём [приватном сервере](#play): **F2**, вкладка **Match**.
+
+- Если на карте уже есть объекты `SpawnLocation`, плагин переместит их в `Spawns/FFA`. Если их 16 или более, пропустите шаг 5.
+- Чтобы добавить только часть плейса, выделите нужные объекты и нажмите **Use the selection**.
+- Чтобы отменить шаг 3, нажмите **Ctrl+Z**.
+- Скрипты карты не работают в игре. Чтобы дверь открывалась, выделите только эту дверь и нажмите **A door**.
+- Меши должны иметь доступ [Open Use](#objects).
+
+## Создание новой карты
 
 1. Откройте плейс в Studio.
 2. Нажмите **Maps**. Откроется окно плагина.
@@ -483,6 +502,8 @@ print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spa
 This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
 
 ## Procedure
+
+If the user has a finished map, do not build a new one. Tell the user to do the procedure "Add a finished map quickly" in the plugin window.
 
 1. Ask the user for the name and the theme of the map.
 2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.

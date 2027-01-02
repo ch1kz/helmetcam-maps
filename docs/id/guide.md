@@ -14,7 +14,26 @@ Antarmuka plugin menggunakan bahasa Inggris. Nama tombol tidak diterjemahkan.
 6. Tutup Studio, lalu buka kembali.
 7. Pastikan tab **Plugins** menampilkan tombol **Maps**.
 
-## Membuat map
+## Menambahkan map yang sudah jadi dengan cepat
+
+Gunakan prosedur ini jika map Anda sudah selesai dibangun.
+
+1. Buka place yang berisi map. Jika map berupa model, masukkan model ke `Workspace`.
+2. Klik **Maps**. Jendela plugin terbuka.
+3. Klik **Use this place**. Plugin memindahkan semua part dan model di `Workspace` ke folder map, mengunci posisi semua part (`Anchored`), dan menyalin pencahayaan.
+4. Masukkan nama map di kolom **MAP NAME**.
+5. Arahkan pusat tampilan ke lantai, lalu klik **Spawn**. Tambahkan minimal satu titik muncul. Jumlah yang disarankan adalah 16.
+6. Klik **Upload**. Jika Studio meminta akses ke helmetcam.dev, berikan izin.
+7. Salin kode map.
+8. Masukkan kode di [server pribadi](#play) Anda: **F2**, tab **Match**.
+
+- Jika map sudah memiliki objek `SpawnLocation`, plugin memindahkannya ke `Spawns/FFA`. Jika jumlahnya 16 atau lebih, lewati langkah 5.
+- Untuk menambahkan hanya sebagian place, pilih objeknya, lalu klik **Use the selection**.
+- Untuk membatalkan langkah 3, tekan **Ctrl+Z**.
+- Skrip map tidak berfungsi di game. Agar pintu dapat dibuka, pilih hanya pintu itu, lalu klik **A door**.
+- Mesh harus [Open Use](#objects).
+
+## Membuat map baru
 
 1. Buka sebuah place di Studio.
 2. Klik **Maps**. Jendela plugin terbuka.
@@ -483,6 +502,8 @@ print(`{#errors} errors, {#warnings} warnings, {totals.BasePart or 0} parts, spa
 This part is for an AI that makes a map in Studio. Obey all the rules in the guide above.
 
 ## Procedure
+
+If the user has a finished map, do not build a new one. Tell the user to do the procedure "Add a finished map quickly" in the plugin window.
 
 1. Ask the user for the name and the theme of the map.
 2. If there is no map folder, run the script "New map". It makes a floor, a house and all the folders.
